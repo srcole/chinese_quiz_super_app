@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HistorySync, watchHistorySync } from "./history-sync";
 import { supabase } from "./supabase";
 import { mergeSentences, WrittenSentence } from "./sentences";
 
@@ -32,27 +33,25 @@ export function useSentences(userId?: string) {
     }
   }, []);
 
+  const retry = useRef<number | null>(null);
+  const history = useRef(new HistorySync<WrittenSentence>());
   const sync = useCallback(async () => {
     const uid = identity.current;
     const token = generation.current;
-    if (!loaded.current || !supabase || !uid || busy.current === token) return;
+    if (!loaded.current || !supabase || !uid) return;
+    if (busy.current === token) {
+      retry.current = token;
+      return;
+    }
     busy.current = token;
     try {
-      let remote: WrittenSentence[] = [];
-      for (let offset = 0; ; offset += 1000) {
-        const { data, error } = await supabase
-          .from("written_sentences")
-          .select(
-            "id,word_id,chinese,pinyin,english,priority,sentence,created_at,feedback_copied_at,updated_at",
-          )
-          .eq("user_id", uid)
-          .order("id")
-          .range(offset, offset + 999);
-        if (error) throw error;
-        if (generation.current !== token) return;
-        remote.push(...data);
-        if (data.length < 1000) break;
-      }
+      const remote = await history.current.pull(
+        supabase,
+        "written_sentences",
+        uid,
+      );
+      if (generation.current !== token) return;
+
       const known = new Map(remote.map((row) => [row.id, row]));
       const merged = mergeSentences(remote, current.current);
       const pending = merged.filter(
@@ -66,14 +65,12 @@ export function useSentences(userId?: string) {
       for (let offset = 0; offset < pending.length; offset += 200) {
         if (generation.current !== token) return;
         const { error } = await supabase.from("written_sentences").upsert(
-          pending
-            .slice(offset, offset + 200)
-            .map((row) => ({
-              ...row,
-              user_id: uid,
-              feedback_copied_at: row.feedback_copied_at ?? null,
-              updated_at: row.updated_at || row.created_at,
-            })),
+          pending.slice(offset, offset + 200).map((row) => ({
+            ...row,
+            user_id: uid,
+            feedback_copied_at: row.feedback_copied_at ?? null,
+            updated_at: row.updated_at || row.created_at,
+          })),
           { onConflict: "id" },
         );
         if (error) throw error;
@@ -99,10 +96,15 @@ export function useSentences(userId?: string) {
         );
     } finally {
       if (busy.current === token) busy.current = null;
+      if (retry.current === token && generation.current === token) {
+        retry.current = null;
+        void sync();
+      }
     }
   }, [persist]);
 
   useEffect(() => {
+    history.current = new HistorySync<WrittenSentence>();
     identity.current = userId;
     generation.current++;
     setReady(false);
@@ -123,15 +125,10 @@ export function useSentences(userId?: string) {
       setRows([]);
       setStatus("Could not read saved sentences. Reload before writing more.");
     }
-    const onSync = () => void sync();
-    window.addEventListener("online", onSync);
-    window.addEventListener("focus", onSync);
-    const timer = setInterval(onSync, 30000);
+    const stopWatching = watchHistorySync(sync);
     return () => {
       generation.current++;
-      clearInterval(timer);
-      window.removeEventListener("online", onSync);
-      window.removeEventListener("focus", onSync);
+      stopWatching();
     };
   }, [userId, sync]);
 

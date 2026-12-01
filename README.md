@@ -31,7 +31,7 @@ The browser suite uses installed Google Chrome and checks desktop and Pixel-size
 5. Run `npm run content:sync` to import the collection atomically. Restart the development server after changing environment variables.
 6. In the app's Settings, send yourself a sign-in link. Open it on the same device/browser. Sign in with the same account on both devices. Use “Import this device’s guest progress” to carry local practice into your account.
 
-Attempts save locally first and sync on changes, window focus, reconnection, and every 30 seconds while the page is open. A sync error is visible in Settings and the sidebar. Guest and account history use separate local storage. Account history remains cached on that device after sign-out. The app is designed for your personal devices.
+Attempts save locally first and sync on changes, window focus, reconnection, returning to a visible tab, and every five minutes while the tab is visible. Background polling pauses in hidden tabs; explicit saves still sync promptly. Attempts, written sentences, and priority changes download their full history once per page session, then only server changes. A sync error is visible in Settings and the sidebar. Guest and account history use separate local storage. Account history remains cached on that device after sign-out. The app is designed for your personal devices.
 
 The bundled learning content is publicly downloadable. Answer histories are protected by Supabase row-level security. Avoid putting private information into the source learning files.
 
@@ -115,3 +115,9 @@ Use **Write sentences** to receive a vocabulary prompt (maximum priority 5 by de
 Sentences save on the current device first, separately for guests and each account. Signed-in users also sync their writing across devices. Existing Supabase installations must run `supabase/migrations/20261017_written_sentences.sql` to create the protected writing table. If sync is unavailable, writing remains saved locally. Guest sentences stay in the guest library when signing in; return to guest mode to export them.
 
 For synced copied-for-feedback indicators on existing installations, run `supabase/migrations/20261017_written_sentences_feedback_status.sql` after the written-sentences migration.
+
+### Reduce history sync egress
+
+Existing Supabase installations: run `supabase/migrations/20261202_incremental_history.sql` in the SQL Editor, then reload open app tabs. Apply the earlier history-table migrations first if those tables are missing. New installations include this in `supabase/schema.sql`. Until the function is installed, the app falls back to full-history reads at the reduced polling frequency.
+
+Incremental sync uses server revisions rather than device timestamps, so delayed offline uploads are still discovered. Per-user transaction locks keep download cursors from skipping uncommitted writes. Reloading starts a complete reconciliation; subsequent syncs retain the server baseline in memory and fetch only changed rows. Existing local saves, conflict resolution, and account isolation remain in place. This protocol covers inserts and updates; history deletion is not an app feature.

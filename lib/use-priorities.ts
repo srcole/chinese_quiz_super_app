@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HistorySync, watchHistorySync } from "./history-sync";
 import { supabase } from "./supabase";
 import { mergePriorityChanges, type PriorityChange } from "./priorities";
 import type { Word } from "./study";
@@ -32,26 +33,24 @@ export function usePriorities(userId?: string) {
       return false;
     }
   }, []);
+  const retry = useRef<number | null>(null);
+  const history = useRef(new HistorySync<PriorityChange>());
   const sync = useCallback(async () => {
     const { uid, generation, loaded } = state.current;
-    if (!uid || !supabase || !loaded || busy.current === generation) return;
+    if (!uid || !supabase || !loaded) return;
+    if (busy.current === generation) {
+      retry.current = generation;
+      return;
+    }
     busy.current = generation;
     try {
-      const remote: PriorityChange[] = [];
-      for (let offset = 0; ; offset += 1000) {
-        const { data, error } = await supabase
-          .from("priority_changes")
-          .select(
-            "id,word_id,chinese,original_priority,new_priority,updated_at",
-          )
-          .eq("user_id", uid)
-          .order("id")
-          .range(offset, offset + 999);
-        if (error) throw error;
-        if (state.current.generation !== generation) return;
-        remote.push(...data);
-        if (data.length < 1000) break;
-      }
+      const remote = await history.current.pull(
+        supabase,
+        "priority_changes",
+        uid,
+      );
+      if (state.current.generation !== generation) return;
+
       const known = new Set(remote.map((r) => r.id));
       const pending = state.current.rows.filter((r) => !known.has(r.id));
       for (let i = 0; i < pending.length; i += 200) {
@@ -78,9 +77,17 @@ export function usePriorities(userId?: string) {
         );
     } finally {
       if (busy.current === generation) busy.current = null;
+      if (
+        retry.current === generation &&
+        state.current.generation === generation
+      ) {
+        retry.current = null;
+        void sync();
+      }
     }
   }, [persist]);
   useEffect(() => {
+    history.current = new HistorySync<PriorityChange>();
     state.current = {
       uid: userId,
       generation: state.current.generation + 1,
@@ -126,16 +133,11 @@ export function usePriorities(userId?: string) {
         "Could not read saved priority changes. Reload before making changes.",
       );
     }
-    const onSync = () => void sync();
-    window.addEventListener("focus", onSync);
-    window.addEventListener("online", onSync);
-    const timer = setInterval(onSync, 30000);
+    const stopWatching = watchHistorySync(sync);
     return () => {
       state.current.generation++;
       state.current.loaded = false;
-      clearInterval(timer);
-      window.removeEventListener("focus", onSync);
-      window.removeEventListener("online", onSync);
+      stopWatching();
     };
   }, [userId, sync]);
   function save(word: Word, priority: number | null) {
