@@ -39,6 +39,8 @@ import { applyPriorities, latestPriorities } from "@/lib/priorities";
 import PriorityControls from "./priority-controls";
 import RadicalReview from "./radical-review";
 import PriorityPanel from "./priority-panel";
+import { recentPromptIds } from "@/lib/prompt-history";
+import { usePromptHistory } from "@/lib/use-prompt-history";
 import { useProgress } from "@/lib/use-progress";
 import { supabase } from "@/lib/supabase";
 const descriptions: Record<Mode, string> = {
@@ -208,6 +210,21 @@ export default function Home() {
     progress = useProgress(),
     input = useRef<HTMLInputElement>(null),
     activeRow = useRef<HTMLDivElement>(null);
+  const promptHistory = usePromptHistory(progress.user?.id);
+  const [cooldownDays, setCooldownDays] = usePreference(
+    "zili-quiz-cooldown-days",
+    2,
+  );
+  const recentPrompts = useMemo(
+    () =>
+      recentPromptIds(
+        promptHistory.prompts,
+        progress.attempts,
+        cooldownDays,
+        promptHistory.now,
+      ),
+    [promptHistory.prompts, progress.attempts, cooldownDays, promptHistory.now],
+  );
   const written = useSentences(progress.user?.id);
   const priorities = usePriorities(progress.user?.id);
   const priorityChanges = useMemo(
@@ -354,6 +371,7 @@ export default function Home() {
     return words
       .filter(
         (w) =>
+          !recentPrompts.has(`word:${w.id}`) &&
           matches(w, filters) &&
           (mode !== "vocabulary" ||
             vocabularyEligible(
@@ -382,6 +400,7 @@ export default function Home() {
     direction,
     filters,
     streaks,
+    recentPrompts,
     ruleId,
     grammarCategory,
     difficulty,
@@ -480,6 +499,7 @@ export default function Home() {
     setNotice("");
   }
   function promptSpeech(question: Question) {
+    if (question.word) promptHistory.record(question.id);
     if (
       (!autoAudio &&
         !(
@@ -897,6 +917,23 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="field-grid">
+                  <Field label="Prompt cooldown (days)">
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      value={cooldownDays}
+                      onChange={(e) => {
+                        const value = Number(e.target.value);
+                        if (Number.isFinite(value) && value >= 0)
+                          setCooldownDays(value);
+                      }}
+                    />
+                    <small>
+                      Hide words prompted within this many days across quiz
+                      modes. 0 disables the cooldown.
+                    </small>
+                  </Field>
                   <Field label="Questions">
                     <input
                       type="number"
@@ -1260,11 +1297,15 @@ export default function Home() {
                   <span>
                     {eligible.length
                       ? `${Math.min(Math.max(1, Number(filters.count) || 30), 500, eligible.length)} questions · one step closer`
-                      : "No matching items. Adjust your filters or streak exclusion."}
+                      : "No matching items. Adjust your filters, streak exclusion, or prompt cooldown."}
                   </span>
                   <button
                     className="primary"
-                    disabled={!eligible.length || !progress.ready}
+                    disabled={
+                      !eligible.length ||
+                      !progress.ready ||
+                      !promptHistory.ready
+                    }
                     onClick={start}
                   >
                     Start practicing <span>→</span>
