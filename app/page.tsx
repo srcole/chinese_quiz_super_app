@@ -917,23 +917,6 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="field-grid">
-                  <Field label="Prompt cooldown (days)">
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      value={cooldownDays}
-                      onChange={(e) => {
-                        const value = Number(e.target.value);
-                        if (Number.isFinite(value) && value >= 0)
-                          setCooldownDays(value);
-                      }}
-                    />
-                    <small>
-                      Hide words prompted within this many days across quiz
-                      modes. 0 disables the cooldown.
-                    </small>
-                  </Field>
                   <Field label="Questions">
                     <input
                       type="number"
@@ -1037,6 +1020,23 @@ export default function Home() {
                     </div>
                   )}
                   <div className="field-grid">
+                    <Field label="Prompt cooldown (days)">
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={cooldownDays}
+                        onChange={(e) => {
+                          const value = Number(e.target.value);
+                          if (Number.isFinite(value) && value >= 0)
+                            setCooldownDays(value);
+                        }}
+                      />
+                      <small>
+                        Hide words prompted within this many days across quiz
+                        modes. 0 disables the cooldown.
+                      </small>
+                    </Field>
                     {!["grammar", "characters"].includes(mode) && (
                       <Field label="Exclude after correct streak">
                         <input
