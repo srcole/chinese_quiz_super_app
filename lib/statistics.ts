@@ -76,6 +76,8 @@ export function summarize(
         a.id.localeCompare(b.id),
     );
   const misses = new Map<string, number>();
+  const firstPromptRows: Attempt[] = [];
+  const seenItems = new Set<string>();
   const afterHistory = [
     {
       label: "Previously correct",
@@ -93,6 +95,10 @@ export function summarize(
     })),
   ];
   for (const a of rows) {
+    if (!seenItems.has(a.item_id)) {
+      seenItems.add(a.item_id);
+      firstPromptRows.push(a);
+    }
     const previousMisses = misses.get(a.item_id);
     if (previousMisses !== undefined) {
       for (const bucket of afterHistory) {
@@ -115,6 +121,16 @@ export function summarize(
   const correct = rows.filter((a) => a.correct).length;
   return {
     rows,
+    firstPromptRows,
+    firstPromptCount: firstPromptRows.length,
+    firstPromptCorrect: firstPromptRows.filter((a) => a.correct).length,
+    firstPromptAccuracy: firstPromptRows.length
+      ? Math.round(
+          (firstPromptRows.filter((a) => a.correct).length /
+            firstPromptRows.length) *
+            100,
+        )
+      : null,
     afterHistory: afterHistory.map((bucket) => ({
       ...bucket,
       accuracy: bucket.total

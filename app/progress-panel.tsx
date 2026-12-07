@@ -269,6 +269,11 @@ export default function ProgressPanel({
             rows={stats.rows}
             defaultSize={500}
           />
+          <AccuracySeries
+            title="First-prompt accuracy over time"
+            rows={stats.firstPromptRows}
+            defaultSize={100}
+          />
           {stats.afterHistory.map((bucket, index) => (
             <AccuracySeries
               key={bucket.minimumMisses}
@@ -368,6 +373,19 @@ export default function ProgressPanel({
                   : `${stats.recentAccuracy}%`}
               </strong>
               <small>Based on {stats.recentCount} attempts</small>
+            </div>
+            <div className="panel">
+              <span>First-prompt accuracy</span>
+              <strong>
+                {stats.firstPromptAccuracy === null
+                  ? "—"
+                  : `${stats.firstPromptAccuracy}%`}
+              </strong>
+              <small>
+                {stats.firstPromptCount
+                  ? `First attempts for ${stats.firstPromptCount} items`
+                  : "No first prompts yet"}
+              </small>
             </div>
             <div className="panel">
               <span>Latest {incorrectX} answers incorrect</span>
