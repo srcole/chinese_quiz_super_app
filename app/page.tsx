@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   cleanWord,
@@ -45,6 +47,9 @@ import { usePromptHistory } from "@/lib/use-prompt-history";
 import { useProgress } from "@/lib/use-progress";
 import { supabase } from "@/lib/supabase";
 import groundTruthData from "@/data/character-example-ground-truth.json";
+import CharacterGames from "./character-games";
+import { isCharacterGame } from "@/lib/character-games";
+import { LanguageSwitch } from "@/lib/i18n";
 const descriptions: Record<Mode, string> = {
   vocabulary: "Find the meaning, build your vocabulary.",
   idioms: "Discover the stories inside expressions.",
@@ -53,7 +58,7 @@ const descriptions: Record<Mode, string> = {
   characters: "Connect traditional and simplified forms.",
   grammar: "Make the patterns feel natural.",
   examples: "Describe a character with a word that contains it.",
-  "top-example": "Guess the most common database word for each character.",
+  "top-example": "Guess the ranked examples for each character.",
 };
 const icons: Record<Mode, string> = {
   vocabulary: "字",
@@ -87,10 +92,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="field">
+    <Localized><label className="field">
       <span>{label}</span>
       {children}
-    </label>
+    </label></Localized>
   );
 }
 function Select({
@@ -105,14 +110,14 @@ function Select({
   placeholder?: string;
 }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)}>
+    <Localized><select value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">{placeholder}</option>
       {options.map((v) => (
         <option key={v} value={v}>
           {v.replaceAll("_", " ")}
         </option>
       ))}
-    </select>
+    </select></Localized>
   );
 }
 function WordDetails({
@@ -127,7 +132,7 @@ function WordDetails({
   idiom?: boolean;
 }) {
   return (
-    <>
+    <Localized><>
       <div className="word-title">
         <span lang="zh-Hans">{w.chinese}</span>
         <span className="traditional" lang="zh-Hant">
@@ -162,7 +167,7 @@ function WordDetails({
           )}
         </>
       )}
-    </>
+    </></Localized>
   );
 }
 export default function Home() {
@@ -850,17 +855,17 @@ export default function Home() {
   }
   if (!content)
     return (
-      <main className="loading">
+      <Localized><main className="loading">
         <div className="brand-mark">字</div>
         <h1>Opening your study room</h1>
         <p>{loadError || "Preparing your words, characters, and grammar…"}</p>
         {loadError && (
           <button onClick={() => location.reload()}>Try again</button>
         )}
-      </main>
+      </main></Localized>
     );
   return (
-    <div className="app-shell">
+    <Localized><div className="app-shell">
       <aside className="sidebar">
         <a href="/" className="brand">
           <span className="brand-mark">字</span>
@@ -894,7 +899,7 @@ export default function Home() {
                   : t === "priorities"
                     ? "Priority changes"
                     : t === "responses"
-                      ? "Responses"
+                      ? "Analysis"
                       : t.charAt(0).toUpperCase() + t.slice(1)}
               {tab === t && <b>•</b>}
             </button>
@@ -920,6 +925,7 @@ export default function Home() {
       </aside>
       <div className="main-shell">
         <header className="topbar">
+          <LanguageSwitch />
           <span>
             一点一滴，每天进步。{" "}
             <span className="muted">A little progress, every day.</span>
@@ -953,7 +959,7 @@ export default function Home() {
               </div>
               <div className="section-line">
                 <h2>What would you like to practice?</h2>
-                <span>06 WAYS TO LEARN</span>
+                <span>8 WAYS TO LEARN</span>
               </div>
               <div className="mode-grid">
                 {(Object.keys(modeNames) as Mode[]).map((m) => (
@@ -974,6 +980,9 @@ export default function Home() {
                   </button>
                 ))}
               </div>
+              {isCharacterGame(mode) ? (
+                <CharacterGames key={`${progress.user?.id || "guest"}:${mode}`} mode={mode} attempts={progress.attempts} legacyCharacters={content.characters} words={words} ready={progress.ready} save={progress.record} clearPlayer={progress.clearPlayer} />
+              ) : (<>
               <section className="panel setup">
                 <div className="section-line">
                   <div>
@@ -1029,44 +1038,10 @@ export default function Home() {
                     </Field>
                   )}
                   {mode !== "grammar" && (
-                    <Field
-                      label={
-                        mode === "examples" || mode === "top-example"
-                          ? "Character pool size"
-                          : "Maximum priority"
-                      }
-                    >
-                      <input
-                        type="number"
-                        min="1"
-                        placeholder="Any"
-                        value={
-                          mode === "examples" || mode === "top-example"
-                            ? examplePoolSize
-                            : mode === "characters"
-                              ? charMax
-                              : filters.priority
-                        }
-                        onChange={(e) =>
-                          mode === "examples" || mode === "top-example"
-                            ? setExamplePoolSize(
-                                Math.max(1, Number(e.target.value) || 1),
-                              )
-                            : mode === "characters"
-                              ? setCharMax(e.target.value)
-                              : updateFilter("priority", e.target.value)
-                        }
-                      />
-                    </Field>
-                  )}
-                  {(mode === "examples" || mode === "top-example") && (
-                    <Field label="Your name">
-                      <input
-                        value={exampleParticipant}
-                        onChange={(e) => setExampleParticipant(e.target.value)}
-                        placeholder="Who is answering?"
-                        autoComplete="name"
-                      />
+                    <Field label="Maximum priority">
+                      <input type="number" min="1" placeholder="Any"
+                        value={mode === "characters" ? charMax : filters.priority}
+                        onChange={e => mode === "characters" ? setCharMax(e.target.value) : updateFilter("priority", e.target.value)} />
                     </Field>
                   )}
                 </div>
@@ -1416,6 +1391,7 @@ export default function Home() {
                 {content.characters.length} characters <span>·</span>{" "}
                 {rules.length} grammar rules <span>·</span> Your own pace
               </p>
+              </>)}
             </>
           )}
           {tab === "quiz" &&
@@ -1848,7 +1824,7 @@ export default function Home() {
                                   w.chinese.includes(c),
                               );
                               return (
-                                <details key={c}>
+                                <Localized><details key={c}>
                                   <summary>
                                     <span lang="zh">{c}</span> Words containing
                                     this character{" "}
@@ -1896,7 +1872,7 @@ export default function Home() {
                                   {!related.length && (
                                     <p>No other words in this collection.</p>
                                   )}
-                                </details>
+                                </details></Localized>
                               );
                             })}
                           </div>
@@ -2376,6 +2352,9 @@ export default function Home() {
           )}
           {tab === "responses" && (
             <ExampleResponses
+              key={progress.user?.id || "guest"}
+              clearPlayer={progress.clearPlayer}
+              ready={progress.ready}
               attempts={progress.attempts}
               characters={content.characters}
               words={words}
@@ -2571,6 +2550,6 @@ export default function Home() {
           )}
         </div>
       )}
-    </div>
+    </div></Localized>
   );
 }

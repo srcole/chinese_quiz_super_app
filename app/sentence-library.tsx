@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useState } from "react";
 import {
   findSentences,
@@ -36,7 +38,7 @@ export default function SentenceLibrary({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <section
+    <Localized><section
       className="panel sentence-library"
       aria-labelledby="written-sentences-heading"
     >
@@ -175,6 +177,6 @@ export default function SentenceLibrary({
           Show next 50 sentences
         </button>
       )}
-    </section>
+    </section></Localized>
   );
 }

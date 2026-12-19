@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import { HistorySync, watchHistorySync } from "./history-sync";
 import { supabase } from "./supabase";
 import { Attempt, mergeAttempts } from "./study";
+import { clearPlayerGameAttempts, isClearedGameAttempt, type CharacterGameMode } from "./character-games";
 const key = (id?: string) => `zili-attempts-v1:${id || "guest"}`;
 export function useProgress() {
   const [user, setUser] = useState<User | null>(null),
@@ -16,10 +17,10 @@ export function useProgress() {
     generation = useRef(0),
     dirty = useRef(false);
   const persist = useCallback((rows: Attempt[]) => {
-    current.current = rows;
-    setAttempts(rows);
     try {
       localStorage.setItem(key(identity.current), JSON.stringify(rows));
+      current.current = rows;
+      setAttempts(rows);
       return true;
     } catch {
       setStatus("Device storage is full or unavailable. Export your progress.");
@@ -133,7 +134,12 @@ export function useProgress() {
   }, [attempts, ready, sync]);
   function record(a: Attempt) {
     dirty.current = true;
-    persist(mergeAttempts(current.current, [a]));
+    return persist(mergeAttempts(current.current, [a]));
+  }
+  function clearPlayer(player: string, mode: CharacterGameMode | "both") {
+    const rows = clearPlayerGameAttempts(current.current, player, mode, new Date().toISOString());
+    dirty.current = true;
+    return persist(rows);
   }
   function override(id: string) {
     const a = current.current.find((x) => x.id === id);
@@ -154,5 +160,5 @@ export function useProgress() {
       setStatus("Could not import device progress");
     }
   }
-  return { user, attempts, ready, status, record, override, sync, importGuest };
+  return { user, attempts: attempts.filter(a => !isClearedGameAttempt(a)), ready, status, record, override, sync, importGuest, clearPlayer };
 }

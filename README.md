@@ -121,3 +121,32 @@ For synced copied-for-feedback indicators on existing installations, run `supaba
 Existing Supabase installations: run `supabase/migrations/20261202_incremental_history.sql` in the SQL Editor, then reload open app tabs. Apply the earlier history-table migrations first if those tables are missing. New installations include this in `supabase/schema.sql`. Until the function is installed, the app falls back to full-history reads at the reduced polling frequency.
 
 Incremental sync uses server revisions rather than device timestamps, so delayed offline uploads are still discovered. Per-user transaction locks keep download cursors from skipping uncommitted writes. Reloading starts a complete reconciliation; subsequent syncs retain the server baseline in memory and fetch only changed rows. Existing local saves, conflict resolution, and account isolation remain in place. This protocol covers inserts and updates; history deletion is not an app feature.
+
+### Character games
+
+Both **Character examples** (open responses, no correctness grading) and
+**Guess the top example** use `data/character-example-ground-truth.json` in its
+array order. The catalog starts with 100 characters and five editorially ranked
+words per character, with pinyin and English. These are estimates of familiar
+usages, not measured corpus frequency. Edit the rankings or append more entries
+in that file; keep each `id` stable (`han:字`). Run
+`npm run content:build-character-examples` to validate the catalog. The command
+validates your edits and never replaces them with study-priority rankings.
+
+Players enter their names and resume at their first unfinished character. The
+ranked game supports finding the top 1–5 words, in any guess order. Increasing
+the target count reopens characters whose additional target words have not been
+found. Every guess is saved immediately, including repeated and incorrect
+ranked-game guesses. Names are matched after trimming whitespace and ignoring
+Latin-letter case; different people should use different names.
+
+**Analysis** can show the first guess per player or every guess, filter either
+game, and count guessed words and distinct players. Clearing answers removes
+that player's guesses in the selected game(s); empty synchronization tombstones
+prevent older offline copies from restoring them. Guest and signed-in records
+remain separate, as with other app history. The English/中文 button changes the
+interface language; submitted text and vocabulary glosses remain unchanged.
+
+For an existing Supabase installation, run
+`supabase/migrations/20261220_character_games.sql` in the SQL Editor to permit the
+two game modes. New installations include this in `supabase/schema.sql`.

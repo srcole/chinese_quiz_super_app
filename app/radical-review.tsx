@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useEffect, useMemo, useState } from "react";
 import type { Word } from "@/lib/study";
 import type { PriorityChange } from "@/lib/priorities";
@@ -30,7 +32,7 @@ function CharacterCard({
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(10);
   return (
-    <details
+    <Localized><details
       className="panel radical-character"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
@@ -83,7 +85,7 @@ function CharacterCard({
           )}
         </div>
       )}
-    </details>
+    </details></Localized>
   );
 }
 export default function RadicalReview(props: Props) {
@@ -138,16 +140,16 @@ export default function RadicalReview(props: Props) {
   );
   if (error)
     return (
-      <section className="panel">
+      <Localized><section className="panel">
         <p role="alert">{error}</p>
         <button onClick={() => setRetry((n) => n + 1)}>
           Retry radical review
         </button>
-      </section>
+      </section></Localized>
     );
-  if (!catalog) return <p role="status">Loading radical review…</p>;
+  if (!catalog) return <Localized><p role="status">Loading radical review…</p></Localized>;
   return (
-    <>
+    <Localized><>
       <section className="panel setup">
         <div className="field-grid">
           <label className="field">
@@ -298,6 +300,6 @@ export default function RadicalReview(props: Props) {
           Source and license
         </a>
       </p>
-    </>
+    </></Localized>
   );
 }

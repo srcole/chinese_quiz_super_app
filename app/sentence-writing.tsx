@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useMemo, useRef, useState } from "react";
 import { normalize, vocabularyEligible, Word } from "@/lib/study";
 import { sentenceRecord, WrittenSentence } from "@/lib/sentences";
@@ -56,7 +58,7 @@ export default function SentenceWriting({
     sentenceInput.current?.focus();
   }
   return (
-    <>
+    <Localized><>
       <div className="page-heading">
         <div>
           <div className="eyebrow">MAKE THE WORD YOURS</div>
@@ -197,6 +199,6 @@ export default function SentenceWriting({
       <p role="status" className="helper">
         {status}
       </p>
-    </>
+    </></Localized>
   );
 }

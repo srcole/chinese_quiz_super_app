@@ -1,3 +1,4 @@
+import { Localized } from "@/lib/i18n";
 export default function TraditionalText({
   traditional,
   simplified,
@@ -7,7 +8,7 @@ export default function TraditionalText({
 }) {
   const simp = Array.from(simplified);
   return (
-    <span lang="zh-Hant">
+    <Localized><span lang="zh-Hant">
       {Array.from(traditional).map((c, i) => (
         <span
           key={i}
@@ -16,6 +17,6 @@ export default function TraditionalText({
           {c}
         </span>
       ))}
-    </span>
+    </span></Localized>
   );
 }

@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useState } from "react";
 import type { Word } from "@/lib/study";
 import type { PriorityChange } from "@/lib/priorities";
@@ -23,7 +25,7 @@ export default function PriorityControls({
       setUndo({ previous: change?.new_priority ?? null, value: next });
   }
   return (
-    <div className="priority-controls">
+    <Localized><div className="priority-controls">
       <strong>
         Priority: {Number.isFinite(value) && value > 0 ? value : "Unassigned"}
       </strong>
@@ -71,6 +73,6 @@ export default function PriorityControls({
         Original priority: {word.priority || "Unassigned"}. Changes apply to
         future quizzes.
       </small>
-    </div>
+    </div></Localized>
   );
 }

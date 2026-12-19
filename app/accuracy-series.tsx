@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useMemo, useState } from "react";
 import type { Attempt } from "@/lib/study";
 import { accuracyBuckets } from "@/lib/statistics";
@@ -29,7 +31,7 @@ export default function AccuracySeries({
     y: 220 - bucket.accuracy * 1.8,
   }));
   return (
-    <section className="panel" aria-label={title}>
+    <Localized><section className="panel" aria-label={title}>
       <h2>{title}</h2>
       <div className="field-grid">
         <label className="field">
@@ -157,6 +159,6 @@ export default function AccuracySeries({
           </details>
         </>
       )}
-    </section>
+    </section></Localized>
   );
 }

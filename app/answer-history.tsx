@@ -1,3 +1,4 @@
+import { Localized } from "@/lib/i18n";
 import type { Attempt } from "@/lib/study";
 
 export default function AnswerHistory({
@@ -23,7 +24,7 @@ export default function AnswerHistory({
     .slice(0, 5);
 
   return (
-    <div className="answer-history">
+    <Localized><div className="answer-history">
       <p className="helper">
         Previous attempts · newest first · same quiz and direction
       </p>
@@ -38,7 +39,7 @@ export default function AnswerHistory({
           const date = attempt ? new Date(attempt.created_at) : null;
           const label = `${index + 1} attempt${index === 0 ? "" : "s"} ago: ${attempt ? result : "no previous attempt"}${date ? `, ${date.toLocaleDateString()}` : ""}`;
           return (
-            <li
+            <Localized><li
               key={index}
               className={`history-${result}`}
               aria-label={label}
@@ -55,10 +56,10 @@ export default function AnswerHistory({
               ) : (
                 <span aria-hidden="true">—</span>
               )}
-            </li>
+            </li></Localized>
           );
         })}
       </ol>
-    </div>
+    </div></Localized>
   );
 }

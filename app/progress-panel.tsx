@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useMemo, useState } from "react";
 import { Attempt, Content, Mode, modeNames } from "@/lib/study";
 import { itemsForMode, summarize } from "@/lib/statistics";
@@ -117,7 +119,7 @@ export default function ProgressPanel({
     setLimit(50);
   }
   return (
-    <>
+    <Localized><>
       <div className="page-heading">
         <div>
           <div className="eyebrow">YOUR LEARNING, OVER TIME</div>
@@ -530,6 +532,6 @@ export default function ProgressPanel({
           </section>
         </>
       )}
-    </>
+    </></Localized>
   );
 }

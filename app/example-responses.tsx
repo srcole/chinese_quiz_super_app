@@ -1,153 +1,66 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { Attempt, Word } from "@/lib/study";
+import { modeNames } from "@/lib/study";
+import { characterCatalog, gameResponses, guessFrequencies, responseGuesses, playerKey, type CharacterGameMode } from "@/lib/character-games";
+import { Localized, useLanguage } from "@/lib/i18n";
 
-export function ExampleWord({
-  word,
-  character,
-  vocabulary,
-}: {
-  word: string;
-  character: string;
-  vocabulary: Word[];
-}) {
-  const translation = vocabulary.find((item) => item.chinese === word)?.english;
-  const pieces = word.split(character);
-  return (
-    <div className="example-word-output">
-      <p lang="zh-Hans" className="example-word-glyphs">
-        {pieces.map((piece, index) => (
-          <span key={index}>
-            {piece}
-            {index < pieces.length - 1 && <mark>{character}</mark>}
-          </span>
-        ))}
-      </p>
-      {translation && <p className="meaning">{translation}</p>}
-    </div>
-  );
+export function ExampleWord({ word, character, vocabulary }: { word: string; character: string; vocabulary: Word[] }) {
+  const entry = vocabulary.find(item => item.chinese === word);
+  const pieces = character ? word.split(character) : [word];
+  return <div className="example-word-output" translate="no">
+    <p lang="zh-Hans" className="example-word-glyphs">{pieces.map((piece, index) => <span key={index}>{piece}{index < pieces.length - 1 && <mark>{character}</mark>}</span>)}</p>
+    {entry?.pinyin && <p className="pinyin">{entry.pinyin}</p>}
+    {entry?.english && <p className="meaning">{entry.english}</p>}
+  </div>;
 }
-
-export default function ExampleResponses({
-  attempts,
-  characters,
-  words,
-}: {
-  attempts: Attempt[];
-  characters: Word[];
-  words: Word[];
+export default function ExampleResponses({ attempts, characters, words, clearPlayer, ready }: {
+  attempts: Attempt[]; characters: Word[]; words: Word[]; ready: boolean;
+  clearPlayer: (player: string, mode: CharacterGameMode | "both") => boolean;
 }) {
-  const [selectedCharacter, setSelectedCharacter] = useState("");
-  const rows = useMemo(() => {
-    const characterMap = new Map(
-      characters.map((item) => [`char:${item.idx}`, item]),
-    );
-    return attempts
-      .filter(
-        (attempt) =>
-          attempt.mode === "examples" || attempt.mode === "top-example",
-      )
-      .map((attempt) => {
-        const separator = attempt.answer.indexOf(" | ");
-        const name =
-          separator < 0
-            ? "Unknown"
-            : attempt.answer.slice(0, separator).trim() || "Anonymous";
-        const savedOutput =
-          separator < 0
-            ? attempt.answer
-            : attempt.answer.slice(separator + 3).trim();
-        const example =
-          attempt.mode === "top-example"
-            ? savedOutput.replace(/^\d+ guesses? \| /, "").split(" / ")[0]
-            : savedOutput;
-        return {
-          attempt,
-          name,
-          example,
-          character: characterMap.get(attempt.item_id),
-        };
-      })
-      .filter((row) => row.example && row.character)
-      .sort((a, b) => a.attempt.created_at.localeCompare(b.attempt.created_at));
-  }, [attempts, characters]);
-  const characterOptions = [
-    ...new Set(rows.map((row) => row.character!.simp)),
-  ].sort();
-  const visible = (() => {
-    if (!selectedCharacter) return [];
-    const firstByPerson = new Map<string, (typeof rows)[number]>();
-    for (const row of rows) {
-      if (
-        row.character?.simp === selectedCharacter &&
-        !firstByPerson.has(row.name)
-      )
-        firstByPerson.set(row.name, row);
-    }
-    return [...firstByPerson.values()].sort((a, b) =>
-      a.name.localeCompare(b.name),
-    );
-  })();
-
-  return (
-    <>
-      <div className="page-heading">
-        <div>
-          <div className="eyebrow">COLLECTED RESPONSES</div>
-          <h1>
-            Character <em>examples.</em>
-          </h1>
-          <p>Choose a character to compare each person’s first response.</p>
-        </div>
+  const { t, language } = useLanguage();
+  const [selectedCharacter, setSelectedCharacter] = useState(characterCatalog[0].simp);
+  const [game, setGame] = useState<CharacterGameMode | "both">("both");
+  const [view, setView] = useState("first");
+  const [clearName, setClearName] = useState("");
+  const [clearMode, setClearMode] = useState<CharacterGameMode | "both">("both");
+  const [message, setMessage] = useState("");
+  const responses = useMemo(() => gameResponses(attempts, characters), [attempts, characters]);
+  const characterOptions = [...new Set([...characterCatalog.map(row => row.simp), ...responses.map(row => row.character)])];
+  const rows = responseGuesses(responses, selectedCharacter, game, view === "first");
+  const frequencies = guessFrequencies(rows, selectedCharacter);
+  const people = new Set(rows.map(row => playerKey(row.player))).size;
+  const players = [...new Map(responses.map(row => [playerKey(row.player), row.player])).values()].sort();
+  const entry = characterCatalog.find(row => row.simp === selectedCharacter);
+  const vocabulary = useMemo(() => [...characterCatalog.flatMap(row => row.top5), ...words], [words]);
+  function clear() {
+    if (!clearName) return;
+    const label = clearMode === "both" ? t("both character games") : t(modeNames[clearMode]);
+    if (!window.confirm(t('Clear all {game} answers for "{player}"? This cannot be undone.', { game: label, player: clearName }))) return;
+    if (clearPlayer(clearName, clearMode)) { setMessage("Player answers cleared."); setClearName(""); }
+    else setMessage("Could not save. Please free up device storage and retry.");
+  }
+  return <Localized>
+    <div className="page-heading"><div><div className="eyebrow">RESPONSE ANALYSIS</div><h1>Character responses</h1><p>Compare people’s first guesses or every guess, and see the most popular words.</p></div></div>
+    <section className="panel example-responses">
+      <div className="field-grid">
+        <label className="field"><span>Character</span><select aria-label="Character" value={selectedCharacter} onChange={event => setSelectedCharacter(event.target.value)}>{characterOptions.map(char => <option key={char} value={char}>{char}</option>)}</select></label>
+        <label className="field"><span>Game</span><select aria-label="Game" value={game} onChange={event => setGame(event.target.value as typeof game)}><option value="both">Both games</option><option value="examples">Character examples</option><option value="top-example">Guess the top example</option></select></label>
+        <label className="field"><span>Show</span><select aria-label="Show" value={view} onChange={event => setView(event.target.value)}><option value="first">First guess per player</option><option value="all">All guesses</option></select></label>
       </div>
-      <section className="panel example-responses">
-        <div className="section-line">
-          <div>
-            <h2>{visible.length} people</h2>
-            <p>First submitted response for the selected character</p>
-          </div>
-          <label className="field">
-            <span>Character</span>
-            <select
-              value={selectedCharacter}
-              onChange={(event) => setSelectedCharacter(event.target.value)}
-            >
-              <option value="">Choose a character</option>
-              {characterOptions.map((character) => (
-                <option key={character} value={character}>
-                  {character}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        {visible.length ? (
-          <ol className="example-response-list">
-            {visible.map(({ attempt, name, example, character }) => (
-              <li key={attempt.id}>
-                <div className="example-response-meta">
-                  <strong>{name}</strong>
-                  <span lang="zh-Hans">{character!.simp}</span>
-                  <time dateTime={attempt.created_at}>
-                    {new Date(attempt.created_at).toLocaleString()}
-                  </time>
-                </div>
-                <ExampleWord
-                  word={example}
-                  character={character!.simp}
-                  vocabulary={words}
-                />
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="empty">
-            {selectedCharacter
-              ? "No one has submitted an example for this character yet."
-              : "Choose a character to see each person’s first response."}
-          </p>
-        )}
-      </section>
-    </>
-  );
+      <p>{t("{people} players · {count} guesses", { people, count: rows.length })}</p>
+      <p className="helper">{view === "first" ? "Each player’s earliest guess across the selected games." : "Every saved guess, including repeated guesses and unfinished games."}</p>
+      <h2>Most guessed words</h2>
+      {frequencies.length ? <div className="table-scroll"><table className="guess-frequency-table"><thead><tr><th>Word</th><th>Guesses</th><th>Players</th><th>Share</th></tr></thead><tbody>{frequencies.map(row => <tr key={row.word}>
+        <td translate="no"><strong lang="zh-Hans">{row.word}</strong></td><td>{row.count}</td><td>{row.players.size}</td><td><meter min={0} max={rows.length} value={row.count} aria-label={t("{word}: {count} guesses", { word: row.word, count: row.count })} /> {Math.round(row.count / rows.length * 100)}%</td>
+      </tr>)}</tbody></table></div> : <p className="empty">No guesses for this character and game yet.</p>}
+      <h2>Player responses</h2>
+      <ol className="example-response-list">{rows.map(row => <li key={row.id}><div className="example-response-meta"><strong translate="no">{row.player}</strong><span>{modeNames[row.mode as CharacterGameMode]}</span><time dateTime={row.at}>{new Date(row.at).toLocaleString(language === "zh" ? "zh-CN" : "en-US")}</time></div><ExampleWord word={row.word} character={selectedCharacter} vocabulary={vocabulary} /></li>)}</ol>
+      {entry && <details className="ranked-catalog"><summary>Ranked examples: pinyin and English</summary><p>These rankings are editorial estimates of familiar everyday usages.</p><ol>{entry.top5.map(word => <li key={word.chinese} translate="no"><strong lang="zh-Hans">{word.chinese}</strong><span>{word.pinyin}</span><span>{word.english}</span></li>)}</ol></details>}
+    </section>
+    <section className="panel"><h2>Clear a player’s answers</h2><p>This clears the selected games across all characters for that player.</p><div className="field-grid">
+      <label className="field"><span>Player to clear</span><select aria-label="Player to clear" value={clearName} onChange={event => setClearName(event.target.value)}><option value="">Choose a player</option>{players.map(player => <option key={player} value={player} translate="no">{player}</option>)}</select></label>
+      <label className="field"><span>Games to clear</span><select aria-label="Games to clear" value={clearMode} onChange={event => setClearMode(event.target.value as typeof clearMode)}><option value="both">Both games</option><option value="examples">Character examples</option><option value="top-example">Guess the top example</option></select></label>
+    </div><button className="danger-button" disabled={!ready || !clearName} onClick={clear}>Clear player answers</button>{message && <p role="status">{message}</p>}</section>
+  </Localized>;
 }

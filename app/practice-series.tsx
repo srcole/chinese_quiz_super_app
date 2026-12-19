@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useMemo, useState } from "react";
 import type { Attempt } from "@/lib/study";
 import { practiceBuckets } from "@/lib/statistics";
@@ -25,7 +27,7 @@ export default function PracticeSeries({
     y: 220 - (b.count / ceiling) * 180,
   }));
   return (
-    <section className="panel" aria-label={title}>
+    <Localized><section className="panel" aria-label={title}>
       <h2>{title}</h2>
       <div className="field-grid">
         <label className="field">
@@ -120,6 +122,6 @@ export default function PracticeSeries({
           </details>
         </>
       )}
-    </section>
+    </section></Localized>
   );
 }

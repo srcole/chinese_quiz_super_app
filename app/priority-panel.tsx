@@ -1,4 +1,6 @@
 "use client";
+import { Localized } from "@/lib/i18n";
+
 import { useMemo, useState } from "react";
 import type { Word } from "@/lib/study";
 import {
@@ -58,7 +60,7 @@ export default function PriorityPanel({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <section className="panel">
+    <Localized><section className="panel">
       <h1>Priority changes</h1>
       <p>
         Your priorities are personal and survive vocabulary imports. Resetting a
@@ -113,7 +115,7 @@ export default function PriorityPanel({
       {filtered.slice(0, limit).map((r) => {
         const word = byId.get(r.word_id);
         return (
-          <article className="priority-entry" key={r.word_id}>
+          <Localized><article className="priority-entry" key={r.word_id}>
             <label className="check-field">
               <input
                 type="checkbox"
@@ -158,7 +160,7 @@ export default function PriorityPanel({
                 Reset to original
               </button>
             )}
-          </article>
+          </article></Localized>
         );
       })}
       {filtered.length > limit && (
@@ -186,6 +188,6 @@ export default function PriorityPanel({
           </button>
         )}
       </details>
-    </section>
+    </section></Localized>
   );
 }
