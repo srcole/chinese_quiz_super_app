@@ -23,7 +23,7 @@ export function itemsForMode(content: Content, mode: Mode): StudyItem[] {
         priority: null,
       })),
     );
-  if (mode === "characters")
+  if (mode === "characters" || mode === "examples")
     return content.characters.map((c) => ({
       id: `char:${c.idx}`,
       chinese: c.simp,

@@ -29,7 +29,7 @@ export default function ProgressPanel({
     [details, setDetails] = useState(false),
     [includeMultipleChoice, setIncludeMultipleChoice] = useState(false),
     [limit, setLimit] = useState(50);
-  const fixed = ["tones", "characters", "grammar"].includes(mode);
+  const fixed = ["tones", "characters", "grammar", "examples"].includes(mode);
   const dir = fixed ? "fixed" : direction;
   const items = useMemo(
     () =>
@@ -62,7 +62,7 @@ export default function ProgressPanel({
     () =>
       (Object.keys(modeNames) as Mode[]).flatMap((m) => {
         const all = itemsForMode(content, m);
-        const directions = ["tones", "characters", "grammar"].includes(m)
+        const directions = ["tones", "characters", "grammar", "examples"].includes(m)
           ? ["fixed"]
           : ["en-zh", "zh-en"];
         const priorities =

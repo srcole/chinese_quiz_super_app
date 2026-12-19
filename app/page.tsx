@@ -50,6 +50,7 @@ const descriptions: Record<Mode, string> = {
   sentences: "Put your vocabulary into practice.",
   characters: "Connect traditional and simplified forms.",
   grammar: "Make the patterns feel natural.",
+  examples: "Describe a character with a word that contains it.",
 };
 const icons: Record<Mode, string> = {
   vocabulary: "字",
@@ -58,6 +59,7 @@ const icons: Record<Mode, string> = {
   sentences: "句",
   characters: "體",
   grammar: "法",
+  examples: "例",
 };
 const reviewNames = {
   radical: "By radical",
@@ -194,6 +196,8 @@ export default function Home() {
     [tonePrompt, setTonePrompt] = useState(true),
     [charMin, setCharMin] = useState(""),
     [charMax, setCharMax] = useState("5");
+  const [examplePoolSize, setExamplePoolSize] = usePreference("zili-example-pool-size", 100);
+  const [exampleParticipant, setExampleParticipant] = useState("");
   const [includePhrases, setIncludePhrases] = useState(false),
     [includeSentences, setIncludeSentences] = useState(false),
     [vocabMax, setVocabMax] = useState(""),
@@ -352,6 +356,10 @@ export default function Home() {
           mode,
           character,
         }));
+    if (mode === "examples")
+      return content.characters
+        .slice(0, Math.max(1, Number(examplePoolSize) || 100))
+        .map((character) => ({ id: `char:${character.idx}`, mode, character }));
     if (mode === "grammar")
       return content.rules
         .filter(
@@ -395,6 +403,7 @@ export default function Home() {
       .map((word) => ({ id: `word:${word.id}`, mode, word }));
   }, [
     content,
+    examplePoolSize,
     words,
     mode,
     direction,
@@ -581,7 +590,9 @@ export default function Home() {
       item_id: q.id,
       mode: q.mode,
       direction: quizDirection(q.mode, direction),
-      answer: choices.length
+      answer: q.mode === "examples"
+        ? `${exampleParticipant.trim()} | ${answer.trim()}`
+        : choices.length
         ? choiceLabel(
             choices.find((word) => word.id === answer)!,
             direction,
@@ -601,7 +612,7 @@ export default function Home() {
     if (autoAudio)
       audio.play(
         feedbackSpeech(q, a.correct).map((text) => ({ text, row: 0 })),
-        { gap: q.mode === "tones" || q.mode === "characters" ? 0 : audio.gap },
+        { gap: q.mode === "tones" || q.mode === "characters" || q.mode === "examples" ? 0 : audio.gap },
       );
   }
   function next() {
@@ -961,16 +972,18 @@ export default function Home() {
                     </Field>
                   )}
                   {mode !== "grammar" && (
-                    <Field label="Maximum priority">
+                    <Field label={mode === "examples" ? "Character pool size" : "Maximum priority"}>
                       <input
                         type="number"
                         min="1"
                         placeholder="Any"
                         value={
-                          mode === "characters" ? charMax : filters.priority
+                          mode === "examples" ? examplePoolSize : mode === "characters" ? charMax : filters.priority
                         }
                         onChange={(e) =>
-                          mode === "characters"
+                          mode === "examples"
+                            ? setExamplePoolSize(Math.max(1, Number(e.target.value) || 1))
+                            : mode === "characters"
                             ? setCharMax(e.target.value)
                             : updateFilter("priority", e.target.value)
                         }
@@ -1128,6 +1141,13 @@ export default function Home() {
                   )}
                   {mode === "grammar" ? (
                     grammarFields()
+                  ) : mode === "examples" ? (
+                    <div className="field-grid">
+                      <Field label="Your name">
+                        <input value={exampleParticipant} onChange={(e) => setExampleParticipant(e.target.value)} placeholder="Who is answering?" autoComplete="name" />
+                      </Field>
+                      <p className="helper">Your name is saved with each example you submit.</p>
+                    </div>
                   ) : mode === "characters" ? (
                     <div className="field-grid">
                       <Field label="Minimum character priority">
@@ -1303,6 +1323,7 @@ export default function Home() {
                     className="primary"
                     disabled={
                       !eligible.length ||
+                      (mode === "examples" && !exampleParticipant.trim()) ||
                       !progress.ready ||
                       !promptHistory.ready
                     }
@@ -1442,7 +1463,9 @@ export default function Home() {
                     <div className="eyebrow">
                       {q.mode === "tones"
                         ? "LISTEN FOR THE DICTIONARY TONES"
-                        : q.mode === "characters"
+                        : q.mode === "examples"
+                          ? "GIVE A WORD CONTAINING THIS CHARACTER"
+                          : q.mode === "characters"
                           ? "WRITE THE SIMPLIFIED CHARACTER"
                           : q.mode === "grammar" || q.mode === "sentences"
                             ? "WRITE THE SENTENCE IN CHINESE"
@@ -1489,11 +1512,8 @@ export default function Home() {
                       </>
                     )}
                     {q.character && (
-                      <h1 className="character-prompt" lang="zh-Hant">
-                        <TraditionalText
-                          traditional={q.character.trad}
-                          simplified={q.character.simp}
-                        />
+                      <h1 className="character-prompt" lang={q.mode === "examples" ? "zh-Hans" : "zh-Hant"}>
+                        {q.mode === "examples" ? q.character.simp : <TraditionalText traditional={q.character.trad} simplified={q.character.simp} />}
                       </h1>
                     )}
                     {q.exercise && (
@@ -1531,7 +1551,9 @@ export default function Home() {
                       ) : (
                         <Field
                           label={
-                            q.mode === "tones"
+                            q.mode === "examples"
+                              ? "A Chinese word containing this character"
+                              : q.mode === "tones"
                               ? "Tone numbers (neutral tone = 5)"
                               : "Your answer"
                           }
@@ -1555,7 +1577,9 @@ export default function Home() {
                             placeholder={
                               q.mode === "tones"
                                 ? "e.g. 13"
-                                : "Type your answer…"
+                                : q.mode === "examples"
+                                  ? "e.g. 自豪"
+                                  : "Type your answer…"
                             }
                             readOnly={!!submitted}
                           />
@@ -1579,7 +1603,9 @@ export default function Home() {
                           ? submitted.overridden
                             ? "✓ Answer accepted"
                             : "✓ You got it"
-                          : "○ Not in the accepted answer list"}
+                          : q.mode === "examples"
+                            ? "○ This word doesn’t contain the character"
+                            : "○ Not in the accepted answer list"}
                       </h2>
                       <button
                         className="quiet"
@@ -1601,7 +1627,9 @@ export default function Home() {
                         ◖)) Replay feedback
                       </button>
                     </div>
-                    {!submitted.correct && (
+                    {q.mode === "examples" ? (
+                      <p>Your example is saved with this character so it can be reviewed with the collected responses.</p>
+                    ) : !submitted.correct && (
                       <p>
                         Your answer: <strong>{submitted.answer}</strong>.
                         Compare with the answer below; other translations may

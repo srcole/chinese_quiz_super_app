@@ -22,7 +22,13 @@ export type Content = {
   generatedAt: string;
 };
 export type Mode =
-  "vocabulary" | "idioms" | "tones" | "sentences" | "characters" | "grammar";
+  | "vocabulary"
+  | "idioms"
+  | "tones"
+  | "sentences"
+  | "characters"
+  | "grammar"
+  | "examples";
 export type Direction = "en-zh" | "zh-en";
 export type Attempt = {
   id: string;
@@ -77,6 +83,7 @@ export const modeNames: Record<Mode, string> = {
   sentences: "Sentence application",
   characters: "Traditional characters",
   grammar: "Grammar",
+  examples: "Character examples",
 };
 export function normalize(value: string) {
   return value
