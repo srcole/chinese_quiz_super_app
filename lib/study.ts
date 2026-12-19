@@ -28,7 +28,8 @@ export type Mode =
   | "sentences"
   | "characters"
   | "grammar"
-  | "examples";
+  | "examples"
+  | "top-example";
 export type Direction = "en-zh" | "zh-en";
 export type Attempt = {
   id: string;
@@ -84,6 +85,7 @@ export const modeNames: Record<Mode, string> = {
   characters: "Traditional characters",
   grammar: "Grammar",
   examples: "Character examples",
+  "top-example": "Guess the top example",
 };
 export function normalize(value: string) {
   return value
@@ -171,6 +173,7 @@ export type Question = {
   character?: Word;
   rule?: Rule;
   exercise?: Exercise;
+  groundTruth?: { top5: { id: string; chinese: string; english: string }[] };
 };
 export function acceptedAnswers(q: Question, d: Direction) {
   if (q.exercise) return q.exercise.accepted_answers;

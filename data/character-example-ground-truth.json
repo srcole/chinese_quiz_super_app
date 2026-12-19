@@ -1,0 +1,3106 @@
+{
+  "version": 1,
+  "source": "Bundled vocabulary ranked by commonness, then study priority, word length, and ID.",
+  "characters": [
+    {
+      "idx": "2",
+      "simp": "来",
+      "top5": [
+        {
+          "id": "4278",
+          "chinese": "起不来",
+          "english": "can't get up"
+        },
+        {
+          "id": "916",
+          "chinese": "以来",
+          "english": "since"
+        },
+        {
+          "id": "4243",
+          "chinese": "想起来",
+          "english": "to suddenly remember"
+        },
+        {
+          "id": "769",
+          "chinese": "未来",
+          "english": "future"
+        },
+        {
+          "id": "2176",
+          "chinese": "看来",
+          "english": "it seems"
+        }
+      ]
+    },
+    {
+      "idx": "3",
+      "simp": "国",
+      "top5": [
+        {
+          "id": "4037",
+          "chinese": "国际中心",
+          "english": "international center"
+        },
+        {
+          "id": "32",
+          "chinese": "爱国",
+          "english": "patriotic"
+        },
+        {
+          "id": "2498",
+          "chinese": "国企",
+          "english": "state-owned enterprises"
+        },
+        {
+          "id": "7465",
+          "chinese": "国庆节",
+          "english": "National Day"
+        },
+        {
+          "id": "6850",
+          "chinese": "一国两制",
+          "english": "one country, two systems"
+        }
+      ]
+    },
+    {
+      "idx": "4",
+      "simp": "个",
+      "top5": [
+        {
+          "id": "598",
+          "chinese": "个人",
+          "english": "personal;individual"
+        },
+        {
+          "id": "1446",
+          "chinese": "个性",
+          "english": "personality;individuality"
+        },
+        {
+          "id": "1434",
+          "chinese": "个人主义",
+          "english": "individualism"
+        },
+        {
+          "id": "3842",
+          "chinese": "个人资料",
+          "english": "profile"
+        },
+        {
+          "id": "5028",
+          "chinese": "个人信息",
+          "english": "personal information"
+        }
+      ]
+    },
+    {
+      "idx": "5",
+      "simp": "说",
+      "top5": [
+        {
+          "id": "587",
+          "chinese": "小说",
+          "english": "novel"
+        },
+        {
+          "id": "747",
+          "chinese": "说明",
+          "english": "to explain; explanation; instructions; to demonstrate"
+        },
+        {
+          "id": "5631",
+          "chinese": "说错",
+          "english": "to misspeak"
+        },
+        {
+          "id": "369",
+          "chinese": "传说",
+          "english": "legend;folklore"
+        },
+        {
+          "id": "1340",
+          "chinese": "据说",
+          "english": "allegedly;it is said that"
+        }
+      ]
+    },
+    {
+      "idx": "7",
+      "simp": "为",
+      "top5": [
+        {
+          "id": "6214",
+          "chinese": "为啥",
+          "english": "why"
+        },
+        {
+          "id": "3468",
+          "chinese": "惊为天人",
+          "english": "Stunning"
+        },
+        {
+          "id": "1603",
+          "chinese": "违法行为",
+          "english": "illegal behavior"
+        },
+        {
+          "id": "8119",
+          "chinese": "人为",
+          "english": "artificial;man-made"
+        },
+        {
+          "id": "6024",
+          "chinese": "自以为是",
+          "english": "opinionated;to believe oneself infallible"
+        }
+      ]
+    },
+    {
+      "idx": "8",
+      "simp": "时",
+      "top5": [
+        {
+          "id": "1134",
+          "chinese": "时差",
+          "english": "time difference; time-zone difference"
+        },
+        {
+          "id": "1637",
+          "chinese": "平时",
+          "english": "usually"
+        },
+        {
+          "id": "68",
+          "chinese": "随时",
+          "english": "at any time"
+        },
+        {
+          "id": "586",
+          "chinese": "同时",
+          "english": "at the same time;simultaneously"
+        },
+        {
+          "id": "1376",
+          "chinese": "计时器",
+          "english": "timer"
+        }
+      ]
+    },
+    {
+      "idx": "9",
+      "simp": "会",
+      "top5": [
+        {
+          "id": "738",
+          "chinese": "机会",
+          "english": "opportunity;chance"
+        },
+        {
+          "id": "1023",
+          "chinese": "音乐会",
+          "english": "concert"
+        },
+        {
+          "id": "8901",
+          "chinese": "会员",
+          "english": "member"
+        },
+        {
+          "id": "1120",
+          "chinese": "会议室",
+          "english": "meeting room"
+        },
+        {
+          "id": "1022",
+          "chinese": "演唱会",
+          "english": "concert (vocal)"
+        }
+      ]
+    },
+    {
+      "idx": "10",
+      "simp": "过",
+      "top5": [
+        {
+          "id": "1606",
+          "chinese": "通过",
+          "english": "to pass"
+        },
+        {
+          "id": "3951",
+          "chinese": "过年",
+          "english": "Chinese New Year;celebrate new year"
+        },
+        {
+          "id": "5691",
+          "chinese": "超过",
+          "english": "exceed"
+        },
+        {
+          "id": "9050",
+          "chinese": "经过",
+          "english": "to pass by; go through"
+        },
+        {
+          "id": "7273",
+          "chinese": "过敏",
+          "english": "allergy"
+        }
+      ]
+    },
+    {
+      "idx": "11",
+      "simp": "学",
+      "top5": [
+        {
+          "id": "5884",
+          "chinese": "大学",
+          "english": "university"
+        },
+        {
+          "id": "885",
+          "chinese": "学期",
+          "english": "semester;term"
+        },
+        {
+          "id": "645",
+          "chinese": "化学",
+          "english": "chemistry"
+        },
+        {
+          "id": "777",
+          "chinese": "文学",
+          "english": "literature"
+        },
+        {
+          "id": "3872",
+          "chinese": "学霸",
+          "english": "straight A student"
+        }
+      ]
+    },
+    {
+      "idx": "12",
+      "simp": "对",
+      "top5": [
+        {
+          "id": "537",
+          "chinese": "反对",
+          "english": "to oppose"
+        },
+        {
+          "id": "1091",
+          "chinese": "对手",
+          "english": "opponent"
+        },
+        {
+          "id": "5628",
+          "chinese": "猜对",
+          "english": "to guess correctly"
+        },
+        {
+          "id": "2982",
+          "chinese": "对象",
+          "english": "beau;sweetheart"
+        },
+        {
+          "id": "5629",
+          "chinese": "说对",
+          "english": "to say correctly"
+        }
+      ]
+    },
+    {
+      "idx": "13",
+      "simp": "里",
+      "top5": [
+        {
+          "id": "91",
+          "chinese": "公里",
+          "english": "kilometer"
+        },
+        {
+          "id": "9238",
+          "chinese": "阿里味",
+          "english": "Alibaba-style corporate culture or mannerisms"
+        },
+        {
+          "id": "3771",
+          "chinese": "屋里",
+          "english": "indoor"
+        },
+        {
+          "id": "92",
+          "chinese": "英里",
+          "english": "mile"
+        },
+        {
+          "id": "602",
+          "chinese": "邻里",
+          "english": "neighborhood"
+        }
+      ]
+    },
+    {
+      "idx": "14",
+      "simp": "后",
+      "top5": [
+        {
+          "id": "1387",
+          "chinese": "后果",
+          "english": "consequence"
+        },
+        {
+          "id": "1343",
+          "chinese": "落后",
+          "english": "backwards (thinking);to fall behind;lagging"
+        },
+        {
+          "id": "4534",
+          "chinese": "后面",
+          "english": "backside;behind"
+        },
+        {
+          "id": "2674",
+          "chinese": "后缀",
+          "english": "suffix"
+        },
+        {
+          "id": "5151",
+          "chinese": "后端",
+          "english": "back end"
+        }
+      ]
+    },
+    {
+      "idx": "16",
+      "simp": "没",
+      "top5": [
+        {
+          "id": "1424",
+          "chinese": "没事找事",
+          "english": "looking for trouble"
+        },
+        {
+          "id": "8377",
+          "chinese": "没话找话",
+          "english": "to make small talk;awkward conversation"
+        },
+        {
+          "id": "5995",
+          "chinese": "没戏",
+          "english": "no chance"
+        },
+        {
+          "id": "8123",
+          "chinese": "没福硬享",
+          "english": "to force enjoyment beyond one's means"
+        },
+        {
+          "id": "8174",
+          "chinese": "功不可没",
+          "english": "indispensable contribution"
+        }
+      ]
+    },
+    {
+      "idx": "17",
+      "simp": "于",
+      "top5": [
+        {
+          "id": "308",
+          "chinese": "等于",
+          "english": "equals"
+        },
+        {
+          "id": "3441",
+          "chinese": "少于",
+          "english": "less than"
+        },
+        {
+          "id": "8896",
+          "chinese": "属于",
+          "english": "belong to"
+        },
+        {
+          "id": "3849",
+          "chinese": "善于",
+          "english": "good at;to be adept at"
+        },
+        {
+          "id": "1602",
+          "chinese": "过于",
+          "english": "too;excessive"
+        }
+      ]
+    },
+    {
+      "idx": "19",
+      "simp": "发",
+      "top5": [
+        {
+          "id": "1217",
+          "chinese": "发球",
+          "english": "serve (ball)"
+        },
+        {
+          "id": "1416",
+          "chinese": "发现",
+          "english": "to discover"
+        },
+        {
+          "id": "4342",
+          "chinese": "出发",
+          "english": "to set off;depart"
+        },
+        {
+          "id": "344",
+          "chinese": "发明",
+          "english": "to invent;invention"
+        },
+        {
+          "id": "1286",
+          "chinese": "发音",
+          "english": "pronunciation"
+        }
+      ]
+    },
+    {
+      "idx": "20",
+      "simp": "当",
+      "top5": [
+        {
+          "id": "7903",
+          "chinese": "相当",
+          "english": "quite;equivalent to"
+        },
+        {
+          "id": "2309",
+          "chinese": "当地人",
+          "english": "locals"
+        },
+        {
+          "id": "320",
+          "chinese": "当代",
+          "english": "contemporary;present"
+        },
+        {
+          "id": "4034",
+          "chinese": "当前",
+          "english": "current;present"
+        },
+        {
+          "id": "8977",
+          "chinese": "当季",
+          "english": "in season"
+        }
+      ]
+    },
+    {
+      "idx": "21",
+      "simp": "开",
+      "top5": [
+        {
+          "id": "5612",
+          "chinese": "打开",
+          "english": "to open"
+        },
+        {
+          "id": "444",
+          "chinese": "开心",
+          "english": "happy"
+        },
+        {
+          "id": "4237",
+          "chinese": "打不开",
+          "english": "cannot open"
+        },
+        {
+          "id": "5614",
+          "chinese": "分开",
+          "english": "to separate"
+        },
+        {
+          "id": "2217",
+          "chinese": "开放",
+          "english": "open"
+        }
+      ]
+    },
+    {
+      "idx": "22",
+      "simp": "实",
+      "top5": [
+        {
+          "id": "317",
+          "chinese": "其实",
+          "english": "actually"
+        },
+        {
+          "id": "54",
+          "chinese": "实验",
+          "english": "experiment"
+        },
+        {
+          "id": "1766",
+          "chinese": "确实",
+          "english": "indeed;true"
+        },
+        {
+          "id": "55",
+          "chinese": "实验室",
+          "english": "laboratory"
+        },
+        {
+          "id": "3314",
+          "chinese": "事实上",
+          "english": "In fact"
+        }
+      ]
+    },
+    {
+      "idx": "23",
+      "simp": "经",
+      "top5": [
+        {
+          "id": "493",
+          "chinese": "经理",
+          "english": "manager"
+        },
+        {
+          "id": "2718",
+          "chinese": "经常",
+          "english": "often"
+        },
+        {
+          "id": "9050",
+          "chinese": "经过",
+          "english": "to pass by; go through"
+        },
+        {
+          "id": "1412",
+          "chinese": "经历",
+          "english": "experience; to experience; to go through"
+        },
+        {
+          "id": "2101",
+          "chinese": "经验",
+          "english": "experience"
+        }
+      ]
+    },
+    {
+      "idx": "24",
+      "simp": "进",
+      "top5": [
+        {
+          "id": "8097",
+          "chinese": "进步",
+          "english": "progress; to improve; progressive"
+        },
+        {
+          "id": "938",
+          "chinese": "先进",
+          "english": "advanced; progressive"
+        },
+        {
+          "id": "348",
+          "chinese": "进口",
+          "english": "import"
+        },
+        {
+          "id": "3825",
+          "chinese": "进口税",
+          "english": "import tax"
+        },
+        {
+          "id": "2490",
+          "chinese": "上进",
+          "english": "make progress;ambitious;motivated"
+        }
+      ]
+    },
+    {
+      "idx": "25",
+      "simp": "现",
+      "top5": [
+        {
+          "id": "1416",
+          "chinese": "发现",
+          "english": "to discover"
+        },
+        {
+          "id": "40",
+          "chinese": "现代",
+          "english": "modern"
+        },
+        {
+          "id": "2790",
+          "chinese": "现金",
+          "english": "cash"
+        },
+        {
+          "id": "453",
+          "chinese": "现象",
+          "english": "phenomenon"
+        },
+        {
+          "id": "1763",
+          "chinese": "体现",
+          "english": "reflect;embodies"
+        }
+      ]
+    },
+    {
+      "idx": "26",
+      "simp": "长",
+      "top5": [
+        {
+          "id": "5649",
+          "chinese": "长大",
+          "english": "to grow up"
+        },
+        {
+          "id": "6327",
+          "chinese": "家长",
+          "english": "parent;guardian"
+        },
+        {
+          "id": "7978",
+          "chinese": "市长",
+          "english": "mayor"
+        },
+        {
+          "id": "5920",
+          "chinese": "队长",
+          "english": "team captain"
+        },
+        {
+          "id": "294",
+          "chinese": "长期",
+          "english": "long-term"
+        }
+      ]
+    },
+    {
+      "idx": "27",
+      "simp": "动",
+      "top5": [
+        {
+          "id": "162",
+          "chinese": "动物",
+          "english": "animal"
+        },
+        {
+          "id": "3412",
+          "chinese": "动词",
+          "english": "verb"
+        },
+        {
+          "id": "7065",
+          "chinese": "感动",
+          "english": "touched"
+        },
+        {
+          "id": "8005",
+          "chinese": "行动",
+          "english": "action"
+        },
+        {
+          "id": "141",
+          "chinese": "自动",
+          "english": "automatic"
+        }
+      ]
+    },
+    {
+      "idx": "28",
+      "simp": "样",
+      "top5": [
+        {
+          "id": "3893",
+          "chinese": "各种各样",
+          "english": "all sorts;various"
+        },
+        {
+          "id": "1413",
+          "chinese": "多样化",
+          "english": "diversity;to diversify"
+        },
+        {
+          "id": "7930",
+          "chinese": "一模一样",
+          "english": "exactly the same"
+        },
+        {
+          "id": "4280",
+          "chinese": "样品",
+          "english": "sample"
+        },
+        {
+          "id": "411",
+          "chinese": "花样",
+          "english": "pattern;variety;style;trick"
+        }
+      ]
+    },
+    {
+      "idx": "29",
+      "simp": "头",
+      "top5": [
+        {
+          "id": "4085",
+          "chinese": "点头",
+          "english": "nod"
+        },
+        {
+          "id": "4931",
+          "chinese": "插头",
+          "english": "plug"
+        },
+        {
+          "id": "6474",
+          "chinese": "梳头",
+          "english": "comb hair"
+        },
+        {
+          "id": "7595",
+          "chinese": "头盔",
+          "english": "helmet"
+        },
+        {
+          "id": "897",
+          "chinese": "头等舱",
+          "english": "first class"
+        }
+      ]
+    },
+    {
+      "idx": "30",
+      "simp": "机",
+      "top5": [
+        {
+          "id": "301",
+          "chinese": "手机",
+          "english": "cell phone"
+        },
+        {
+          "id": "397",
+          "chinese": "飞机",
+          "english": "airplane"
+        },
+        {
+          "id": "401",
+          "chinese": "相机",
+          "english": "camera"
+        },
+        {
+          "id": "738",
+          "chinese": "机会",
+          "english": "opportunity;chance"
+        },
+        {
+          "id": "2603",
+          "chinese": "司机",
+          "english": "driver;chauffeur"
+        }
+      ]
+    },
+    {
+      "idx": "31",
+      "simp": "无",
+      "top5": [
+        {
+          "id": "237",
+          "chinese": "无花果",
+          "english": "fig"
+        },
+        {
+          "id": "4340",
+          "chinese": "无人机",
+          "english": "drone"
+        },
+        {
+          "id": "101",
+          "chinese": "无聊",
+          "english": "bored;boring"
+        },
+        {
+          "id": "952",
+          "chinese": "无论",
+          "english": "regardless;no matter what"
+        },
+        {
+          "id": "4147",
+          "chinese": "无限",
+          "english": "unlimited"
+        }
+      ]
+    },
+    {
+      "idx": "32",
+      "simp": "关",
+      "top5": [
+        {
+          "id": "784",
+          "chinese": "关机",
+          "english": "to turn off"
+        },
+        {
+          "id": "539",
+          "chinese": "关心",
+          "english": "to care about"
+        },
+        {
+          "id": "635",
+          "chinese": "海关",
+          "english": "customs"
+        },
+        {
+          "id": "2231",
+          "chinese": "关注",
+          "english": "focus on;to follow"
+        },
+        {
+          "id": "3844",
+          "chinese": "恋爱关系",
+          "english": "romantic relationship"
+        }
+      ]
+    },
+    {
+      "idx": "33",
+      "simp": "从",
+      "top5": [
+        {
+          "id": "2559",
+          "chinese": "从事",
+          "english": "to engage in;to do"
+        },
+        {
+          "id": "6015",
+          "chinese": "服从",
+          "english": "obedient;obey"
+        },
+        {
+          "id": "1092",
+          "chinese": "从不",
+          "english": "never"
+        },
+        {
+          "id": "8240",
+          "chinese": "从零开始",
+          "english": "to start from scratch"
+        },
+        {
+          "id": "4814",
+          "chinese": "从众心理",
+          "english": "herd mentality"
+        }
+      ]
+    },
+    {
+      "idx": "34",
+      "simp": "见",
+      "top5": [
+        {
+          "id": "5591",
+          "chinese": "看见",
+          "english": "to catch sight of"
+        },
+        {
+          "id": "149",
+          "chinese": "意见",
+          "english": "opinion"
+        },
+        {
+          "id": "3625",
+          "chinese": "常见问题",
+          "english": "FAQ"
+        },
+        {
+          "id": "452",
+          "chinese": "可见",
+          "english": "clear;can be seen;clearly be seen"
+        },
+        {
+          "id": "5592",
+          "chinese": "闻见",
+          "english": "to notice a smell"
+        }
+      ]
+    },
+    {
+      "idx": "35",
+      "simp": "马",
+      "top5": [
+        {
+          "id": "392",
+          "chinese": "马上",
+          "english": "immediately;at once;right away"
+        },
+        {
+          "id": "3398",
+          "chinese": "牛马",
+          "english": "workhorse"
+        },
+        {
+          "id": "4150",
+          "chinese": "斑马线",
+          "english": "crosswalk"
+        },
+        {
+          "id": "138",
+          "chinese": "立马",
+          "english": "immediately"
+        },
+        {
+          "id": "188",
+          "chinese": "河马",
+          "english": "hippo"
+        }
+      ]
+    },
+    {
+      "idx": "36",
+      "simp": "车",
+      "top5": [
+        {
+          "id": "389",
+          "chinese": "火车",
+          "english": "train"
+        },
+        {
+          "id": "417",
+          "chinese": "汽车",
+          "english": "car"
+        },
+        {
+          "id": "418",
+          "chinese": "自行车",
+          "english": "bicycle"
+        },
+        {
+          "id": "420",
+          "chinese": "出租车",
+          "english": "taxi"
+        },
+        {
+          "id": "8853",
+          "chinese": "公交车",
+          "english": "bus"
+        }
+      ]
+    },
+    {
+      "idx": "37",
+      "simp": "记",
+      "top5": [
+        {
+          "id": "828",
+          "chinese": "笔记",
+          "english": "notes;to write down"
+        },
+        {
+          "id": "703",
+          "chinese": "笔记本",
+          "english": "notebook"
+        },
+        {
+          "id": "704",
+          "chinese": "笔记本电脑",
+          "english": "laptop"
+        },
+        {
+          "id": "6941",
+          "chinese": "记者",
+          "english": "reporter"
+        },
+        {
+          "id": "1572",
+          "chinese": "登记",
+          "english": "registration"
+        }
+      ]
+    },
+    {
+      "idx": "38",
+      "simp": "东",
+      "top5": [
+        {
+          "id": "388",
+          "chinese": "东西",
+          "english": "thing;stuff"
+        },
+        {
+          "id": "737",
+          "chinese": "房东",
+          "english": "landlord"
+        },
+        {
+          "id": "6521",
+          "chinese": "东海岸",
+          "english": "East Coast"
+        },
+        {
+          "id": "8370",
+          "chinese": "福如东海",
+          "english": "happiness as vast as the East Sea (blessing)"
+        },
+        {
+          "id": "8997",
+          "chinese": "美东时间",
+          "english": "US Eastern Time"
+        }
+      ]
+    },
+    {
+      "idx": "39",
+      "simp": "难",
+      "top5": [
+        {
+          "id": "515",
+          "chinese": "难受",
+          "english": "uncomfortable;to feel unwell"
+        },
+        {
+          "id": "3881",
+          "chinese": "难听",
+          "english": "unpleasant (to hear)"
+        },
+        {
+          "id": "651",
+          "chinese": "困难",
+          "english": "difficult;challenging"
+        },
+        {
+          "id": "4263",
+          "chinese": "难度",
+          "english": "difficulty"
+        },
+        {
+          "id": "4233",
+          "chinese": "难读",
+          "english": "difficult to read"
+        }
+      ]
+    },
+    {
+      "idx": "40",
+      "simp": "点",
+      "top5": [
+        {
+          "id": "3730",
+          "chinese": "地点",
+          "english": "location point"
+        },
+        {
+          "id": "4085",
+          "chinese": "点头",
+          "english": "nod"
+        },
+        {
+          "id": "2574",
+          "chinese": "特点",
+          "english": "characteristic feature;trait"
+        },
+        {
+          "id": "677",
+          "chinese": "重点",
+          "english": "focus;key;main point"
+        },
+        {
+          "id": "1103",
+          "chinese": "点钟",
+          "english": "o'clock"
+        }
+      ]
+    },
+    {
+      "idx": "42",
+      "simp": "声",
+      "top5": [
+        {
+          "id": "1082",
+          "chinese": "声调",
+          "english": "tone (Chinese)"
+        },
+        {
+          "id": "1390",
+          "chinese": "大声",
+          "english": "loud"
+        },
+        {
+          "id": "7528",
+          "chinese": "回声",
+          "english": "echo"
+        },
+        {
+          "id": "6263",
+          "chinese": "有声书",
+          "english": "audiobook"
+        },
+        {
+          "id": "1177",
+          "chinese": "铃声",
+          "english": "ring;ringtone"
+        }
+      ]
+    },
+    {
+      "idx": "43",
+      "simp": "报",
+      "top5": [
+        {
+          "id": "771",
+          "chinese": "天气预报",
+          "english": "weather forecast"
+        },
+        {
+          "id": "1074",
+          "chinese": "报名",
+          "english": "to sign up;register;enroll"
+        },
+        {
+          "id": "947",
+          "chinese": "预报",
+          "english": "forecast"
+        },
+        {
+          "id": "286",
+          "chinese": "报告",
+          "english": "to report"
+        },
+        {
+          "id": "2200",
+          "chinese": "报道",
+          "english": "reports"
+        }
+      ]
+    },
+    {
+      "idx": "44",
+      "simp": "将",
+      "top5": [
+        {
+          "id": "849",
+          "chinese": "即将",
+          "english": "upcoming;coming soon;on the verge of"
+        },
+        {
+          "id": "6278",
+          "chinese": "将错就错",
+          "english": "make the best of a mistake"
+        },
+        {
+          "id": "6279",
+          "chinese": "将计就计",
+          "english": "turn tables"
+        },
+        {
+          "id": "3878",
+          "chinese": "将信将疑",
+          "english": "skeptical;doubtful"
+        },
+        {
+          "id": "9147",
+          "chinese": "将军",
+          "english": "general"
+        }
+      ]
+    },
+    {
+      "idx": "45",
+      "simp": "写",
+      "top5": [
+        {
+          "id": "146",
+          "chinese": "大写",
+          "english": "capitalize"
+        },
+        {
+          "id": "1019",
+          "chinese": "缩写",
+          "english": "abbreviation"
+        },
+        {
+          "id": "4826",
+          "chinese": "手写",
+          "english": "handwriting"
+        },
+        {
+          "id": "7781",
+          "chinese": "写字楼",
+          "english": "office building"
+        },
+        {
+          "id": "2327",
+          "chinese": "填写",
+          "english": "fill in"
+        }
+      ]
+    },
+    {
+      "idx": "46",
+      "simp": "亲",
+      "top5": [
+        {
+          "id": "6325",
+          "chinese": "父亲",
+          "english": "father (formal)"
+        },
+        {
+          "id": "6326",
+          "chinese": "母亲",
+          "english": "mother (formal)"
+        },
+        {
+          "id": "4103",
+          "chinese": "相亲",
+          "english": "to meet a prospective partner through an arranged introduction; matchmaking date"
+        },
+        {
+          "id": "1288",
+          "chinese": "亲密",
+          "english": "close;intimate"
+        },
+        {
+          "id": "2405",
+          "chinese": "相亲角",
+          "english": "blind date corner"
+        }
+      ]
+    },
+    {
+      "idx": "47",
+      "simp": "爱",
+      "top5": [
+        {
+          "id": "36",
+          "chinese": "可爱",
+          "english": "cute"
+        },
+        {
+          "id": "4251",
+          "chinese": "偏爱",
+          "english": "to favor;preference"
+        },
+        {
+          "id": "4509",
+          "chinese": "做爱",
+          "english": "make love"
+        },
+        {
+          "id": "4504",
+          "chinese": "谈恋爱",
+          "english": "to be in a romantic relationship"
+        },
+        {
+          "id": "2569",
+          "chinese": "热爱",
+          "english": "passionate;deep love;to love ardently"
+        }
+      ]
+    },
+    {
+      "idx": "48",
+      "simp": "张",
+      "top5": [
+        {
+          "id": "60",
+          "chinese": "紧张",
+          "english": "nervous"
+        },
+        {
+          "id": "4759",
+          "chinese": "纸张",
+          "english": "paper"
+        },
+        {
+          "id": "1930",
+          "chinese": "脆藕干张卷",
+          "english": "wrap with crunchy lotus root and tofu sheets"
+        },
+        {
+          "id": "7537",
+          "chinese": "东张西望",
+          "english": "to look around in all directions"
+        },
+        {
+          "id": "4187",
+          "chinese": "明目张胆",
+          "english": "brazen"
+        }
+      ]
+    },
+    {
+      "idx": "50",
+      "simp": "认",
+      "top5": [
+        {
+          "id": "3607",
+          "chinese": "默认",
+          "english": "default"
+        },
+        {
+          "id": "913",
+          "chinese": "认可",
+          "english": "to approve;approval"
+        },
+        {
+          "id": "1157",
+          "chinese": "承认",
+          "english": "to admit;recognize"
+        },
+        {
+          "id": "3541",
+          "chinese": "认知领域",
+          "english": "field of knowledge"
+        },
+        {
+          "id": "3687",
+          "chinese": "实名认证",
+          "english": "Real-name authentication"
+        }
+      ]
+    },
+    {
+      "idx": "51",
+      "simp": "边",
+      "top5": [
+        {
+          "id": "341",
+          "chinese": "身边",
+          "english": "beside;on hand;around"
+        },
+        {
+          "id": "8127",
+          "chinese": "江边",
+          "english": "riverside"
+        },
+        {
+          "id": "44",
+          "chinese": "六边形",
+          "english": "hexagon"
+        },
+        {
+          "id": "816",
+          "chinese": "边境",
+          "english": "border;frontier"
+        },
+        {
+          "id": "3142",
+          "chinese": "路边摊",
+          "english": "Roadside stalls"
+        }
+      ]
+    },
+    {
+      "idx": "52",
+      "simp": "变",
+      "top5": [
+        {
+          "id": "5588",
+          "chinese": "变成",
+          "english": "to turn into"
+        },
+        {
+          "id": "993",
+          "chinese": "变态",
+          "english": "abnormal;pervert"
+        },
+        {
+          "id": "960",
+          "chinese": "全球变暖",
+          "english": "global warming"
+        },
+        {
+          "id": "9055",
+          "chinese": "转变",
+          "english": "to transform; change"
+        },
+        {
+          "id": "7479",
+          "chinese": "变道",
+          "english": "change lanes"
+        }
+      ]
+    },
+    {
+      "idx": "54",
+      "simp": "问",
+      "top5": [
+        {
+          "id": "1319",
+          "chinese": "问路",
+          "english": "ask for directions"
+        },
+        {
+          "id": "3625",
+          "chinese": "常见问题",
+          "english": "FAQ"
+        },
+        {
+          "id": "7904",
+          "chinese": "疑问",
+          "english": "a doubt"
+        },
+        {
+          "id": "3859",
+          "chinese": "问候",
+          "english": "greeting"
+        },
+        {
+          "id": "1623",
+          "chinese": "社会问题",
+          "english": "social issues"
+        }
+      ]
+    },
+    {
+      "idx": "56",
+      "simp": "论",
+      "top5": [
+        {
+          "id": "1442",
+          "chinese": "理论",
+          "english": "theory"
+        },
+        {
+          "id": "109",
+          "chinese": "争论",
+          "english": "to argue;debate"
+        },
+        {
+          "id": "719",
+          "chinese": "论文",
+          "english": "thesis;dissertation;paper"
+        },
+        {
+          "id": "952",
+          "chinese": "无论",
+          "english": "regardless;no matter what"
+        },
+        {
+          "id": "352",
+          "chinese": "辩论",
+          "english": "debate;argument"
+        }
+      ]
+    },
+    {
+      "idx": "57",
+      "simp": "书",
+      "top5": [
+        {
+          "id": "454",
+          "chinese": "书包",
+          "english": "backpack;school bag;bookbag"
+        },
+        {
+          "id": "4940",
+          "chinese": "书架",
+          "english": "bookshelf"
+        },
+        {
+          "id": "30",
+          "chinese": "秘书",
+          "english": "secretary"
+        },
+        {
+          "id": "558",
+          "chinese": "书桌",
+          "english": "desk"
+        },
+        {
+          "id": "8490",
+          "chinese": "书法",
+          "english": "calligraphy"
+        }
+      ]
+    },
+    {
+      "idx": "58",
+      "simp": "远",
+      "top5": [
+        {
+          "id": "6711",
+          "chinese": "永远",
+          "english": "forever"
+        },
+        {
+          "id": "7751",
+          "chinese": "远足",
+          "english": "hike"
+        },
+        {
+          "id": "1564",
+          "chinese": "渐行渐远",
+          "english": "people grow apart"
+        },
+        {
+          "id": "1403",
+          "chinese": "远程",
+          "english": "remote (work)"
+        },
+        {
+          "id": "8669",
+          "chinese": "偏远",
+          "english": "far out;remote"
+        }
+      ]
+    },
+    {
+      "idx": "61",
+      "simp": "万",
+      "top5": [
+        {
+          "id": "678",
+          "chinese": "百万",
+          "english": "million"
+        },
+        {
+          "id": "4200",
+          "chinese": "万一",
+          "english": "just in case;what if"
+        },
+        {
+          "id": "6830",
+          "chinese": "万亿",
+          "english": "trillion"
+        },
+        {
+          "id": "7467",
+          "chinese": "万圣节",
+          "english": "Halloween"
+        },
+        {
+          "id": "3785",
+          "chinese": "二点四万",
+          "english": "twenty four thousand"
+        }
+      ]
+    },
+    {
+      "idx": "62",
+      "simp": "门",
+      "top5": [
+        {
+          "id": "6946",
+          "chinese": "专门",
+          "english": "specialized"
+        },
+        {
+          "id": "8047",
+          "chinese": "门店",
+          "english": "store;retail outlet"
+        },
+        {
+          "id": "3729",
+          "chinese": "门诊",
+          "english": "outpatient"
+        },
+        {
+          "id": "5682",
+          "chinese": "热门",
+          "english": "popular; much sought-after; hot topic; favorite to win"
+        },
+        {
+          "id": "2355",
+          "chinese": "门票信息",
+          "english": "Ticket Information"
+        }
+      ]
+    },
+    {
+      "idx": "63",
+      "simp": "风",
+      "top5": [
+        {
+          "id": "2727",
+          "chinese": "风扇",
+          "english": "electric fan"
+        },
+        {
+          "id": "4165",
+          "chinese": "一路顺风",
+          "english": "bon voyage;have a good trip"
+        },
+        {
+          "id": "406",
+          "chinese": "吹风机",
+          "english": "hair dryer"
+        },
+        {
+          "id": "373",
+          "chinese": "风险",
+          "english": "risk;hazard"
+        },
+        {
+          "id": "1470",
+          "chinese": "风速",
+          "english": "wind speed"
+        }
+      ]
+    },
+    {
+      "idx": "64",
+      "simp": "语",
+      "top5": [
+        {
+          "id": "965",
+          "chinese": "外语",
+          "english": "foreign language"
+        },
+        {
+          "id": "5738",
+          "chinese": "语言",
+          "english": "language"
+        },
+        {
+          "id": "6688",
+          "chinese": "词语",
+          "english": "word;term;expression"
+        },
+        {
+          "id": "2847",
+          "chinese": "语伴",
+          "english": "language partner"
+        },
+        {
+          "id": "6202",
+          "chinese": "语调",
+          "english": "intonation (language)"
+        }
+      ]
+    },
+    {
+      "idx": "65",
+      "simp": "单",
+      "top5": [
+        {
+          "id": "93",
+          "chinese": "菜单",
+          "english": "menu"
+        },
+        {
+          "id": "1635",
+          "chinese": "床单",
+          "english": "bed sheet"
+        },
+        {
+          "id": "4054",
+          "chinese": "共享单车",
+          "english": "shared bikes"
+        },
+        {
+          "id": "8472",
+          "chinese": "凑单",
+          "english": "to add items to reach discount threshold"
+        },
+        {
+          "id": "1066",
+          "chinese": "单亲妈妈",
+          "english": "single mom"
+        }
+      ]
+    },
+    {
+      "idx": "66",
+      "simp": "台",
+      "top5": [
+        {
+          "id": "100",
+          "chinese": "舞台",
+          "english": "stage"
+        },
+        {
+          "id": "882",
+          "chinese": "阳台",
+          "english": "balcony"
+        },
+        {
+          "id": "708",
+          "chinese": "台阶",
+          "english": "step;flight of stairs"
+        },
+        {
+          "id": "1181",
+          "chinese": "露台",
+          "english": "patio"
+        },
+        {
+          "id": "1428",
+          "chinese": "观景台",
+          "english": "observation deck"
+        }
+      ]
+    },
+    {
+      "idx": "67",
+      "simp": "华",
+      "top5": [
+        {
+          "id": "8639",
+          "chinese": "华人",
+          "english": "ethnic Chinese"
+        },
+        {
+          "id": "622",
+          "chinese": "美国华裔",
+          "english": "Chinese American"
+        },
+        {
+          "id": "1270",
+          "chinese": "华夫",
+          "english": "waffle"
+        },
+        {
+          "id": "8087",
+          "chinese": "华裔",
+          "english": "ethnic Chinese"
+        },
+        {
+          "id": "8640",
+          "chinese": "华侨",
+          "english": "overseas Chinese citizen"
+        }
+      ]
+    },
+    {
+      "idx": "68",
+      "simp": "鲜",
+      "top5": [
+        {
+          "id": "636",
+          "chinese": "海鲜",
+          "english": "seafood"
+        },
+        {
+          "id": "2301",
+          "chinese": "小鲜肉",
+          "english": "young, attractive man; young male heartthrob (slang)"
+        },
+        {
+          "id": "8106",
+          "chinese": "朝鲜语",
+          "english": "Korean language"
+        },
+        {
+          "id": "7671",
+          "chinese": "屡见不鲜",
+          "english": "common"
+        },
+        {
+          "id": "3388",
+          "chinese": "鲜花饼",
+          "english": "Flower Cake"
+        }
+      ]
+    },
+    {
+      "idx": "69",
+      "simp": "卫",
+      "top5": [
+        {
+          "id": "2792",
+          "chinese": "卫生间",
+          "english": "bathroom"
+        },
+        {
+          "id": "7591",
+          "chinese": "卫星",
+          "english": "satellite;moon"
+        },
+        {
+          "id": "1221",
+          "chinese": "卫生棉条",
+          "english": "tampon"
+        },
+        {
+          "id": "5150",
+          "chinese": "卫洗丽",
+          "english": "bidet"
+        },
+        {
+          "id": "8934",
+          "chinese": "卫星图像",
+          "english": "satellite imagery"
+        }
+      ]
+    },
+    {
+      "idx": "70",
+      "simp": "阳",
+      "top5": [
+        {
+          "id": "882",
+          "chinese": "阳台",
+          "english": "balcony"
+        },
+        {
+          "id": "1083",
+          "chinese": "太阳能",
+          "english": "solar energy"
+        },
+        {
+          "id": "1113",
+          "chinese": "晒太阳",
+          "english": "sunbathing"
+        },
+        {
+          "id": "4519",
+          "chinese": "阳具",
+          "english": "penis (formal)"
+        },
+        {
+          "id": "5858",
+          "chinese": "夕阳",
+          "english": "sunset"
+        }
+      ]
+    },
+    {
+      "idx": "71",
+      "simp": "阴",
+      "top5": [
+        {
+          "id": "4516",
+          "chinese": "阴茎",
+          "english": "penis"
+        },
+        {
+          "id": "8957",
+          "chinese": "阴凉",
+          "english": "shady and cool"
+        },
+        {
+          "id": "1475",
+          "chinese": "阴谋",
+          "english": "conspiracy"
+        },
+        {
+          "id": "1476",
+          "chinese": "阴谋论",
+          "english": "conspiracy theory"
+        },
+        {
+          "id": "4690",
+          "chinese": "阴凉处",
+          "english": "shade"
+        }
+      ]
+    },
+    {
+      "idx": "73",
+      "simp": "乐",
+      "top5": [
+        {
+          "id": "1023",
+          "chinese": "音乐会",
+          "english": "concert"
+        },
+        {
+          "id": "282",
+          "chinese": "可乐",
+          "english": "coke;cola;amusing;entertaining"
+        },
+        {
+          "id": "1439",
+          "chinese": "乐观",
+          "english": "optimistic"
+        },
+        {
+          "id": "630",
+          "chinese": "乐队",
+          "english": "(music) band"
+        },
+        {
+          "id": "98",
+          "chinese": "游乐场",
+          "english": "amusement park; playground"
+        }
+      ]
+    },
+    {
+      "idx": "75",
+      "simp": "气",
+      "top5": [
+        {
+          "id": "771",
+          "chinese": "天气预报",
+          "english": "weather forecast"
+        },
+        {
+          "id": "903",
+          "chinese": "气候",
+          "english": "climate"
+        },
+        {
+          "id": "741",
+          "chinese": "气泡水",
+          "english": "sparkling water"
+        },
+        {
+          "id": "4286",
+          "chinese": "语气词",
+          "english": "modal particles"
+        },
+        {
+          "id": "3938",
+          "chinese": "空气炸锅",
+          "english": "air fryer"
+        }
+      ]
+    },
+    {
+      "idx": "76",
+      "simp": "离",
+      "top5": [
+        {
+          "id": "8",
+          "chinese": "离婚",
+          "english": "divorce"
+        },
+        {
+          "id": "1368",
+          "chinese": "脱离",
+          "english": "escape;breakaway"
+        },
+        {
+          "id": "1050",
+          "chinese": "偏离",
+          "english": "to deviate"
+        },
+        {
+          "id": "3947",
+          "chinese": "离谱",
+          "english": "outrageous;ridiculous"
+        },
+        {
+          "id": "8148",
+          "chinese": "离岸",
+          "english": "offshore"
+        }
+      ]
+    },
+    {
+      "idx": "79",
+      "simp": "错",
+      "top5": [
+        {
+          "id": "5828",
+          "chinese": "错误",
+          "english": "error"
+        },
+        {
+          "id": "5631",
+          "chinese": "说错",
+          "english": "to misspeak"
+        },
+        {
+          "id": "5632",
+          "chinese": "打错",
+          "english": "to mistype;dial wrong"
+        },
+        {
+          "id": "67",
+          "chinese": "错过",
+          "english": "to miss (an opportunity, person, train, etc.)"
+        },
+        {
+          "id": "6278",
+          "chinese": "将错就错",
+          "english": "make the best of a mistake"
+        }
+      ]
+    },
+    {
+      "idx": "80",
+      "simp": "飞",
+      "top5": [
+        {
+          "id": "397",
+          "chinese": "飞机",
+          "english": "airplane"
+        },
+        {
+          "id": "796",
+          "chinese": "起飞",
+          "english": "to take off (plane)"
+        },
+        {
+          "id": "163",
+          "chinese": "飞虫",
+          "english": "flying insect"
+        },
+        {
+          "id": "4028",
+          "chinese": "飞盘",
+          "english": "frisbee"
+        },
+        {
+          "id": "3769",
+          "chinese": "打飞机",
+          "english": "masturbation"
+        }
+      ]
+    },
+    {
+      "idx": "81",
+      "simp": "词",
+      "top5": [
+        {
+          "id": "3412",
+          "chinese": "动词",
+          "english": "verb"
+        },
+        {
+          "id": "3413",
+          "chinese": "名词",
+          "english": "noun"
+        },
+        {
+          "id": "3414",
+          "chinese": "形容词",
+          "english": "adjective"
+        },
+        {
+          "id": "6688",
+          "chinese": "词语",
+          "english": "word;term;expression"
+        },
+        {
+          "id": "4935",
+          "chinese": "量词",
+          "english": "measure word"
+        }
+      ]
+    },
+    {
+      "idx": "83",
+      "simp": "务",
+      "top5": [
+        {
+          "id": "2549",
+          "chinese": "公务员",
+          "english": "civil servant"
+        },
+        {
+          "id": "1284",
+          "chinese": "家务",
+          "english": "housework;chore"
+        },
+        {
+          "id": "919",
+          "chinese": "义务",
+          "english": "obligation;duty"
+        },
+        {
+          "id": "5532",
+          "chinese": "服务台",
+          "english": "service desk"
+        },
+        {
+          "id": "8395",
+          "chinese": "多任务",
+          "english": "multitasking"
+        }
+      ]
+    },
+    {
+      "idx": "84",
+      "simp": "带",
+      "top5": [
+        {
+          "id": "62",
+          "chinese": "带走",
+          "english": "to take away"
+        },
+        {
+          "id": "5710",
+          "chinese": "带动",
+          "english": "to drive;spur"
+        },
+        {
+          "id": "800",
+          "chinese": "安全带",
+          "english": "seat belt"
+        },
+        {
+          "id": "1290",
+          "chinese": "领带",
+          "english": "necktie"
+        },
+        {
+          "id": "4274",
+          "chinese": "灰色地带",
+          "english": "gray area"
+        }
+      ]
+    },
+    {
+      "idx": "85",
+      "simp": "业",
+      "top5": [
+        {
+          "id": "9",
+          "chinese": "创业",
+          "english": "entrepreneurship"
+        },
+        {
+          "id": "735",
+          "chinese": "专业",
+          "english": "major;specialty"
+        },
+        {
+          "id": "584",
+          "chinese": "毕业",
+          "english": "graduate"
+        },
+        {
+          "id": "1132",
+          "chinese": "失业",
+          "english": "unemployment;to lose one's job"
+        },
+        {
+          "id": "2500",
+          "chinese": "企业",
+          "english": "enterprise;company"
+        }
+      ]
+    },
+    {
+      "idx": "86",
+      "simp": "画",
+      "top5": [
+        {
+          "id": "2695",
+          "chinese": "画家",
+          "english": "painter"
+        },
+        {
+          "id": "8347",
+          "chinese": "动画片",
+          "english": "animated film or cartoon"
+        },
+        {
+          "id": "8348",
+          "chinese": "漫画",
+          "english": "caricature;comic book;manga"
+        },
+        {
+          "id": "4481",
+          "chinese": "画饼",
+          "english": "make empty promises"
+        },
+        {
+          "id": "1049",
+          "chinese": "画廊",
+          "english": "gallery"
+        }
+      ]
+    },
+    {
+      "idx": "87",
+      "simp": "场",
+      "top5": [
+        {
+          "id": "926",
+          "chinese": "商场",
+          "english": "mall;shopping center"
+        },
+        {
+          "id": "1093",
+          "chinese": "体育场",
+          "english": "stadium"
+        },
+        {
+          "id": "450",
+          "chinese": "停车场",
+          "english": "parking lot"
+        },
+        {
+          "id": "85",
+          "chinese": "球场",
+          "english": "sports ground"
+        },
+        {
+          "id": "791",
+          "chinese": "广场舞",
+          "english": "group dancing in public squares (Chinese recreational dancing)"
+        }
+      ]
+    },
+    {
+      "idx": "88",
+      "simp": "达",
+      "top5": [
+        {
+          "id": "1478",
+          "chinese": "发达",
+          "english": "developed"
+        },
+        {
+          "id": "2264",
+          "chinese": "表达能力",
+          "english": "expressive ability;communication skills"
+        },
+        {
+          "id": "6462",
+          "chinese": "欲速则不达",
+          "english": "haste makes waste"
+        },
+        {
+          "id": "2389",
+          "chinese": "直达",
+          "english": "direct;nonstop"
+        },
+        {
+          "id": "8062",
+          "chinese": "长达",
+          "english": "to extend as long as"
+        }
+      ]
+    },
+    {
+      "idx": "89",
+      "simp": "观",
+      "top5": [
+        {
+          "id": "688",
+          "chinese": "参观",
+          "english": "to visit"
+        },
+        {
+          "id": "1439",
+          "chinese": "乐观",
+          "english": "optimistic"
+        },
+        {
+          "id": "56",
+          "chinese": "观众",
+          "english": "audience;spectators"
+        },
+        {
+          "id": "3943",
+          "chinese": "客观",
+          "english": "objective;impartial"
+        },
+        {
+          "id": "1428",
+          "chinese": "观景台",
+          "english": "observation deck"
+        }
+      ]
+    },
+    {
+      "idx": "90",
+      "simp": "办",
+      "top5": [
+        {
+          "id": "6283",
+          "chinese": "待办",
+          "english": "to do"
+        },
+        {
+          "id": "8177",
+          "chinese": "办理",
+          "english": "to handle (paperwork)"
+        },
+        {
+          "id": "2079",
+          "chinese": "共享办公室",
+          "english": "shared office"
+        },
+        {
+          "id": "1496",
+          "chinese": "办公空间",
+          "english": "office space"
+        },
+        {
+          "id": "5569",
+          "chinese": "待办事项清单",
+          "english": "to-do list"
+        }
+      ]
+    },
+    {
+      "idx": "91",
+      "simp": "众",
+      "top5": [
+        {
+          "id": "1153",
+          "chinese": "公众场合",
+          "english": "public place"
+        },
+        {
+          "id": "56",
+          "chinese": "观众",
+          "english": "audience;spectators"
+        },
+        {
+          "id": "7898",
+          "chinese": "小众",
+          "english": "niche"
+        },
+        {
+          "id": "7628",
+          "chinese": "众议院",
+          "english": "House of Representatives"
+        },
+        {
+          "id": "4586",
+          "chinese": "众数",
+          "english": "mode (statistic)"
+        }
+      ]
+    },
+    {
+      "idx": "92",
+      "simp": "体",
+      "top5": [
+        {
+          "id": "5744",
+          "chinese": "身体",
+          "english": "body"
+        },
+        {
+          "id": "1093",
+          "chinese": "体育场",
+          "english": "stadium"
+        },
+        {
+          "id": "123",
+          "chinese": "具体",
+          "english": "specific"
+        },
+        {
+          "id": "721",
+          "chinese": "体验",
+          "english": "to personally experience"
+        },
+        {
+          "id": "2201",
+          "chinese": "媒体",
+          "english": "media"
+        }
+      ]
+    },
+    {
+      "idx": "93",
+      "simp": "备",
+      "top5": [
+        {
+          "id": "855",
+          "chinese": "设备",
+          "english": "equipment"
+        },
+        {
+          "id": "5633",
+          "chinese": "准备好",
+          "english": "to be ready"
+        },
+        {
+          "id": "4493",
+          "chinese": "备胎",
+          "english": "backup partner"
+        },
+        {
+          "id": "4664",
+          "chinese": "设备指纹",
+          "english": "device fingerprint"
+        },
+        {
+          "id": "375",
+          "chinese": "后备箱",
+          "english": "trunk"
+        }
+      ]
+    },
+    {
+      "idx": "94",
+      "simp": "队",
+      "top5": [
+        {
+          "id": "76",
+          "chinese": "排队",
+          "english": "to line up;wait in line;queue"
+        },
+        {
+          "id": "933",
+          "chinese": "队友",
+          "english": "teammate"
+        },
+        {
+          "id": "5920",
+          "chinese": "队长",
+          "english": "team captain"
+        },
+        {
+          "id": "630",
+          "chinese": "乐队",
+          "english": "(music) band"
+        },
+        {
+          "id": "3002",
+          "chinese": "团队",
+          "english": "team"
+        }
+      ]
+    },
+    {
+      "idx": "98",
+      "simp": "导",
+      "top5": [
+        {
+          "id": "534",
+          "chinese": "导演",
+          "english": "director"
+        },
+        {
+          "id": "535",
+          "chinese": "导游",
+          "english": "tour guide"
+        },
+        {
+          "id": "8242",
+          "chinese": "半导体",
+          "english": "semiconductor"
+        },
+        {
+          "id": "1027",
+          "chinese": "博士生导师",
+          "english": "doctoral supervisor"
+        },
+        {
+          "id": "8025",
+          "chinese": "导入",
+          "english": "to import (digital file)"
+        }
+      ]
+    },
+    {
+      "idx": "99",
+      "simp": "制",
+      "top5": [
+        {
+          "id": "75",
+          "chinese": "制度",
+          "english": "institution;system"
+        },
+        {
+          "id": "5722",
+          "chinese": "预制菜",
+          "english": "pre-made dishes"
+        },
+        {
+          "id": "6850",
+          "chinese": "一国两制",
+          "english": "one country, two systems"
+        },
+        {
+          "id": "7586",
+          "chinese": "审查制度",
+          "english": "censorship"
+        },
+        {
+          "id": "1337",
+          "chinese": "定制",
+          "english": "customize;custom made"
+        }
+      ]
+    },
+    {
+      "idx": "102",
+      "simp": "层",
+      "top5": [
+        {
+          "id": "5875",
+          "chinese": "大气层",
+          "english": "atmosphere"
+        },
+        {
+          "id": "6889",
+          "chinese": "千层面",
+          "english": "lasagna"
+        },
+        {
+          "id": "8397",
+          "chinese": "双层床",
+          "english": "bunk bed"
+        },
+        {
+          "id": "3697",
+          "chinese": "楼层",
+          "english": "story;floor (of a building)"
+        },
+        {
+          "id": "7523",
+          "chinese": "基层",
+          "english": "grassroots"
+        }
+      ]
+    },
+    {
+      "idx": "103",
+      "simp": "节",
+      "top5": [
+        {
+          "id": "7460",
+          "chinese": "春节",
+          "english": "Spring Festival"
+        },
+        {
+          "id": "8680",
+          "chinese": "音节",
+          "english": "syllable"
+        },
+        {
+          "id": "6221",
+          "chinese": "细节",
+          "english": "detail"
+        },
+        {
+          "id": "6251",
+          "chinese": "感恩节",
+          "english": "Thanksgiving"
+        },
+        {
+          "id": "7465",
+          "chinese": "国庆节",
+          "english": "National Day"
+        }
+      ]
+    },
+    {
+      "idx": "104",
+      "simp": "细",
+      "top5": [
+        {
+          "id": "6221",
+          "chinese": "细节",
+          "english": "detail"
+        },
+        {
+          "id": "1595",
+          "chinese": "详细",
+          "english": "detailed"
+        },
+        {
+          "id": "5810",
+          "chinese": "细胞",
+          "english": "cell"
+        },
+        {
+          "id": "8418",
+          "chinese": "细菌",
+          "english": "bacteria;germ"
+        },
+        {
+          "id": "690",
+          "chinese": "细心",
+          "english": "careful"
+        }
+      ]
+    },
+    {
+      "idx": "106",
+      "simp": "药",
+      "top5": [
+        {
+          "id": "1380",
+          "chinese": "药丸",
+          "english": "pill"
+        },
+        {
+          "id": "672",
+          "chinese": "农药",
+          "english": "pesticide"
+        },
+        {
+          "id": "3734",
+          "chinese": "药师",
+          "english": "pharmacist"
+        },
+        {
+          "id": "4089",
+          "chinese": "药膏",
+          "english": "ointment"
+        },
+        {
+          "id": "6962",
+          "chinese": "草药",
+          "english": "herbal medicine"
+        }
+      ]
+    },
+    {
+      "idx": "108",
+      "simp": "钱",
+      "top5": [
+        {
+          "id": "380",
+          "chinese": "钱包",
+          "english": "wallet;purse"
+        },
+        {
+          "id": "1430",
+          "chinese": "有钱",
+          "english": "rich"
+        },
+        {
+          "id": "4657",
+          "chinese": "洗钱",
+          "english": "money laundering"
+        },
+        {
+          "id": "4033",
+          "chinese": "存钱",
+          "english": "save money"
+        },
+        {
+          "id": "2021",
+          "chinese": "一分钱一分货",
+          "english": "You get what you pay for"
+        }
+      ]
+    },
+    {
+      "idx": "110",
+      "simp": "费",
+      "top5": [
+        {
+          "id": "4239",
+          "chinese": "浪费",
+          "english": "waste"
+        },
+        {
+          "id": "9025",
+          "chinese": "消费",
+          "english": "to consume; spend"
+        },
+        {
+          "id": "6209",
+          "chinese": "学费",
+          "english": "tuition"
+        },
+        {
+          "id": "2713",
+          "chinese": "消费主义",
+          "english": "consumerism"
+        },
+        {
+          "id": "6856",
+          "chinese": "自动续费",
+          "english": "automatic renewal"
+        }
+      ]
+    },
+    {
+      "idx": "111",
+      "simp": "汤",
+      "top5": [
+        {
+          "id": "7493",
+          "chinese": "心灵鸡汤",
+          "english": "overly sentimental advice"
+        },
+        {
+          "id": "7320",
+          "chinese": "汤圆",
+          "english": "glutinous rice balls"
+        },
+        {
+          "id": "473",
+          "chinese": "落汤鸡",
+          "english": "completely drenched person"
+        },
+        {
+          "id": "2017",
+          "chinese": "草本汤",
+          "english": "herbal soup"
+        },
+        {
+          "id": "1873",
+          "chinese": "骨头汤面",
+          "english": "bone noodle soup"
+        }
+      ]
+    },
+    {
+      "idx": "113",
+      "simp": "黄",
+      "top5": [
+        {
+          "id": "15",
+          "chinese": "黄油",
+          "english": "butter"
+        },
+        {
+          "id": "1849",
+          "chinese": "蛋黄",
+          "english": "yolk"
+        },
+        {
+          "id": "12",
+          "chinese": "黄金",
+          "english": "gold"
+        },
+        {
+          "id": "224",
+          "chinese": "黄瓜",
+          "english": "cucumber"
+        },
+        {
+          "id": "7288",
+          "chinese": "黄豆",
+          "english": "soybean"
+        }
+      ]
+    },
+    {
+      "idx": "114",
+      "simp": "纪",
+      "top5": [
+        {
+          "id": "122",
+          "chinese": "世纪",
+          "english": "century"
+        },
+        {
+          "id": "1119",
+          "chinese": "纪念",
+          "english": "to commemorate"
+        },
+        {
+          "id": "1118",
+          "chinese": "纪念品",
+          "english": "souvenir"
+        },
+        {
+          "id": "1333",
+          "chinese": "经纪人",
+          "english": "agent;broker;middleman"
+        },
+        {
+          "id": "714",
+          "chinese": "纪念日",
+          "english": "anniversary"
+        }
+      ]
+    },
+    {
+      "idx": "115",
+      "simp": "蓝",
+      "top5": [
+        {
+          "id": "257",
+          "chinese": "羽衣甘蓝",
+          "english": "kale"
+        },
+        {
+          "id": "6592",
+          "chinese": "天蓝",
+          "english": "sky blue"
+        },
+        {
+          "id": "6593",
+          "chinese": "海蓝",
+          "english": "sea blue"
+        },
+        {
+          "id": "6594",
+          "chinese": "湖蓝",
+          "english": "lake blue"
+        },
+        {
+          "id": "6595",
+          "chinese": "深蓝",
+          "english": "dark blue"
+        }
+      ]
+    },
+    {
+      "idx": "116",
+      "simp": "强",
+      "top5": [
+        {
+          "id": "313",
+          "chinese": "强大",
+          "english": "powerful"
+        },
+        {
+          "id": "718",
+          "chinese": "强调",
+          "english": "to emphasize;to stress"
+        },
+        {
+          "id": "7969",
+          "chinese": "强迫",
+          "english": "to force;compel"
+        },
+        {
+          "id": "1341",
+          "chinese": "强暴",
+          "english": "rape"
+        },
+        {
+          "id": "8266",
+          "chinese": "强迫症",
+          "english": "OCD"
+        }
+      ]
+    },
+    {
+      "idx": "117",
+      "simp": "钟",
+      "top5": [
+        {
+          "id": "1103",
+          "chinese": "点钟",
+          "english": "o'clock"
+        },
+        {
+          "id": "4938",
+          "chinese": "闹钟",
+          "english": "alarm clock"
+        },
+        {
+          "id": "7884",
+          "chinese": "钟点房",
+          "english": "hourly hotel"
+        },
+        {
+          "id": "5313",
+          "chinese": "三分钟热度",
+          "english": "lose interest quickly"
+        },
+        {
+          "id": "7883",
+          "chinese": "钟点工",
+          "english": "hourly worker"
+        }
+      ]
+    },
+    {
+      "idx": "118",
+      "simp": "应",
+      "top5": [
+        {
+          "id": "1206",
+          "chinese": "答应",
+          "english": "to promise;answer;respond"
+        },
+        {
+          "id": "685",
+          "chinese": "适应",
+          "english": "to adapt;get used to"
+        },
+        {
+          "id": "928",
+          "chinese": "应用",
+          "english": "to apply; application; applied"
+        },
+        {
+          "id": "3041",
+          "chinese": "反应",
+          "english": "reaction"
+        },
+        {
+          "id": "1247",
+          "chinese": "应试教育",
+          "english": "exam-oriented education"
+        }
+      ]
+    },
+    {
+      "idx": "119",
+      "simp": "龙",
+      "top5": [
+        {
+          "id": "245",
+          "chinese": "龙眼",
+          "english": "longan"
+        },
+        {
+          "id": "606",
+          "chinese": "乌龙茶",
+          "english": "oolong tea"
+        },
+        {
+          "id": "166",
+          "chinese": "龙虾",
+          "english": "lobster"
+        },
+        {
+          "id": "1884",
+          "chinese": "龙井",
+          "english": "Longjing green tea"
+        },
+        {
+          "id": "167",
+          "chinese": "小龙虾",
+          "english": "crayfish"
+        }
+      ]
+    },
+    {
+      "idx": "121",
+      "simp": "双",
+      "top5": [
+        {
+          "id": "6681",
+          "chinese": "双方",
+          "english": "both sides"
+        },
+        {
+          "id": "1505",
+          "chinese": "双十一",
+          "english": "Double 11 shopping festival;Singles day"
+        },
+        {
+          "id": "1506",
+          "chinese": "双十二",
+          "english": "Double 12 shopping festival"
+        },
+        {
+          "id": "4695",
+          "chinese": "双性恋",
+          "english": "bisexual"
+        },
+        {
+          "id": "1154",
+          "chinese": "双重标准",
+          "english": "double standards"
+        }
+      ]
+    },
+    {
+      "idx": "123",
+      "simp": "农",
+      "top5": [
+        {
+          "id": "672",
+          "chinese": "农药",
+          "english": "pesticide"
+        },
+        {
+          "id": "1048",
+          "chinese": "农场",
+          "english": "farm"
+        },
+        {
+          "id": "621",
+          "chinese": "农历",
+          "english": "lunar calendar"
+        },
+        {
+          "id": "758",
+          "chinese": "农作物",
+          "english": "crops"
+        },
+        {
+          "id": "8817",
+          "chinese": "农民工",
+          "english": "migrant worker"
+        }
+      ]
+    },
+    {
+      "idx": "124",
+      "simp": "习",
+      "top5": [
+        {
+          "id": "1489",
+          "chinese": "习惯",
+          "english": "habit;used to"
+        },
+        {
+          "id": "303",
+          "chinese": "饮食习惯",
+          "english": "eating habits"
+        },
+        {
+          "id": "627",
+          "chinese": "实习生",
+          "english": "intern"
+        },
+        {
+          "id": "4556",
+          "chinese": "机器学习",
+          "english": "machine learning"
+        },
+        {
+          "id": "4557",
+          "chinese": "深度学习",
+          "english": "deep learning"
+        }
+      ]
+    },
+    {
+      "idx": "125",
+      "simp": "鱼",
+      "top5": [
+        {
+          "id": "1193",
+          "chinese": "鱼丸",
+          "english": "fish ball"
+        },
+        {
+          "id": "5853",
+          "chinese": "鱼香肉丝",
+          "english": "fish-flavored shredded pork"
+        },
+        {
+          "id": "476",
+          "chinese": "摸鱼",
+          "english": "slacking off"
+        },
+        {
+          "id": "1882",
+          "chinese": "鱼角",
+          "english": "fish dumpling"
+        },
+        {
+          "id": "171",
+          "chinese": "八爪鱼",
+          "english": "octopus"
+        }
+      ]
+    },
+    {
+      "idx": "126",
+      "simp": "广",
+      "top5": [
+        {
+          "id": "538",
+          "chinese": "广告",
+          "english": "ad;advertisement"
+        },
+        {
+          "id": "791",
+          "chinese": "广场舞",
+          "english": "group dancing in public squares (Chinese recreational dancing)"
+        },
+        {
+          "id": "761",
+          "chinese": "推广",
+          "english": "promotion;to spread"
+        },
+        {
+          "id": "8179",
+          "chinese": "广告费",
+          "english": "advertising fee; advertising expenditure"
+        },
+        {
+          "id": "8966",
+          "chinese": "广告牌",
+          "english": "billboard"
+        }
+      ]
+    }
+  ]
+}

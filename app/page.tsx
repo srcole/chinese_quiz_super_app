@@ -44,6 +44,7 @@ import { recentPromptIds } from "@/lib/prompt-history";
 import { usePromptHistory } from "@/lib/use-prompt-history";
 import { useProgress } from "@/lib/use-progress";
 import { supabase } from "@/lib/supabase";
+import groundTruthData from "@/data/character-example-ground-truth.json";
 const descriptions: Record<Mode, string> = {
   vocabulary: "Find the meaning, build your vocabulary.",
   idioms: "Discover the stories inside expressions.",
@@ -52,6 +53,7 @@ const descriptions: Record<Mode, string> = {
   characters: "Connect traditional and simplified forms.",
   grammar: "Make the patterns feel natural.",
   examples: "Describe a character with a word that contains it.",
+  "top-example": "Guess the most common database word for each character.",
 };
 const icons: Record<Mode, string> = {
   vocabulary: "字",
@@ -61,6 +63,7 @@ const icons: Record<Mode, string> = {
   characters: "體",
   grammar: "法",
   examples: "例",
+  "top-example": "猜",
 };
 const reviewNames = {
   radical: "By radical",
@@ -208,6 +211,7 @@ export default function Home() {
     100,
   );
   const [exampleParticipant, setExampleParticipant] = useState("");
+  const [topExampleGuesses, setTopExampleGuesses] = useState<string[]>([]);
   const [includePhrases, setIncludePhrases] = useState(false),
     [includeSentences, setIncludeSentences] = useState(false),
     [vocabMax, setVocabMax] = useState(""),
@@ -370,6 +374,17 @@ export default function Home() {
       return content.characters
         .slice(0, Math.max(1, Number(examplePoolSize) || 100))
         .map((character) => ({ id: `char:${character.idx}`, mode, character }));
+    if (mode === "top-example")
+      return groundTruthData.characters
+        .slice(0, Math.max(1, Number(examplePoolSize) || 100))
+        .flatMap((groundTruth) => {
+          const character = content.characters.find(
+            (item) => item.idx === String(groundTruth.idx),
+          );
+          return character
+            ? [{ id: `char:${character.idx}`, mode, character, groundTruth }]
+            : [];
+        });
     if (mode === "grammar")
       return content.rules
         .filter(
@@ -563,6 +578,7 @@ export default function Home() {
     setSubmitted(null);
     setFinished(false);
     setSessionIds([]);
+    setTopExampleGuesses([]);
     audio.stop();
     if (list[0]) promptSpeech(list[0]);
     setTimeout(() => input.current?.focus(), 50);
@@ -594,6 +610,20 @@ export default function Home() {
       return;
     }
     if (choices.length && !choices.some((word) => word.id === answer)) return;
+    const currentTopGuesses =
+      q.mode === "top-example" ? [...topExampleGuesses, answer.trim()] : [];
+    if (q.mode === "top-example") {
+      if (!answer.trim()) return;
+      setTopExampleGuesses(currentTopGuesses);
+      if (
+        answer.trim().normalize("NFKC") !==
+        q.groundTruth!.top5[0].chinese.normalize("NFKC")
+      ) {
+        setAnswer("");
+        setTimeout(() => input.current?.focus(), 0);
+        return;
+      }
+    }
     const now = new Date().toISOString();
     const a: Attempt = {
       id: crypto.randomUUID(),
@@ -601,17 +631,22 @@ export default function Home() {
       mode: q.mode,
       direction: quizDirection(q.mode, direction),
       answer:
-        q.mode === "examples"
-          ? `${exampleParticipant.trim()} | ${answer.trim()}`
+        q.mode === "top-example"
+          ? `${exampleParticipant.trim()} | ${currentTopGuesses.length} guesses | ${currentTopGuesses.join(" / ")}`
+          : q.mode === "examples"
+            ? `${exampleParticipant.trim()} | ${answer.trim()}`
+            : choices.length
+              ? choiceLabel(
+                  choices.find((word) => word.id === answer)!,
+                  direction,
+                )
+              : answer,
+      correct:
+        q.mode === "top-example"
+          ? true
           : choices.length
-            ? choiceLabel(
-                choices.find((word) => word.id === answer)!,
-                direction,
-              )
-            : answer,
-      correct: choices.length
-        ? answer === q.word?.id
-        : gradeQuestion(answer, q, direction),
+            ? answer === q.word?.id
+            : gradeQuestion(answer, q, direction),
       multiple_choice: choices.length > 0,
       overridden: false,
       created_at: now,
@@ -641,6 +676,7 @@ export default function Home() {
     }
     setIndex(index + 1);
     setAnswer("");
+    setTopExampleGuesses([]);
     setSubmitted(null);
     promptSpeech(questions[index + 1]);
     setTimeout(() => input.current?.focus(), 50);
@@ -995,7 +1031,7 @@ export default function Home() {
                   {mode !== "grammar" && (
                     <Field
                       label={
-                        mode === "examples"
+                        mode === "examples" || mode === "top-example"
                           ? "Character pool size"
                           : "Maximum priority"
                       }
@@ -1005,14 +1041,14 @@ export default function Home() {
                         min="1"
                         placeholder="Any"
                         value={
-                          mode === "examples"
+                          mode === "examples" || mode === "top-example"
                             ? examplePoolSize
                             : mode === "characters"
                               ? charMax
                               : filters.priority
                         }
                         onChange={(e) =>
-                          mode === "examples"
+                          mode === "examples" || mode === "top-example"
                             ? setExamplePoolSize(
                                 Math.max(1, Number(e.target.value) || 1),
                               )
@@ -1023,7 +1059,7 @@ export default function Home() {
                       />
                     </Field>
                   )}
-                  {mode === "examples" && (
+                  {(mode === "examples" || mode === "top-example") && (
                     <Field label="Your name">
                       <input
                         value={exampleParticipant}
@@ -1093,7 +1129,12 @@ export default function Home() {
                         modes. 0 disables the cooldown.
                       </small>
                     </Field>
-                    {!["grammar", "characters"].includes(mode) && (
+                    {![
+                      "grammar",
+                      "characters",
+                      "examples",
+                      "top-example",
+                    ].includes(mode) && (
                       <Field label="Exclude after correct streak">
                         <input
                           type="number"
@@ -1359,7 +1400,8 @@ export default function Home() {
                     className="primary"
                     disabled={
                       !eligible.length ||
-                      (mode === "examples" && !exampleParticipant.trim()) ||
+                      (["examples", "top-example"].includes(mode) &&
+                        !exampleParticipant.trim()) ||
                       !progress.ready ||
                       !promptHistory.ready
                     }
@@ -1497,19 +1539,21 @@ export default function Home() {
                 {!submitted && (
                   <section className="panel question">
                     <div className="eyebrow">
-                      {q.mode === "tones"
-                        ? "LISTEN FOR THE DICTIONARY TONES"
-                        : q.mode === "examples"
-                          ? "GIVE A WORD CONTAINING THIS CHARACTER"
-                          : q.mode === "characters"
-                            ? "WRITE THE SIMPLIFIED CHARACTER"
-                            : q.mode === "grammar" || q.mode === "sentences"
-                              ? "WRITE THE SENTENCE IN CHINESE"
-                              : direction === "en-zh"
-                                ? choices.length
-                                  ? "CHOOSE THE CHINESE"
-                                  : "WRITE THE CHINESE"
-                                : "WHAT DOES THIS MEAN?"}
+                      {q.mode === "top-example"
+                        ? "GUESS THE TOP DATABASE WORD"
+                        : q.mode === "tones"
+                          ? "LISTEN FOR THE DICTIONARY TONES"
+                          : q.mode === "examples"
+                            ? "GIVE A WORD CONTAINING THIS CHARACTER"
+                            : q.mode === "characters"
+                              ? "WRITE THE SIMPLIFIED CHARACTER"
+                              : q.mode === "grammar" || q.mode === "sentences"
+                                ? "WRITE THE SENTENCE IN CHINESE"
+                                : direction === "en-zh"
+                                  ? choices.length
+                                    ? "CHOOSE THE CHINESE"
+                                    : "WRITE THE CHINESE"
+                                  : "WHAT DOES THIS MEAN?"}
                     </div>
                     {q.word && (
                       <>
@@ -1550,9 +1594,13 @@ export default function Home() {
                     {q.character && (
                       <h1
                         className="character-prompt"
-                        lang={q.mode === "examples" ? "zh-Hans" : "zh-Hant"}
+                        lang={
+                          q.mode === "examples" || q.mode === "top-example"
+                            ? "zh-Hans"
+                            : "zh-Hant"
+                        }
                       >
-                        {q.mode === "examples" ? (
+                        {q.mode === "examples" || q.mode === "top-example" ? (
                           q.character.simp
                         ) : (
                           <TraditionalText
@@ -1597,11 +1645,13 @@ export default function Home() {
                       ) : (
                         <Field
                           label={
-                            q.mode === "examples"
-                              ? "A Chinese word containing this character"
-                              : q.mode === "tones"
-                                ? "Tone numbers (neutral tone = 5)"
-                                : "Your answer"
+                            q.mode === "top-example"
+                              ? "Guess the most common word containing this character"
+                              : q.mode === "examples"
+                                ? "A Chinese word containing this character"
+                                : q.mode === "tones"
+                                  ? "Tone numbers (neutral tone = 5)"
+                                  : "Your answer"
                           }
                         >
                           <input
@@ -1623,7 +1673,8 @@ export default function Home() {
                             placeholder={
                               q.mode === "tones"
                                 ? "e.g. 13"
-                                : q.mode === "examples"
+                                : q.mode === "examples" ||
+                                    q.mode === "top-example"
                                   ? "e.g. 自豪"
                                   : "Type your answer…"
                             }
@@ -1633,10 +1684,34 @@ export default function Home() {
                       )}
                       {!submitted && (
                         <button className="primary" type="submit">
-                          Check answer →
+                          {q.mode === "top-example"
+                            ? "Submit guess →"
+                            : "Check answer →"}
                         </button>
                       )}
                     </form>
+                    {q.mode === "top-example" &&
+                      topExampleGuesses.length > 0 && (
+                        <div className="top-example-guesses">
+                          <p>
+                            {topExampleGuesses.length}{" "}
+                            {topExampleGuesses.length === 1
+                              ? "guess"
+                              : "guesses"}{" "}
+                            so far
+                          </p>
+                          <div>
+                            {topExampleGuesses.map((guess, guessIndex) => (
+                              <span
+                                key={`${guessIndex}:${guess}`}
+                                lang="zh-Hans"
+                              >
+                                {guess}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                   </section>
                 )}
                 {submitted && (
@@ -1649,9 +1724,11 @@ export default function Home() {
                           ? submitted.overridden
                             ? "✓ Answer accepted"
                             : "✓ You got it"
-                          : q.mode === "examples"
-                            ? "○ This word doesn’t contain the character"
-                            : "○ Not in the accepted answer list"}
+                          : q.mode === "top-example"
+                            ? "○ Not the top example yet — try another word"
+                            : q.mode === "examples"
+                              ? "○ This word doesn’t contain the character"
+                              : "○ Not in the accepted answer list"}
                       </h2>
                       <button
                         className="quiet"
@@ -1673,7 +1750,19 @@ export default function Home() {
                         ◖)) Replay feedback
                       </button>
                     </div>
-                    {q.mode === "examples" ? (
+                    {q.mode === "top-example" ? (
+                      <div className="example-feedback">
+                        <p className="top-example-score">
+                          Found the top example in {topExampleGuesses.length}{" "}
+                          {topExampleGuesses.length === 1 ? "guess" : "guesses"}
+                        </p>
+                        <ExampleWord
+                          word={q.groundTruth!.top5[0].chinese}
+                          character={q.character!.simp}
+                          vocabulary={words}
+                        />
+                      </div>
+                    ) : q.mode === "examples" ? (
                       <div className="example-feedback">
                         <p>Your example · {exampleParticipant.trim()}</p>
                         <ExampleWord
@@ -1814,7 +1903,7 @@ export default function Home() {
                         </div>
                       </div>
                     )}
-                    {q.character && (
+                    {q.character && q.mode !== "top-example" && (
                       <>
                         <div className="word-title" lang="zh">
                           <span>

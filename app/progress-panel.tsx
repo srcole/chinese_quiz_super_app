@@ -29,7 +29,13 @@ export default function ProgressPanel({
     [details, setDetails] = useState(false),
     [includeMultipleChoice, setIncludeMultipleChoice] = useState(false),
     [limit, setLimit] = useState(50);
-  const fixed = ["tones", "characters", "grammar", "examples"].includes(mode);
+  const fixed = [
+    "tones",
+    "characters",
+    "grammar",
+    "examples",
+    "top-example",
+  ].includes(mode);
   const dir = fixed ? "fixed" : direction;
   const items = useMemo(
     () =>
@@ -67,6 +73,7 @@ export default function ProgressPanel({
           "characters",
           "grammar",
           "examples",
+          "top-example",
         ].includes(m)
           ? ["fixed"]
           : ["en-zh", "zh-en"];

@@ -37,23 +37,30 @@ export default function ExampleResponses({
   characters: Word[];
   words: Word[];
 }) {
-  const [person, setPerson] = useState("all");
+  const [selectedCharacter, setSelectedCharacter] = useState("");
   const rows = useMemo(() => {
     const characterMap = new Map(
       characters.map((item) => [`char:${item.idx}`, item]),
     );
     return attempts
-      .filter((attempt) => attempt.mode === "examples")
+      .filter(
+        (attempt) =>
+          attempt.mode === "examples" || attempt.mode === "top-example",
+      )
       .map((attempt) => {
         const separator = attempt.answer.indexOf(" | ");
         const name =
           separator < 0
             ? "Unknown"
             : attempt.answer.slice(0, separator).trim() || "Anonymous";
-        const example =
+        const savedOutput =
           separator < 0
             ? attempt.answer
             : attempt.answer.slice(separator + 3).trim();
+        const example =
+          attempt.mode === "top-example"
+            ? savedOutput.replace(/^\d+ guesses? \| /, "").split(" / ")[0]
+            : savedOutput;
         return {
           attempt,
           name,
@@ -62,13 +69,25 @@ export default function ExampleResponses({
         };
       })
       .filter((row) => row.example && row.character)
-      .sort((a, b) => b.attempt.created_at.localeCompare(a.attempt.created_at));
+      .sort((a, b) => a.attempt.created_at.localeCompare(b.attempt.created_at));
   }, [attempts, characters]);
-  const people = [...new Set(rows.map((row) => row.name))].sort((a, b) =>
-    a.localeCompare(b),
-  );
-  const visible =
-    person === "all" ? rows : rows.filter((row) => row.name === person);
+  const characterOptions = [
+    ...new Set(rows.map((row) => row.character!.simp)),
+  ].sort();
+  const visible = (() => {
+    if (!selectedCharacter) return [];
+    const firstByPerson = new Map<string, (typeof rows)[number]>();
+    for (const row of rows) {
+      if (
+        row.character?.simp === selectedCharacter &&
+        !firstByPerson.has(row.name)
+      )
+        firstByPerson.set(row.name, row);
+    }
+    return [...firstByPerson.values()].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+  })();
 
   return (
     <>
@@ -78,25 +97,25 @@ export default function ExampleResponses({
           <h1>
             Character <em>examples.</em>
           </h1>
-          <p>Browse the words people used for each character.</p>
+          <p>Choose a character to compare each person’s first response.</p>
         </div>
       </div>
       <section className="panel example-responses">
         <div className="section-line">
           <div>
-            <h2>{visible.length} responses</h2>
-            <p>Newest first</p>
+            <h2>{visible.length} people</h2>
+            <p>First submitted response for the selected character</p>
           </div>
           <label className="field">
-            <span>Person</span>
+            <span>Character</span>
             <select
-              value={person}
-              onChange={(event) => setPerson(event.target.value)}
+              value={selectedCharacter}
+              onChange={(event) => setSelectedCharacter(event.target.value)}
             >
-              <option value="all">Everyone</option>
-              {people.map((name) => (
-                <option key={name} value={name}>
-                  {name}
+              <option value="">Choose a character</option>
+              {characterOptions.map((character) => (
+                <option key={character} value={character}>
+                  {character}
                 </option>
               ))}
             </select>
@@ -123,7 +142,9 @@ export default function ExampleResponses({
           </ol>
         ) : (
           <p className="empty">
-            No character examples have been submitted yet.
+            {selectedCharacter
+              ? "No one has submitted an example for this character yet."
+              : "Choose a character to see each person’s first response."}
           </p>
         )}
       </section>
