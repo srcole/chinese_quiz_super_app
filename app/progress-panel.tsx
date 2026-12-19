@@ -62,7 +62,12 @@ export default function ProgressPanel({
     () =>
       (Object.keys(modeNames) as Mode[]).flatMap((m) => {
         const all = itemsForMode(content, m);
-        const directions = ["tones", "characters", "grammar", "examples"].includes(m)
+        const directions = [
+          "tones",
+          "characters",
+          "grammar",
+          "examples",
+        ].includes(m)
           ? ["fixed"]
           : ["en-zh", "zh-en"];
         const priorities =
