@@ -3,8 +3,15 @@ import { useMemo, useRef, useState } from "react";
 import type { Attempt, Word } from "@/lib/study";
 import { modeNames } from "@/lib/study";
 import {
-  characterCatalog, characterComplete, cleanExample, gameResponses, matchedTargets,
-  playerResponses, type CharacterGameMode, type GameAnswer,
+  characterCatalog,
+  characterComplete,
+  cleanExample,
+  gameResponses,
+  matchedTargets,
+  playerKey,
+  playerResponses,
+  type CharacterGameMode,
+  type GameAnswer,
 } from "@/lib/character-games";
 import { Localized, useLanguage } from "@/lib/i18n";
 import { ExampleWord } from "./example-responses";
@@ -18,7 +25,15 @@ type Props = {
   save: (attempt: Attempt) => boolean;
   clearPlayer: (player: string, mode: CharacterGameMode | "both") => boolean;
 };
-export default function CharacterGames({ mode, attempts, legacyCharacters, words, ready, save, clearPlayer }: Props) {
+export default function CharacterGames({
+  mode,
+  attempts,
+  legacyCharacters,
+  words,
+  ready,
+  save,
+  clearPlayer,
+}: Props) {
   const { t } = useLanguage();
   const [player, setPlayer] = useState("");
   const [targetCount, setTargetCount] = useState(1);
@@ -26,99 +41,390 @@ export default function CharacterGames({ mode, attempts, legacyCharacters, words
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [lastResult, setLastResult] = useState("");
+  const [showCharacterInfo, setShowCharacterInfo] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const responses = useMemo(() => playerResponses(attempts, player, mode, legacyCharacters), [attempts, player, mode, legacyCharacters]);
-  const remaining = characterCatalog.filter(entry => !characterComplete(entry, responses, mode, targetCount));
-  const entry = characterCatalog.find(row => row.simp === active);
-  const entryResponses = responses.filter(row => row.character === active);
-  const guesses = entryResponses.flatMap(row => row.guesses);
+  const responses = useMemo(
+    () => playerResponses(attempts, player, mode, legacyCharacters),
+    [attempts, player, mode, legacyCharacters],
+  );
+  const remaining = characterCatalog.filter(
+    (entry) => !characterComplete(entry, responses, mode, targetCount),
+  );
+  const entry = characterCatalog.find((row) => row.simp === active);
+  const entryResponses = responses.filter((row) => row.character === active);
+  const guesses = entryResponses.flatMap((row) => row.guesses);
   const found = entry ? matchedTargets(entry, guesses, targetCount) : [];
-  const complete = entry ? characterComplete(entry, responses, mode, targetCount) : false;
-  const players = [...new Set(gameResponses(attempts, legacyCharacters).map(row => row.player))].sort();
-  const vocabulary = useMemo(() => [...characterCatalog.flatMap(row => row.top5), ...words], [words]);
+  const complete = entry
+    ? characterComplete(entry, responses, mode, targetCount)
+    : false;
+  const players = [
+    ...new Set(
+      gameResponses(attempts, legacyCharacters).map((row) => row.player),
+    ),
+  ].sort();
+  const vocabulary = useMemo(
+    () => [...characterCatalog.flatMap((row) => row.top5), ...words],
+    [words],
+  );
+  const otherExamples = entry
+    ? gameResponses(attempts, legacyCharacters)
+        .filter(
+          (row) =>
+            row.attempt.mode === "examples" &&
+            row.character === entry.simp &&
+            playerKey(row.player) !== playerKey(player),
+        )
+        .flatMap((row) =>
+          row.guesses.map((guess, index) => ({
+            id: `${row.attempt.id}:${index}`,
+            player: row.player,
+            word: cleanExample(guess.word, entry.simp),
+          })),
+        )
+    : [];
   function goNext() {
     setActive(remaining[0]?.simp || null);
-    setAnswer(""); setLastResult(""); setError("");
+    setAnswer("");
+    setLastResult("");
+    setError("");
+    setShowCharacterInfo(false);
     setTimeout(() => input.current?.focus(), 0);
   }
   function reset() {
     if (!player.trim()) return;
-    if (!window.confirm(t('Clear all {game} answers for "{player}"? This cannot be undone.', { game: t(modeNames[mode]), player: player.trim() }))) return;
-    if (!clearPlayer(player, mode)) { setError("Could not save. Please free up device storage and retry."); return; }
-    setActive(null); setAnswer(""); setLastResult(""); setError("");
+    if (
+      !window.confirm(
+        t('Clear all {game} answers for "{player}"? This cannot be undone.', {
+          game: t(modeNames[mode]),
+          player: player.trim(),
+        }),
+      )
+    )
+      return;
+    if (!clearPlayer(player, mode)) {
+      setError("Could not save. Please free up device storage and retry.");
+      return;
+    }
+    setActive(null);
+    setAnswer("");
+    setLastResult("");
+    setError("");
   }
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!entry || complete) return;
     const raw = answer.trim();
     const word = cleanExample(raw, entry.simp);
-    if (!word.includes(entry.simp) || Array.from(word).length < 2 || !/^\p{Script=Han}+$/u.test(word)) {
-      setError("Enter a Chinese word containing the displayed character."); return;
+    if (
+      !word.includes(entry.simp) ||
+      Array.from(word).length < 2 ||
+      !/^\p{Script=Han}+$/u.test(word)
+    ) {
+      setError("Enter a Chinese word containing the displayed character.");
+      return;
     }
     const now = new Date().toISOString();
     const previous = entryResponses.at(-1);
     const nextGuesses = [...(previous?.guesses || []), { word: raw, at: now }];
-    const allGuesses = [...entryResponses.slice(0, -1).flatMap(row => row.guesses), ...nextGuesses];
-    const done = mode === "examples" || matchedTargets(entry, allGuesses, targetCount).length === targetCount;
+    const allGuesses = [
+      ...entryResponses.slice(0, -1).flatMap((row) => row.guesses),
+      ...nextGuesses,
+    ];
+    const done =
+      mode === "examples" ||
+      matchedTargets(entry, allGuesses, targetCount).length === targetCount;
     const payload: GameAnswer = {
-      kind: "character-game", version: 2, player: player.trim(), character: entry.simp,
-      targetCount: mode === "examples" ? 1 : targetCount, guesses: nextGuesses, completed: done,
+      kind: "character-game",
+      version: 2,
+      player: player.trim(),
+      character: entry.simp,
+      targetCount: mode === "examples" ? 1 : targetCount,
+      guesses: nextGuesses,
+      completed: done,
     };
     const attempt: Attempt = {
-      id: previous?.attempt.id || crypto.randomUUID(), item_id: entry.id, mode, direction: "fixed",
-      answer: JSON.stringify(payload), correct: done, overridden: false, multiple_choice: false,
-      created_at: previous?.attempt.created_at || now, updated_at: now,
+      id: previous?.attempt.id || crypto.randomUUID(),
+      item_id: `char:${entry.idx}`,
+      mode,
+      direction: "fixed",
+      answer: JSON.stringify(payload),
+      correct: done,
+      overridden: false,
+      multiple_choice: false,
+      created_at: previous?.attempt.created_at || now,
+      updated_at: now,
     };
-    if (!save(attempt)) { setError("Could not save. Please free up device storage and retry."); return; }
-    setLastResult(mode === "examples" ? "Example saved. There is no single correct answer."
-      : found.some(row => row.chinese === word) ? "You already found this word. This guess still counts."
-      : entry.top5.slice(0, targetCount).some(row => row.chinese === word) ? "You found one of the target words!"
-      : "That is not one of the target words. Keep guessing.");
-    setAnswer(""); setError("");
+    if (!save(attempt)) {
+      setError("Could not save. Please free up device storage and retry.");
+      return;
+    }
+    setLastResult(
+      mode === "examples"
+        ? "Example saved. There is no single correct answer."
+        : found.some((row) => row.chinese === word)
+          ? "You already found this word. This guess still counts."
+          : entry.top5.slice(0, targetCount).some((row) => row.chinese === word)
+            ? "You found one of the target words!"
+            : "That is not one of the target words. Keep guessing.",
+    );
+    setAnswer("");
+    setError("");
   }
-  return <Localized>
-    {!entry ? <section className="panel character-game-setup">
-      <h2>{modeNames[mode]}</h2>
-      <p>{mode === "examples" ? "Give a word you would use to explain which character you mean. For example: 看见的见 or 生日的生. There is no correct-answer list."
-        : "Guess the ranked word examples for each character. Your score is the number of guesses, including repeated guesses. Fewer is better."}</p>
-      <form onSubmit={event => { event.preventDefault(); if (player.trim() && ready) goNext(); }}>
-        <div className="field-grid">
-          <label className="field"><span>Player name</span><input required maxLength={80} value={player} onChange={event => { setPlayer(event.target.value); setError(""); }} list="character-game-players" autoComplete="off" placeholder="Who is playing?" /></label>
-          <datalist id="character-game-players">{players.map(name => <option key={name} value={name} />)}</datalist>
-          {mode === "top-example" && <label className="field"><span>Words to find</span><select value={targetCount} onChange={event => setTargetCount(Number(event.target.value))}>{[1,2,3,4,5].map(count => <option key={count} value={count}>{t("Top {count}", { count })}</option>)}</select></label>}
-        </div>
-        <p>{t("{count} characters in a fixed order. Answered characters are skipped for this player.", { count: characterCatalog.length })}</p>
-        {player.trim() && <p role="status">{t("{done} completed · {remaining} remaining", { done: characterCatalog.length - remaining.length, remaining: remaining.length })}</p>}
-        {player.trim() && !remaining.length && <p>All characters are complete for this player.</p>}
-        <div className="inline">
-          <button className="primary" disabled={!ready || !player.trim() || !remaining.length}>Start / Resume →</button>
-          <button type="button" className="quiet" disabled={!ready || !responses.length} onClick={reset}>Clear this player’s answers</button>
-        </div>
-      </form>
-      {error && <p role="alert">{error}</p>}
-    </section> : <section className="panel character-game-play">
-      <div className="section-line"><button className="quiet" onClick={() => { setActive(null); setLastResult(""); setError(""); }}>← Player setup</button><span translate="no">{player.trim()}</span></div>
-      <p className="helper">{t("Character {position} of {total}", { position: characterCatalog.indexOf(entry) + 1, total: characterCatalog.length })}</p>
-      <h1 className="character-game-prompt" lang="zh-Hans" translate="no">{entry.simp}</h1>
-      <p>{mode === "examples" ? "What word would you use to explain this character?" : t("Find the top {count} word examples.", { count: targetCount })}</p>
-      {mode === "top-example" && <>
-        <p className="game-score" aria-live="polite">{t("{count} guesses · {found} of {target} words found", { count: guesses.length, found: found.length, target: targetCount })}</p>
-        <ol className="game-targets">{entry.top5.slice(0, targetCount).map((target, index) => <li key={target.chinese}>
-          <span>{index + 1}.</span> {found.some(row => row.chinese === target.chinese) ? <span translate="no"><strong lang="zh-Hans">{target.chinese}</strong> · {target.pinyin} · {target.english}</span> : <span>Not found yet</span>}
-        </li>)}</ol>
-      </>}
-      {!complete && <form onSubmit={submit}>
-        <label className="field"><span>{mode === "examples" ? "Your example word" : "Your guess"}</span><input ref={input} autoFocus required autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={100} value={answer} onChange={event => setAnswer(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault(); }} /></label>
-        <button type="submit" className="primary" disabled={!ready || !answer.trim()}>{mode === "examples" ? "Save example →" : "Submit guess →"}</button>
-      </form>}
-      {error && <p role="alert">{error}</p>}
-      {lastResult && <p role="status">{lastResult}</p>}
-      {mode === "examples" && complete && <div className="example-feedback"><ExampleWord word={cleanExample(guesses[0].word, entry.simp)} character={entry.simp} vocabulary={vocabulary} /></div>}
-      {mode === "top-example" && guesses.length > 0 && <div className="game-guess-history"><h3>Your guesses</h3><ol>{guesses.map((guess, index) => <li key={`${guess.at}:${index}`} translate="no">{guess.word}</li>)}</ol></div>}
-      {complete && <div className="start-bar">
-        <strong>{mode === "top-example" ? t("Score: {count} guesses", { count: guesses.length }) : t("Example saved")}</strong>
-        <button className="primary" onClick={goNext}>{remaining.length ? "Next character →" : "Finish →"}</button>
-      </div>}
-    </section>}
-  </Localized>;
+  return (
+    <Localized>
+      {!entry ? (
+        <section className="panel character-game-setup">
+          <h2>{modeNames[mode]}</h2>
+          <p>
+            {mode === "examples"
+              ? "Give a word you would use to explain which character you mean. For example: 看见的见 or 生日的生. There is no correct-answer list."
+              : "Guess the ranked word examples for each character. Your score is the number of guesses, including repeated guesses. Fewer is better."}
+          </p>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (player.trim() && ready) goNext();
+            }}
+          >
+            <div className="field-grid">
+              <label className="field">
+                <span>Player name</span>
+                <input
+                  required
+                  maxLength={80}
+                  value={player}
+                  onChange={(event) => {
+                    setPlayer(event.target.value);
+                    setError("");
+                  }}
+                  list="character-game-players"
+                  autoComplete="off"
+                  placeholder="Who is playing?"
+                />
+              </label>
+              <datalist id="character-game-players">
+                {players.map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
+              {mode === "top-example" && (
+                <label className="field">
+                  <span>Words to find</span>
+                  <select
+                    value={targetCount}
+                    onChange={(event) =>
+                      setTargetCount(Number(event.target.value))
+                    }
+                  >
+                    {[1, 2, 3, 4, 5].map((count) => (
+                      <option key={count} value={count}>
+                        {t("Top {count}", { count })}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+            <p>
+              {t(
+                "{count} characters in a fixed order. Answered characters are skipped for this player.",
+                { count: characterCatalog.length },
+              )}
+            </p>
+            {player.trim() && (
+              <p role="status">
+                {t("{done} completed · {remaining} remaining", {
+                  done: characterCatalog.length - remaining.length,
+                  remaining: remaining.length,
+                })}
+              </p>
+            )}
+            {player.trim() && !remaining.length && (
+              <p>All characters are complete for this player.</p>
+            )}
+            <div className="inline">
+              <button
+                className="primary"
+                disabled={!ready || !player.trim() || !remaining.length}
+              >
+                Start / Resume →
+              </button>
+              <button
+                type="button"
+                className="quiet"
+                disabled={!ready || !responses.length}
+                onClick={reset}
+              >
+                Clear this player’s answers
+              </button>
+            </div>
+          </form>
+          {error && <p role="alert">{error}</p>}
+        </section>
+      ) : (
+        <section className="panel character-game-play">
+          <div className="section-line">
+            <button
+              className="quiet"
+              onClick={() => {
+                setActive(null);
+                setLastResult("");
+                setError("");
+              }}
+            >
+              ← Player setup
+            </button>
+            <span translate="no">{player.trim()}</span>
+          </div>
+          <p className="helper">
+            {t("Character {position} of {total}", {
+              position: characterCatalog.indexOf(entry) + 1,
+              total: characterCatalog.length,
+            })}
+          </p>
+          <h1 className="character-game-prompt" lang="zh-Hans" translate="no">
+            {entry.simp}
+          </h1>
+          <button
+            type="button"
+            className="quiet character-info-toggle"
+            onClick={() => setShowCharacterInfo((value) => !value)}
+          >
+            {showCharacterInfo
+              ? "Hide character pinyin and English"
+              : "Show character pinyin and English"}
+          </button>
+          {showCharacterInfo && (
+            <div className="character-prompt-info" aria-live="polite">
+              <span translate="no">{entry.pinyin}</span>
+              <span translate="no">{entry.english}</span>
+            </div>
+          )}
+          <p>
+            {mode === "examples"
+              ? "What word would you use to explain this character?"
+              : t("Find the top {count} word examples.", {
+                  count: targetCount,
+                })}
+          </p>
+          {mode === "top-example" && (
+            <>
+              <p className="game-score" aria-live="polite">
+                {t("{count} guesses · {found} of {target} words found", {
+                  count: guesses.length,
+                  found: found.length,
+                  target: targetCount,
+                })}
+              </p>
+              <ol className="game-targets">
+                {entry.top5.slice(0, targetCount).map((target, index) => (
+                  <li key={target.chinese}>
+                    <span>{index + 1}.</span>{" "}
+                    {found.some((row) => row.chinese === target.chinese) ? (
+                      <span translate="no">
+                        <strong lang="zh-Hans">{target.chinese}</strong> ·{" "}
+                        {target.pinyin} · {target.english}
+                      </span>
+                    ) : (
+                      <span>Not found yet</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {!complete && (
+            <form onSubmit={submit}>
+              <label className="field">
+                <span>
+                  {mode === "examples" ? "Your example word" : "Your guess"}
+                </span>
+                <input
+                  ref={input}
+                  autoFocus
+                  required
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  maxLength={100}
+                  value={answer}
+                  onChange={(event) => setAnswer(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === "Enter" &&
+                      (event.nativeEvent.isComposing || event.keyCode === 229)
+                    )
+                      event.preventDefault();
+                  }}
+                />
+              </label>
+              <button
+                type="submit"
+                className="primary"
+                disabled={!ready || !answer.trim()}
+              >
+                {mode === "examples" ? "Save example →" : "Submit guess →"}
+              </button>
+            </form>
+          )}
+          {error && <p role="alert">{error}</p>}
+          {lastResult && <p role="status">{lastResult}</p>}
+          {mode === "examples" && complete && (
+            <div className="example-feedback">
+              <ExampleWord
+                word={cleanExample(guesses[0].word, entry.simp)}
+                character={entry.simp}
+                vocabulary={vocabulary}
+              />
+            </div>
+          )}
+          {mode === "examples" && complete && (
+            <section className="other-player-examples">
+              <h2>Other players entered</h2>
+              {otherExamples.length ? (
+                <ol className="example-response-list">
+                  {otherExamples.map((row) => (
+                    <li key={row.id}>
+                      <strong translate="no">{row.player}</strong>
+                      <ExampleWord
+                        word={row.word}
+                        character={entry.simp}
+                        vocabulary={vocabulary}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p>No other responses for this character yet.</p>
+              )}
+            </section>
+          )}
+          {mode === "top-example" && guesses.length > 0 && (
+            <div className="game-guess-history">
+              <h3>Your guesses</h3>
+              <ol>
+                {guesses.map((guess, index) => (
+                  <li key={`${guess.at}:${index}`} translate="no">
+                    {guess.word}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {complete && (
+            <div className="start-bar">
+              <strong>
+                {mode === "top-example"
+                  ? t("Score: {count} guesses", { count: guesses.length })
+                  : t("Example saved")}
+              </strong>
+              <button className="primary" onClick={goNext}>
+                {remaining.length ? "Next character →" : "Finish →"}
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+    </Localized>
+  );
 }

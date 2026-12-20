@@ -92,10 +92,12 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <Localized><label className="field">
-      <span>{label}</span>
-      {children}
-    </label></Localized>
+    <Localized>
+      <label className="field">
+        <span>{label}</span>
+        {children}
+      </label>
+    </Localized>
   );
 }
 function Select({
@@ -110,14 +112,16 @@ function Select({
   placeholder?: string;
 }) {
   return (
-    <Localized><select value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">{placeholder}</option>
-      {options.map((v) => (
-        <option key={v} value={v}>
-          {v.replaceAll("_", " ")}
-        </option>
-      ))}
-    </select></Localized>
+    <Localized>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{placeholder}</option>
+        {options.map((v) => (
+          <option key={v} value={v}>
+            {v.replaceAll("_", " ")}
+          </option>
+        ))}
+      </select>
+    </Localized>
   );
 }
 function WordDetails({
@@ -132,42 +136,44 @@ function WordDetails({
   idiom?: boolean;
 }) {
   return (
-    <Localized><>
-      <div className="word-title">
-        <span lang="zh-Hans">{w.chinese}</span>
-        <span className="traditional" lang="zh-Hant">
-          <TraditionalText traditional={w.trad_char} simplified={w.chinese} />
-        </span>
-      </div>
-      <p className="pinyin">{w.pinyin}</p>
-      <p className="meaning">{w.english}</p>
-      {feedback && w.component_explanation && (
-        <p className="components">{w.component_explanation}</p>
-      )}
-      {feedback && idiom && (
-        <div className="literal-breakdown">
-          <span>Literal translation</span>
-          <p>
-            {w.literal_translation_complete ||
-              "Not provided in the source data."}
-          </p>
+    <Localized>
+      <>
+        <div className="word-title">
+          <span lang="zh-Hans">{w.chinese}</span>
+          <span className="traditional" lang="zh-Hant">
+            <TraditionalText traditional={w.trad_char} simplified={w.chinese} />
+          </span>
         </div>
-      )}
-      {!compact && (
-        <>
-          {w.sentence && (
-            <div className="example">
-              <p lang="zh-Hans">{w.sentence}</p>
-              <p className="pinyin">{w.sentence_pinyin}</p>
-              <p>{w.sentence_english}</p>
-            </div>
-          )}
-          {!feedback && w.component_explanation && (
-            <p className="components">{w.component_explanation}</p>
-          )}
-        </>
-      )}
-    </></Localized>
+        <p className="pinyin">{w.pinyin}</p>
+        <p className="meaning">{w.english}</p>
+        {feedback && w.component_explanation && (
+          <p className="components">{w.component_explanation}</p>
+        )}
+        {feedback && idiom && (
+          <div className="literal-breakdown">
+            <span>Literal translation</span>
+            <p>
+              {w.literal_translation_complete ||
+                "Not provided in the source data."}
+            </p>
+          </div>
+        )}
+        {!compact && (
+          <>
+            {w.sentence && (
+              <div className="example">
+                <p lang="zh-Hans">{w.sentence}</p>
+                <p className="pinyin">{w.sentence_pinyin}</p>
+                <p>{w.sentence_english}</p>
+              </div>
+            )}
+            {!feedback && w.component_explanation && (
+              <p className="components">{w.component_explanation}</p>
+            )}
+          </>
+        )}
+      </>
+    </Localized>
   );
 }
 export default function Home() {
@@ -855,1458 +861,1479 @@ export default function Home() {
   }
   if (!content)
     return (
-      <Localized><main className="loading">
-        <div className="brand-mark">字</div>
-        <h1>Opening your study room</h1>
-        <p>{loadError || "Preparing your words, characters, and grammar…"}</p>
-        {loadError && (
-          <button onClick={() => location.reload()}>Try again</button>
-        )}
-      </main></Localized>
+      <Localized>
+        <main className="loading">
+          <div className="brand-mark">字</div>
+          <h1>Opening your study room</h1>
+          <p>{loadError || "Preparing your words, characters, and grammar…"}</p>
+          {loadError && (
+            <button onClick={() => location.reload()}>Try again</button>
+          )}
+        </main>
+      </Localized>
     );
   return (
-    <Localized><div className="app-shell">
-      <aside className="sidebar">
-        <a href="/" className="brand">
-          <span className="brand-mark">字</span>
-          <span>
-            字里 <small>YOUR CHINESE STUDY ROOM</small>
-          </span>
-        </a>
-        <div className="sidebar-label">YOUR PRACTICE</div>
-        <nav>
-          {(
-            [
-              "quiz",
-              "writing",
-              "review",
-              "progress",
-              "priorities",
-              "responses",
-              "settings",
-            ] as const
-          ).map((t, i) => (
-            <button
-              className={tab === t ? "nav-item active" : "nav-item"}
-              key={t}
-              onClick={() => changeTab(t)}
-            >
-              <span>{["◈", "句", "▤", "◴", "↕", "例", "⚙"][i]}</span>
-              {t === "quiz"
-                ? "Practice"
-                : t === "writing"
-                  ? "Write sentences"
-                  : t === "priorities"
-                    ? "Priority changes"
-                    : t === "responses"
-                      ? "Analysis"
-                      : t.charAt(0).toUpperCase() + t.slice(1)}
-              {tab === t && <b>•</b>}
+    <Localized>
+      <div className="app-shell">
+        <aside className="sidebar">
+          <a href="/" className="brand">
+            <span className="brand-mark">字</span>
+            <span>
+              字里 <small>YOUR CHINESE STUDY ROOM</small>
+            </span>
+          </a>
+          <div className="sidebar-label">YOUR PRACTICE</div>
+          <nav>
+            {(
+              [
+                "quiz",
+                "writing",
+                "review",
+                "progress",
+                "priorities",
+                "responses",
+                "settings",
+              ] as const
+            ).map((t, i) => (
+              <button
+                className={tab === t ? "nav-item active" : "nav-item"}
+                key={t}
+                onClick={() => changeTab(t)}
+              >
+                <span>{["◈", "句", "▤", "◴", "↕", "例", "⚙"][i]}</span>
+                {t === "quiz"
+                  ? "Practice"
+                  : t === "writing"
+                    ? "Write sentences"
+                    : t === "priorities"
+                      ? "Priority changes"
+                      : t === "responses"
+                        ? "Analysis"
+                        : t.charAt(0).toUpperCase() + t.slice(1)}
+                {tab === t && <b>•</b>}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <div className="daily-note">
+              <span lang="zh">温故而知新</span>
+              <p>
+                Find something new
+                <br />
+                in what you already know.
+              </p>
+            </div>
+            <div className="account-dot">
+              <span>{progress.user ? "●" : "○"}</span>
+              <div>
+                {progress.user ? "Personal account" : "Local study mode"}
+                <small>{progress.status}</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <div className="main-shell">
+          <header className="topbar">
+            <LanguageSwitch />
+            <span>
+              一点一滴，每天进步。{" "}
+              <span className="muted">A little progress, every day.</span>
+            </span>
+            <button className="quiet" onClick={() => changeTab("settings")}>
+              {progress.user ? "Account & audio" : "Enable sync"} <span>↗</span>
             </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="daily-note">
-            <span lang="zh">温故而知新</span>
-            <p>
-              Find something new
-              <br />
-              in what you already know.
-            </p>
-          </div>
-          <div className="account-dot">
-            <span>{progress.user ? "●" : "○"}</span>
-            <div>
-              {progress.user ? "Personal account" : "Local study mode"}
-              <small>{progress.status}</small>
-            </div>
-          </div>
-        </div>
-      </aside>
-      <div className="main-shell">
-        <header className="topbar">
-          <LanguageSwitch />
-          <span>
-            一点一滴，每天进步。{" "}
-            <span className="muted">A little progress, every day.</span>
-          </span>
-          <button className="quiet" onClick={() => changeTab("settings")}>
-            {progress.user ? "Account & audio" : "Enable sync"} <span>↗</span>
-          </button>
-        </header>
-        <main className={tab === "quiz" ? "practice-page" : undefined}>
-          {contentNote && <div className="notice">{contentNote}</div>}
-          {notice && (
-            <div className="notice" role="status">
-              {notice}
-            </div>
-          )}
-          {tab === "quiz" && !questions.length && (
-            <>
-              <div className="page-heading">
-                <div>
-                  <div className="eyebrow">MAKE IT PART OF YOUR DAY</div>
-                  <h1>
-                    A little practice.
-                    <br />
-                    <em>A world of words.</em>
-                  </h1>
-                  <p>Choose your focus, find your rhythm, and keep growing.</p>
-                </div>
-                <div className="heading-seal" lang="zh">
-                  学<br />习
-                </div>
+          </header>
+          <main className={tab === "quiz" ? "practice-page" : undefined}>
+            {contentNote && <div className="notice">{contentNote}</div>}
+            {notice && (
+              <div className="notice" role="status">
+                {notice}
               </div>
-              <div className="section-line">
-                <h2>What would you like to practice?</h2>
-                <span>8 WAYS TO LEARN</span>
-              </div>
-              <div className="mode-grid">
-                {(Object.keys(modeNames) as Mode[]).map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => {
-                      audio.stop();
-                      setMode(m);
-                    }}
-                    className={`mode-card ${mode === m ? "selected" : ""}`}
-                  >
-                    <div className="card-top">
-                      <span lang="zh">{icons[m]}</span>
-                      <i>{mode === m ? "●" : "↗"}</i>
-                    </div>
-                    <h3>{modeNames[m]}</h3>
-                    <p>{descriptions[m]}</p>
-                  </button>
-                ))}
-              </div>
-              {isCharacterGame(mode) ? (
-                <CharacterGames key={`${progress.user?.id || "guest"}:${mode}`} mode={mode} attempts={progress.attempts} legacyCharacters={content.characters} words={words} ready={progress.ready} save={progress.record} clearPlayer={progress.clearPlayer} />
-              ) : (<>
-              <section className="panel setup">
-                <div className="section-line">
+            )}
+            {tab === "quiz" && !questions.length && (
+              <>
+                <div className="page-heading">
                   <div>
-                    <h2>Make it your own</h2>
-                    <p>Build a session that meets you where you are.</p>
+                    <div className="eyebrow">MAKE IT PART OF YOUR DAY</div>
+                    <h1>
+                      A little practice.
+                      <br />
+                      <em>A world of words.</em>
+                    </h1>
+                    <p>
+                      Choose your focus, find your rhythm, and keep growing.
+                    </p>
                   </div>
-                  <span className="tag">
-                    {eligible.length.toLocaleString()} eligible
-                  </span>
+                  <div className="heading-seal" lang="zh">
+                    学<br />习
+                  </div>
                 </div>
-                <div className="field-grid">
-                  <Field label="Questions">
-                    <input
-                      type="number"
-                      max="500"
-                      value={filters.count}
-                      onChange={(e) =>
-                        updateFilter(
-                          "count",
-                          e.target.value === ""
-                            ? ""
-                            : Math.floor(Number(e.target.value)),
-                        )
-                      }
-                    />
-                  </Field>
-                  {["vocabulary", "idioms", "sentences"].includes(mode) && (
-                    <Field
-                      label={
-                        mode === "sentences"
-                          ? "Vocabulary shown in"
-                          : "Prompt direction"
-                      }
+                <div className="section-line">
+                  <h2>What would you like to practice?</h2>
+                  <span>8 WAYS TO LEARN</span>
+                </div>
+                <div className="mode-grid">
+                  {(Object.keys(modeNames) as Mode[]).map((m) => (
+                    <button
+                      key={m}
+                      onClick={() => {
+                        audio.stop();
+                        setMode(m);
+                      }}
+                      className={`mode-card ${mode === m ? "selected" : ""}`}
                     >
-                      <select
-                        value={direction}
-                        onChange={(e) => {
-                          setDirection(e.target.value as Direction);
-                          if (e.target.value === "en-zh") setAudioOnly(false);
-                        }}
-                      >
-                        <option value="en-zh">
-                          {mode === "sentences"
-                            ? "English"
-                            : "English → Chinese"}
-                        </option>
-                        <option value="zh-en">
-                          {mode === "sentences"
-                            ? "Chinese"
-                            : "Chinese → English"}
-                        </option>
-                      </select>
-                    </Field>
-                  )}
-                  {mode !== "grammar" && (
-                    <Field label="Maximum priority">
-                      <input type="number" min="1" placeholder="Any"
-                        value={mode === "characters" ? charMax : filters.priority}
-                        onChange={e => mode === "characters" ? setCharMax(e.target.value) : updateFilter("priority", e.target.value)} />
-                    </Field>
-                  )}
+                      <div className="card-top">
+                        <span lang="zh">{icons[m]}</span>
+                        <i>{mode === m ? "●" : "↗"}</i>
+                      </div>
+                      <h3>{modeNames[m]}</h3>
+                      <p>{descriptions[m]}</p>
+                    </button>
+                  ))}
                 </div>
-                <details className="filter-details">
-                  <summary>
-                    Fine-tune your word selection <span>Filters</span>
-                  </summary>
-                  {["vocabulary", "idioms"].includes(mode) && (
-                    <div className="field-grid">
-                      <label className="check-field">
-                        <input
-                          type="checkbox"
-                          checked={multipleChoice}
-                          onChange={(e) => setMultipleChoice(e.target.checked)}
-                        />
-                        Multiple-choice answers
-                      </label>
-                      {multipleChoice && (
-                        <Field label="Number of choices">
+                {isCharacterGame(mode) ? (
+                  <CharacterGames
+                    key={`${progress.user?.id || "guest"}:${mode}`}
+                    mode={mode}
+                    attempts={progress.attempts}
+                    legacyCharacters={content.characters}
+                    words={words}
+                    ready={progress.ready}
+                    save={progress.record}
+                    clearPlayer={progress.clearPlayer}
+                  />
+                ) : (
+                  <>
+                    <section className="panel setup">
+                      <div className="section-line">
+                        <div>
+                          <h2>Make it your own</h2>
+                          <p>Build a session that meets you where you are.</p>
+                        </div>
+                        <span className="tag">
+                          {eligible.length.toLocaleString()} eligible
+                        </span>
+                      </div>
+                      <div className="field-grid">
+                        <Field label="Questions">
                           <input
                             type="number"
-                            min="2"
-                            max="10"
-                            value={choiceCount}
+                            max="500"
+                            value={filters.count}
                             onChange={(e) =>
-                              setChoiceCount(
-                                Math.max(
-                                  2,
-                                  Math.min(
-                                    10,
-                                    Math.floor(Number(e.target.value) || 5),
-                                  ),
-                                ),
+                              updateFilter(
+                                "count",
+                                e.target.value === ""
+                                  ? ""
+                                  : Math.floor(Number(e.target.value)),
                               )
                             }
                           />
-                          <small>
-                            Uses fewer choices when there are not enough
-                            distinct answers.
-                          </small>
                         </Field>
-                      )}
-                    </div>
-                  )}
-                  <div className="field-grid">
-                    <Field label="Prompt cooldown (days)">
-                      <input
-                        type="number"
-                        min="0"
-                        step="any"
-                        value={cooldownDays}
-                        onChange={(e) => {
-                          const value = Number(e.target.value);
-                          if (Number.isFinite(value) && value >= 0)
-                            setCooldownDays(value);
-                        }}
-                      />
-                      <small>
-                        Hide words prompted within this many days across quiz
-                        modes. 0 disables the cooldown.
-                      </small>
-                    </Field>
-                    {![
-                      "grammar",
-                      "characters",
-                      "examples",
-                      "top-example",
-                    ].includes(mode) && (
-                      <Field label="Exclude after correct streak">
-                        <input
-                          type="number"
-                          min="0"
-                          max="100"
-                          value={filters.streak}
-                          onChange={(e) =>
-                            updateFilter(
-                              "streak",
-                              Math.max(0, Number(e.target.value)),
-                            )
-                          }
-                        />
-                        <small>
-                          Last X correct in this mode and direction. 0 = off.
-                        </small>
-                      </Field>
-                    )}
-                  </div>
-                  {mode === "vocabulary" && (
-                    <div className="field-grid">
-                      <Field label="Maximum Chinese characters">
-                        <input
-                          type="number"
-                          min="1"
-                          placeholder="Any"
-                          value={vocabMax}
-                          onChange={(e) => setVocabMax(e.target.value)}
-                        />
-                      </Field>
-                      <label className="check-field">
-                        <input
-                          type="checkbox"
-                          checked={includePhrases}
-                          onChange={(e) => setIncludePhrases(e.target.checked)}
-                        />
-                        Include phrases (excluded by default)
-                      </label>
-                      <label className="check-field">
-                        <input
-                          type="checkbox"
-                          checked={includeSentences}
-                          onChange={(e) =>
-                            setIncludeSentences(e.target.checked)
-                          }
-                        />
-                        Include sentences (excluded by default)
-                      </label>
-                      <label className="check-field">
-                        <input
-                          type="checkbox"
-                          checked={audioOnly}
-                          onChange={(e) => {
-                            setAudioOnly(e.target.checked);
-                            if (e.target.checked) setDirection("zh-en");
-                          }}
-                        />
-                        Audio-only Chinese prompt
-                      </label>
-                      <p className="helper">
-                        Audio-only uses Chinese → English; characters appear in
-                        feedback. Explicitly selecting phrase or sentence in the
-                        part-of-speech filter also includes that category.
-                        Idioms have their own quiz.
-                      </p>
-                    </div>
-                  )}
-                  {mode === "tones" && (
-                    <div className="field-grid">
-                      <Field label="Maximum characters in word">
-                        <input
-                          type="number"
-                          min="1"
-                          value={toneMax}
-                          placeholder="Any"
-                          onChange={(e) => setToneMax(e.target.value)}
-                        />
-                      </Field>
-                      <label className="check-field">
-                        <input
-                          type="checkbox"
-                          checked={tonePrompt}
-                          onChange={(e) => setTonePrompt(e.target.checked)}
-                        />
-                        Play Chinese audio with tone prompt
-                      </label>
-                    </div>
-                  )}
-                  {mode === "grammar" ? (
-                    grammarFields()
-                  ) : mode === "characters" ? (
-                    <div className="field-grid">
-                      <Field label="Minimum character priority">
-                        <input
-                          type="number"
-                          value={charMin}
-                          placeholder="Any"
-                          onChange={(e) => setCharMin(e.target.value)}
-                        />
-                      </Field>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="field-grid four">
-                        {(
-                          [
-                            "movie_words_rank",
-                            "hsk_level",
-                            "commonness",
-                          ] as const
-                        ).map((k, i) => (
+                        {["vocabulary", "idioms", "sentences"].includes(
+                          mode,
+                        ) && (
                           <Field
                             label={
-                              [
-                                "Maximum movie rank",
-                                "Maximum HSK level",
-                                "Maximum commonness",
-                              ][i]
-                            }
-                            key={k}
-                          >
-                            {k === "hsk_level" ? (
-                              <select
-                                value={filters[k]}
-                                onChange={(e) =>
-                                  updateFilter(k, e.target.value)
-                                }
-                              >
-                                <option value="">Any</option>
-                                {["1", "2", "3", "4", "5", "6", "7"].map(
-                                  (n) => (
-                                    <option value={n} key={n}>
-                                      {n === "7" ? "7–9" : n}
-                                    </option>
-                                  ),
-                                )}
-                              </select>
-                            ) : (
-                              <input
-                                type="number"
-                                min="1"
-                                placeholder="Any"
-                                value={filters[k]}
-                                onChange={(e) =>
-                                  updateFilter(k, e.target.value)
-                                }
-                              />
-                            )}
-                          </Field>
-                        ))}
-                        <Field label="Added from">
-                          <input
-                            type="date"
-                            value={filters.dateMin}
-                            onChange={(e) =>
-                              updateFilter("dateMin", e.target.value)
-                            }
-                          />
-                        </Field>
-                        <Field label="Added through">
-                          <input
-                            type="date"
-                            value={filters.dateMax}
-                            onChange={(e) =>
-                              updateFilter("dateMax", e.target.value)
-                            }
-                          />
-                        </Field>
-                        <Field label="Slang">
-                          <select
-                            value={filters.slang}
-                            onChange={(e) =>
-                              updateFilter("slang", e.target.value)
+                              mode === "sentences"
+                                ? "Vocabulary shown in"
+                                : "Prompt direction"
                             }
                           >
-                            <option value="">All words</option>
-                            <option value="0">Non-slang</option>
-                            <option value="1">Slang only</option>
-                          </select>
-                        </Field>
-                        <label className="check-field">
-                          <input
-                            type="checkbox"
-                            checked={filters.excludeAdult !== false}
-                            onChange={(e) =>
-                              updateFilter("excludeAdult", e.target.checked)
-                            }
-                          />
-                          Exclude adult-themed words
-                        </label>
-                        <label className="check-field">
-                          <input
-                            type="checkbox"
-                            checked={filters.unknown}
-                            onChange={(e) =>
-                              updateFilter("unknown", e.target.checked)
-                            }
-                          />
-                          Include unknown filter values
-                        </label>
-                      </div>
-                      {categoryFields()}
-                      {posFields()}
-                      <p className="helper">
-                        Lower numbers pass maximum filters. HSK uses the lowest
-                        listed level; 7–9 is one band. Slang 0.5 is treated as
-                        non-slang.
-                      </p>
-                    </>
-                  )}
-                </details>
-                <details className="preset-details">
-                  <summary>Saved study setups</summary>
-                  <div className="inline">
-                    <input
-                      aria-label="Setup name"
-                      placeholder="Name this setup"
-                      value={presetName}
-                      onChange={(e) => setPresetName(e.target.value)}
-                    />
-                    <button onClick={savePreset} disabled={!presetName.trim()}>
-                      Save setup
-                    </button>
-                  </div>
-                  {presets.map((p) => (
-                    <div className="preset" key={p.name}>
-                      <button
-                        onClick={() => {
-                          setMode(p.mode);
-                          setDirection(p.direction);
-                          setFilters({ ...defaultFilters, ...p.filters });
-                        }}
-                      >
-                        {p.name} ↗
-                      </button>
-                      <button
-                        className="quiet"
-                        onClick={() => {
-                          const next = presets.filter((x) => x.name !== p.name);
-                          try {
-                            localStorage.setItem(
-                              "zili-presets",
-                              JSON.stringify(next),
-                            );
-                            setPresets(next);
-                          } catch {
-                            setNotice("Could not remove setup.");
-                          }
-                        }}
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-                </details>
-                <div className="start-bar">
-                  <span>
-                    {eligible.length
-                      ? `${Math.min(Math.max(1, Number(filters.count) || 30), 500, eligible.length)} questions · one step closer`
-                      : "No matching items. Adjust your filters, streak exclusion, or prompt cooldown."}
-                  </span>
-                  <button
-                    className="primary"
-                    disabled={
-                      !eligible.length ||
-                      (["examples", "top-example"].includes(mode) &&
-                        !exampleParticipant.trim()) ||
-                      !progress.ready ||
-                      !promptHistory.ready
-                    }
-                    onClick={start}
-                  >
-                    Start practicing <span>→</span>
-                  </button>
-                </div>
-              </section>
-              <p className="footer-note">
-                {words.length.toLocaleString()} words & phrases <span>·</span>{" "}
-                {content.characters.length} characters <span>·</span>{" "}
-                {rules.length} grammar rules <span>·</span> Your own pace
-              </p>
-              </>)}
-            </>
-          )}
-          {tab === "quiz" &&
-            questions.length > 0 &&
-            (finished ? (
-              <section className="panel completion">
-                <div className="eyebrow">SESSION COMPLETE</div>
-                <h1>Another step forward.</h1>
-                <div className="score">
-                  {sessionResults.filter((a) => a.correct).length}
-                  <span> / {questions.length}</span>
-                </div>
-                <p>Answers correct, including your accepted alternatives.</p>
-                <div className="session-misses">
-                  <h2>Incorrect answers</h2>
-                  {sessionResults.some((a) => !a.correct) ? (
-                    <>
-                      <button
-                        onClick={() =>
-                          audio.play(
-                            questions
-                              .filter((q) =>
-                                sessionResults.some(
-                                  (a) => a.item_id === q.id && !a.correct,
-                                ),
-                              )
-                              .map((q, row) => ({
-                                text: questionChinese(q),
-                                row,
-                              })),
-                          )
-                        }
-                      >
-                        ◖)) Read all incorrect answers in Chinese
-                      </button>
-                      {questions
-                        .filter((q) =>
-                          sessionResults.some(
-                            (a) => a.item_id === q.id && !a.correct,
-                          ),
-                        )
-                        .map((q) => (
-                          <div className="example" key={q.id}>
-                            <p lang="zh">{questionChinese(q)}</p>
-                            {questionPinyin(q) && (
-                              <p className="pinyin">{questionPinyin(q)}</p>
-                            )}
-                            <p>{questionEnglish(q)}</p>
-                            <p className="helper">
-                              Your answer:{" "}
-                              {sessionResults.find((a) => a.item_id === q.id)
-                                ?.answer || "(blank)"}
-                            </p>
-                            {q.mode === "tones" && (
-                              <p>Dictionary tones: {q.word?.tone_pattern}</p>
-                            )}
-                          </div>
-                        ))}
-                    </>
-                  ) : (
-                    <p>No incorrect answers this session.</p>
-                  )}
-                </div>
-                <div className="inline centered">
-                  <button
-                    className="primary"
-                    onClick={() => {
-                      audio.stop();
-                      setQuestions([]);
-                      setFinished(false);
-                    }}
-                  >
-                    Choose your next practice →
-                  </button>
-                  <button
-                    onClick={() => {
-                      audio.stop();
-                      const missed = sessionResults
-                        .filter((a) => !a.correct)
-                        .map((a) => a.item_id);
-                      const nextQuestions = questions.filter((x) =>
-                        missed.includes(x.id),
-                      );
-                      if (nextQuestions.length) {
-                        setQuestions(nextQuestions);
-                        setIndex(0);
-                        setSubmitted(null);
-                        setAnswer("");
-                        setFinished(false);
-                        setSessionIds([]);
-                        promptSpeech(nextQuestions[0]);
-                      }
-                    }}
-                    disabled={!sessionResults.some((a) => !a.correct)}
-                  >
-                    Retry missed questions
-                  </button>
-                </div>
-              </section>
-            ) : (
-              <>
-                <div className="section-line">
-                  <button
-                    className="quiet"
-                    onClick={() => {
-                      audio.stop();
-                      setQuestions([]);
-                    }}
-                  >
-                    ← End session
-                  </button>
-                  <span>
-                    {modeNames[mode]} · {index + 1} / {questions.length}
-                  </span>
-                </div>
-                <div className="progress-track">
-                  <div
-                    style={{ width: `${(index / questions.length) * 100}%` }}
-                  />
-                </div>
-                {!submitted && (
-                  <section className="panel question">
-                    <div className="eyebrow">
-                      {q.mode === "top-example"
-                        ? "GUESS THE TOP DATABASE WORD"
-                        : q.mode === "tones"
-                          ? "LISTEN FOR THE DICTIONARY TONES"
-                          : q.mode === "examples"
-                            ? "GIVE A WORD CONTAINING THIS CHARACTER"
-                            : q.mode === "characters"
-                              ? "WRITE THE SIMPLIFIED CHARACTER"
-                              : q.mode === "grammar" || q.mode === "sentences"
-                                ? "WRITE THE SENTENCE IN CHINESE"
-                                : direction === "en-zh"
-                                  ? choices.length
-                                    ? "CHOOSE THE CHINESE"
-                                    : "WRITE THE CHINESE"
-                                  : "WHAT DOES THIS MEAN?"}
-                    </div>
-                    {q.word && (
-                      <>
-                        {q.mode === "vocabulary" &&
-                        direction === "zh-en" &&
-                        audioOnly ? (
-                          <h1>Listen and give the English meaning</h1>
-                        ) : (
-                          <h1
-                            lang={
-                              q.mode === "tones" || direction === "zh-en"
-                                ? "zh-Hans"
-                                : "en"
-                            }
-                          >
-                            {q.mode === "tones" || direction === "zh-en"
-                              ? q.word.chinese
-                              : q.word.english}
-                          </h1>
-                        )}
-                        {q.mode === "sentences" && (
-                          <p className="sentence-prompt">
-                            {q.word.sentence_english}
-                          </p>
-                        )}
-                        {(q.mode === "tones" || direction === "zh-en") && (
-                          <button
-                            className="audio-button"
-                            onClick={() =>
-                              audio.play([{ text: q.word!.chinese, row: 0 }])
-                            }
-                          >
-                            ◖)) Listen again
-                          </button>
-                        )}
-                      </>
-                    )}
-                    {q.character && (
-                      <h1
-                        className="character-prompt"
-                        lang={
-                          q.mode === "examples" || q.mode === "top-example"
-                            ? "zh-Hans"
-                            : "zh-Hant"
-                        }
-                      >
-                        {q.mode === "examples" || q.mode === "top-example" ? (
-                          q.character.simp
-                        ) : (
-                          <TraditionalText
-                            traditional={q.character.trad}
-                            simplified={q.character.simp}
-                          />
-                        )}
-                      </h1>
-                    )}
-                    {q.exercise && (
-                      <>
-                        <div className="pattern">
-                          {q.rule!.title} <span>{q.rule!.pattern}</span>
-                        </div>
-                        <h1 className="sentence-prompt">
-                          {q.exercise.prompt_english}
-                        </h1>
-                      </>
-                    )}
-                    <form onSubmit={submit}>
-                      {choices.length ? (
-                        <fieldset className="multiple-choice">
-                          <legend>Choose your answer</legend>
-                          {choices.map((word) => (
-                            <label className="choice-option" key={word.id}>
-                              <input
-                                type="radio"
-                                name="quiz-choice"
-                                value={word.id}
-                                checked={answer === word.id}
-                                onChange={() => setAnswer(word.id)}
-                                required
-                              />
-                              <span
-                                lang={direction === "en-zh" ? "zh-Hans" : "en"}
-                              >
-                                {choiceLabel(word, direction)}
-                              </span>
-                            </label>
-                          ))}
-                        </fieldset>
-                      ) : (
-                        <Field
-                          label={
-                            q.mode === "top-example"
-                              ? "Guess the most common word containing this character"
-                              : q.mode === "examples"
-                                ? "A Chinese word containing this character"
-                                : q.mode === "tones"
-                                  ? "Tone numbers (neutral tone = 5)"
-                                  : "Your answer"
-                          }
-                        >
-                          <input
-                            autoFocus
-                            ref={input}
-                            autoComplete="off"
-                            autoCapitalize="off"
-                            spellCheck={false}
-                            inputMode={q.mode === "tones" ? "numeric" : "text"}
-                            value={answer}
-                            onChange={(e) => setAnswer(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (
-                                e.nativeEvent.isComposing &&
-                                e.key === "Enter"
-                              )
-                                e.preventDefault();
-                            }}
-                            placeholder={
-                              q.mode === "tones"
-                                ? "e.g. 13"
-                                : q.mode === "examples" ||
-                                    q.mode === "top-example"
-                                  ? "e.g. 自豪"
-                                  : "Type your answer…"
-                            }
-                            readOnly={!!submitted}
-                          />
-                        </Field>
-                      )}
-                      {!submitted && (
-                        <button className="primary" type="submit">
-                          {q.mode === "top-example"
-                            ? "Submit guess →"
-                            : "Check answer →"}
-                        </button>
-                      )}
-                    </form>
-                    {q.mode === "top-example" &&
-                      topExampleGuesses.length > 0 && (
-                        <div className="top-example-guesses">
-                          <p>
-                            {topExampleGuesses.length}{" "}
-                            {topExampleGuesses.length === 1
-                              ? "guess"
-                              : "guesses"}{" "}
-                            so far
-                          </p>
-                          <div>
-                            {topExampleGuesses.map((guess, guessIndex) => (
-                              <span
-                                key={`${guessIndex}:${guess}`}
-                                lang="zh-Hans"
-                              >
-                                {guess}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                  </section>
-                )}
-                {submitted && (
-                  <section className="panel feedback" aria-live="polite">
-                    <div className="section-line">
-                      <h2
-                        className={submitted.correct ? "correct" : "unmatched"}
-                      >
-                        {submitted.correct
-                          ? submitted.overridden
-                            ? "✓ Answer accepted"
-                            : "✓ You got it"
-                          : q.mode === "top-example"
-                            ? "○ Not the top example yet — try another word"
-                            : q.mode === "examples"
-                              ? "○ This word doesn’t contain the character"
-                              : "○ Not in the accepted answer list"}
-                      </h2>
-                      <button
-                        className="quiet"
-                        disabled={!feedbackSpeech(q, submitted.correct).length}
-                        onClick={() =>
-                          audio.play(
-                            feedbackSpeech(q, submitted.correct).map(
-                              (text) => ({ text, row: 0 }),
-                            ),
-                            {
-                              gap:
-                                q.mode === "tones" || q.mode === "characters"
-                                  ? 0
-                                  : audio.gap,
-                            },
-                          )
-                        }
-                      >
-                        ◖)) Replay feedback
-                      </button>
-                    </div>
-                    {q.mode === "top-example" ? (
-                      <div className="example-feedback">
-                        <p className="top-example-score">
-                          Found the top example in {topExampleGuesses.length}{" "}
-                          {topExampleGuesses.length === 1 ? "guess" : "guesses"}
-                        </p>
-                        <ExampleWord
-                          word={q.groundTruth!.top5[0].chinese}
-                          character={q.character!.simp}
-                          vocabulary={words}
-                        />
-                      </div>
-                    ) : q.mode === "examples" ? (
-                      <div className="example-feedback">
-                        <p>Your example · {exampleParticipant.trim()}</p>
-                        <ExampleWord
-                          word={answer.trim()}
-                          character={q.character!.simp}
-                          vocabulary={words}
-                        />
-                      </div>
-                    ) : (
-                      !submitted.correct && (
-                        <p>
-                          Your answer: <strong>{submitted.answer}</strong>.
-                          Compare with the answer below; other translations may
-                          also be valid.
-                        </p>
-                      )
-                    )}
-                    {q.word && (
-                      <div className="feedback-columns">
-                        <div className="feedback-main">
-                          <AnswerHistory
-                            attempts={progress.attempts}
-                            current={submitted}
-                          />
-                          <WordDetails
-                            w={q.word}
-                            feedback
-                            idiom={q.mode === "idioms"}
-                          />
-                        </div>
-                        <div className="feedback-extras">
-                          {choices.length > 0 && (
-                            <details key={q.id} className="choice-feedback">
-                              <summary>Other multiple-choice options</summary>
-                              {choices
-                                .filter((word) => word.id !== q.word!.id)
-                                .map((word) => (
-                                  <div key={word.id}>
-                                    <p lang="zh-Hans">{word.chinese}</p>
-                                    <p className="pinyin">{word.pinyin}</p>
-                                    <p>{word.english}</p>
-                                  </div>
-                                ))}
-                            </details>
-                          )}
-                          {q.mode === "tones" && (
-                            <div className="pattern">
-                              Dictionary tones:{" "}
-                              <strong>{q.word.tone_pattern}</strong>
-                              {q.word.tone_change && (
-                                <p>{q.word.tone_change}</p>
-                              )}
-                            </div>
-                          )}
-                          <div className="extra-fields">
-                            {[
-                              ["Synonyms", q.word["synonym(s)"]],
-                              [
-                                "Common collocations",
-                                q.word.common_collocations,
-                              ],
-                              ["Measure word", q.word.measure_word],
-                            ]
-                              .filter(([, v]) => v)
-                              .map(([label, value]) => (
-                                <div key={label}>
-                                  <span>{label}</span>
-                                  <p>{value}</p>
-                                </div>
-                              ))}
-                          </div>
-                          <div className="character-exploration">
-                            <h3>Explore the characters</h3>
-                            {[
-                              ...new Set(
-                                q.word.chinese.match(/\p{Script=Han}/gu) || [],
-                              ),
-                            ].map((c) => {
-                              const related = words.filter(
-                                (w) =>
-                                  characterWordEligible(w) &&
-                                  w.id !== q.word!.id &&
-                                  w.chinese.includes(c),
-                              );
-                              return (
-                                <Localized><details key={c}>
-                                  <summary>
-                                    <span lang="zh">{c}</span> Words containing
-                                    this character{" "}
-                                    <small>{related.length}</small>
-                                  </summary>
-                                  <button
-                                    disabled={!related.length}
-                                    onClick={() =>
-                                      audio.play(
-                                        related.map((w, row) => ({
-                                          text: w.chinese,
-                                          row,
-                                        })),
-                                        { gap: 0 },
-                                      )
-                                    }
-                                  >
-                                    ◖)) Listen to all words containing {c}
-                                  </button>
-                                  {related.slice(0, 30).map((w) => (
-                                    <div className="related-word" key={w.id}>
-                                      <span lang="zh">{w.chinese}</span>
-                                      <span>{w.pinyin}</span>
-                                      <span>{w.english}</span>
-                                      <button
-                                        className="quiet"
-                                        aria-label={`Listen to ${w.chinese}`}
-                                        onClick={() =>
-                                          audio.play([
-                                            { text: w.chinese, row: 0 },
-                                          ])
-                                        }
-                                      >
-                                        ◖))
-                                      </button>
-                                    </div>
-                                  ))}
-                                  {related.length > 30 && (
-                                    <p className="helper">
-                                      Showing 30 of {related.length}. Use
-                                      character review to explore the complete
-                                      list.
-                                    </p>
-                                  )}
-                                  {!related.length && (
-                                    <p>No other words in this collection.</p>
-                                  )}
-                                </details></Localized>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    {q.character && q.mode !== "top-example" && (
-                      <>
-                        <div className="word-title" lang="zh">
-                          <span>
-                            <TraditionalText
-                              traditional={q.character.trad}
-                              simplified={q.character.simp}
-                            />{" "}
-                            → {q.character.simp}
-                          </span>
-                        </div>
-                        <p className="pinyin">{q.character.pinyin}</p>
-                        <p>{q.character.English}</p>
-                        <div className="example character-examples">
-                          {characterExamples(q.character, words).map((e, i) => (
-                            <p key={i}>
-                              <span lang="zh">
-                                <TraditionalText
-                                  traditional={e.trad}
-                                  simplified={e.simp}
-                                />{" "}
-                                ({e.simp})
-                              </span>
-                              : {e.english}
-                            </p>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                    {q.exercise && (
-                      <>
-                        <div className="word-title" lang="zh-Hans">
-                          {q.exercise.expected.chinese}
-                        </div>
-                        <p className="pinyin">{q.exercise.expected.pinyin}</p>
-                        <p>{q.exercise.expected.english}</p>
-                        <div className="pattern">
-                          <strong>{q.rule!.pattern}</strong>
-                          <p>{q.rule!.explanation}</p>
-                        </div>
-                        {q.exercise.accepted_answers.length > 1 && (
-                          <details>
-                            <summary>Other accepted answers</summary>
-                            {q.exercise.accepted_answers.slice(1).map((a) => (
-                              <p key={a} lang="zh">
-                                {a}
-                              </p>
-                            ))}
-                          </details>
-                        )}
-                        <h3>More examples of this rule</h3>
-                        {q.exercise.feedback_example_ids
-                          .map((id) =>
-                            q.rule!.exercises.find((e) => e.id === id)!,
-                          )
-                          .filter(Boolean)
-                          .map((e) => (
-                            <div className="example" key={e.id}>
-                              <p lang="zh">{e.expected.chinese}</p>
-                              <p className="pinyin">{e.expected.pinyin}</p>
-                              <p>{e.expected.english}</p>
-                            </div>
-                          ))}
-                      </>
-                    )}
-                    <div className="feedback-footer">
-                      {q.word && (
-                        <div className="feedback-priority">
-                          <PriorityControls
-                            key={`${progress.user?.id || "guest"}:${q.word.id}`}
-                            word={originalWords.get(q.word.id) || q.word}
-                            change={priorityChanges.get(q.word.id)}
-                            ready={priorities.ready}
-                            save={priorities.save}
-                          />
-                          <p role="status" className="helper">
-                            {priorities.status}
-                          </p>
-                        </div>
-                      )}
-                      <div className="start-bar">
-                        {!submitted.correct ? (
-                          <button
-                            onClick={() => {
-                              progress.override(submitted.id);
-                              setSubmitted({
-                                ...submitted,
-                                correct: true,
-                                overridden: true,
-                              });
-                            }}
-                          >
-                            Accept my answer
-                          </button>
-                        ) : (
-                          <span>Progress saved</span>
-                        )}
-                        <button className="primary" onClick={next}>
-                          {index + 1 === questions.length
-                            ? "Finish session"
-                            : "Next question"}{" "}
-                          →
-                        </button>
-                      </div>
-                    </div>
-                  </section>
-                )}
-              </>
-            ))}
-          {tab === "review" && (
-            <>
-              <div className="page-heading">
-                <div>
-                  <div className="eyebrow">LET IT SINK IN</div>
-                  <h1>
-                    Revisit. Listen. <em>Remember.</em>
-                  </h1>
-                  <p>Take a slower walk through your collection.</p>
-                </div>
-              </div>
-              <div className="review-tabs">
-                {(Object.keys(reviewNames) as ReviewMode[]).map((m) => (
-                  <button
-                    className={reviewMode === m ? "selected" : ""}
-                    key={m}
-                    onClick={() => {
-                      audio.stop();
-                      setReviewMode(m);
-                      setReviewStarted(false);
-                      setReviewLimit(50);
-                    }}
-                  >
-                    {reviewNames[m]}
-                  </button>
-                ))}
-              </div>
-              {reviewMode === "radical" ? (
-                <RadicalReview
-                  key={progress.user?.id || "guest"}
-                  words={words}
-                  originalWords={originalWords}
-                  changes={priorityChanges}
-                  ready={priorities.ready}
-                  status={priorities.status}
-                  save={priorities.save}
-                  play={(text) => audio.play([{ text, row: 0 }])}
-                  playExamples={(texts) =>
-                    audio.play(texts.map((text, row) => ({ text, row })))
-                  }
-                  stop={audio.stop}
-                />
-              ) : (
-                <>
-                  <section className="panel setup">
-                    {reviewMode === "category" && categoryFields()}
-                    {reviewMode === "character" && (
-                      <Field label="Chinese character">
-                        <input
-                          value={character}
-                          placeholder="e.g. 学 or 學"
-                          onChange={(e) => {
-                            audio.stop();
-                            setCharacter(e.target.value);
-                            setReviewStarted(false);
-                            setReviewLimit(50);
-                          }}
-                        />
-                      </Field>
-                    )}
-                    {reviewMode === "history" && (
-                      <div className="field-grid">
-                        <Field label="Priority level">
-                          <Select
-                            value={reviewPriority}
-                            onChange={(v) => {
-                              audio.stop();
-                              setReviewPriority(v);
-                              setReviewStarted(false);
-                            }}
-                            options={["1", "2", "3", "4", "5", "6", "7", "8"]}
-                          />
-                        </Field>
-                        <Field label="Quiz type">
-                          <select
-                            value={reviewQuiz}
-                            onChange={(e) => {
-                              audio.stop();
-                              setReviewQuiz(e.target.value as Mode);
-                              setReviewStarted(false);
-                            }}
-                          >
-                            {(
-                              [
-                                "vocabulary",
-                                "idioms",
-                                "tones",
-                                "sentences",
-                              ] as Mode[]
-                            ).map((m) => (
-                              <option value={m} key={m}>
-                                {modeNames[m]}
-                              </option>
-                            ))}
-                          </select>
-                        </Field>
-                        <Field label="Streak filter">
-                          <select
-                            value={reviewStreakType}
-                            onChange={(e) => {
-                              audio.stop();
-                              setReviewStreakType(e.target.value);
-                              setReviewStarted(false);
-                              setReviewLimit(50);
-                            }}
-                          >
-                            <option value="correct">
-                              Correct streak below
-                            </option>
-                            <option value="incorrect">
-                              Incorrect streak at least
-                            </option>
-                          </select>
-                        </Field>
-                        {reviewStreakType === "incorrect" ? (
-                          <Field label="Incorrect streak at least">
-                            <input
-                              type="number"
-                              min="1"
-                              step="1"
-                              value={reviewIncorrectStreak}
+                            <select
+                              value={direction}
                               onChange={(e) => {
-                                audio.stop();
-                                setReviewIncorrectStreak(
-                                  Math.max(
-                                    1,
-                                    Math.floor(Number(e.target.value)),
-                                  ),
-                                );
-                                setReviewStarted(false);
-                                setReviewLimit(50);
+                                setDirection(e.target.value as Direction);
+                                if (e.target.value === "en-zh")
+                                  setAudioOnly(false);
                               }}
-                            />
+                            >
+                              <option value="en-zh">
+                                {mode === "sentences"
+                                  ? "English"
+                                  : "English → Chinese"}
+                              </option>
+                              <option value="zh-en">
+                                {mode === "sentences"
+                                  ? "Chinese"
+                                  : "Chinese → English"}
+                              </option>
+                            </select>
                           </Field>
-                        ) : (
-                          <Field label="Correct streak below">
+                        )}
+                        {mode !== "grammar" && (
+                          <Field label="Maximum priority">
                             <input
                               type="number"
                               min="1"
-                              value={Math.max(1, filters.streak)}
+                              placeholder="Any"
+                              value={
+                                mode === "characters"
+                                  ? charMax
+                                  : filters.priority
+                              }
                               onChange={(e) =>
-                                updateFilter(
-                                  "streak",
-                                  Math.max(
-                                    1,
-                                    Math.floor(Number(e.target.value)),
-                                  ),
-                                )
+                                mode === "characters"
+                                  ? setCharMax(e.target.value)
+                                  : updateFilter("priority", e.target.value)
                               }
                             />
                           </Field>
                         )}
-                        {reviewQuiz !== "tones" && (
-                          <Field label="Prompt direction">
-                            <select
-                              value={direction}
+                      </div>
+                      <details className="filter-details">
+                        <summary>
+                          Fine-tune your word selection <span>Filters</span>
+                        </summary>
+                        {["vocabulary", "idioms"].includes(mode) && (
+                          <div className="field-grid">
+                            <label className="check-field">
+                              <input
+                                type="checkbox"
+                                checked={multipleChoice}
+                                onChange={(e) =>
+                                  setMultipleChoice(e.target.checked)
+                                }
+                              />
+                              Multiple-choice answers
+                            </label>
+                            {multipleChoice && (
+                              <Field label="Number of choices">
+                                <input
+                                  type="number"
+                                  min="2"
+                                  max="10"
+                                  value={choiceCount}
+                                  onChange={(e) =>
+                                    setChoiceCount(
+                                      Math.max(
+                                        2,
+                                        Math.min(
+                                          10,
+                                          Math.floor(
+                                            Number(e.target.value) || 5,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  }
+                                />
+                                <small>
+                                  Uses fewer choices when there are not enough
+                                  distinct answers.
+                                </small>
+                              </Field>
+                            )}
+                          </div>
+                        )}
+                        <div className="field-grid">
+                          <Field label="Prompt cooldown (days)">
+                            <input
+                              type="number"
+                              min="0"
+                              step="any"
+                              value={cooldownDays}
                               onChange={(e) => {
-                                audio.stop();
-                                setDirection(e.target.value as Direction);
-                                setReviewStarted(false);
+                                const value = Number(e.target.value);
+                                if (Number.isFinite(value) && value >= 0)
+                                  setCooldownDays(value);
+                              }}
+                            />
+                            <small>
+                              Hide words prompted within this many days across
+                              quiz modes. 0 disables the cooldown.
+                            </small>
+                          </Field>
+                          {![
+                            "grammar",
+                            "characters",
+                            "examples",
+                            "top-example",
+                          ].includes(mode) && (
+                            <Field label="Exclude after correct streak">
+                              <input
+                                type="number"
+                                min="0"
+                                max="100"
+                                value={filters.streak}
+                                onChange={(e) =>
+                                  updateFilter(
+                                    "streak",
+                                    Math.max(0, Number(e.target.value)),
+                                  )
+                                }
+                              />
+                              <small>
+                                Last X correct in this mode and direction. 0 =
+                                off.
+                              </small>
+                            </Field>
+                          )}
+                        </div>
+                        {mode === "vocabulary" && (
+                          <div className="field-grid">
+                            <Field label="Maximum Chinese characters">
+                              <input
+                                type="number"
+                                min="1"
+                                placeholder="Any"
+                                value={vocabMax}
+                                onChange={(e) => setVocabMax(e.target.value)}
+                              />
+                            </Field>
+                            <label className="check-field">
+                              <input
+                                type="checkbox"
+                                checked={includePhrases}
+                                onChange={(e) =>
+                                  setIncludePhrases(e.target.checked)
+                                }
+                              />
+                              Include phrases (excluded by default)
+                            </label>
+                            <label className="check-field">
+                              <input
+                                type="checkbox"
+                                checked={includeSentences}
+                                onChange={(e) =>
+                                  setIncludeSentences(e.target.checked)
+                                }
+                              />
+                              Include sentences (excluded by default)
+                            </label>
+                            <label className="check-field">
+                              <input
+                                type="checkbox"
+                                checked={audioOnly}
+                                onChange={(e) => {
+                                  setAudioOnly(e.target.checked);
+                                  if (e.target.checked) setDirection("zh-en");
+                                }}
+                              />
+                              Audio-only Chinese prompt
+                            </label>
+                            <p className="helper">
+                              Audio-only uses Chinese → English; characters
+                              appear in feedback. Explicitly selecting phrase or
+                              sentence in the part-of-speech filter also
+                              includes that category. Idioms have their own
+                              quiz.
+                            </p>
+                          </div>
+                        )}
+                        {mode === "tones" && (
+                          <div className="field-grid">
+                            <Field label="Maximum characters in word">
+                              <input
+                                type="number"
+                                min="1"
+                                value={toneMax}
+                                placeholder="Any"
+                                onChange={(e) => setToneMax(e.target.value)}
+                              />
+                            </Field>
+                            <label className="check-field">
+                              <input
+                                type="checkbox"
+                                checked={tonePrompt}
+                                onChange={(e) =>
+                                  setTonePrompt(e.target.checked)
+                                }
+                              />
+                              Play Chinese audio with tone prompt
+                            </label>
+                          </div>
+                        )}
+                        {mode === "grammar" ? (
+                          grammarFields()
+                        ) : mode === "characters" ? (
+                          <div className="field-grid">
+                            <Field label="Minimum character priority">
+                              <input
+                                type="number"
+                                value={charMin}
+                                placeholder="Any"
+                                onChange={(e) => setCharMin(e.target.value)}
+                              />
+                            </Field>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="field-grid four">
+                              {(
+                                [
+                                  "movie_words_rank",
+                                  "hsk_level",
+                                  "commonness",
+                                ] as const
+                              ).map((k, i) => (
+                                <Field
+                                  label={
+                                    [
+                                      "Maximum movie rank",
+                                      "Maximum HSK level",
+                                      "Maximum commonness",
+                                    ][i]
+                                  }
+                                  key={k}
+                                >
+                                  {k === "hsk_level" ? (
+                                    <select
+                                      value={filters[k]}
+                                      onChange={(e) =>
+                                        updateFilter(k, e.target.value)
+                                      }
+                                    >
+                                      <option value="">Any</option>
+                                      {["1", "2", "3", "4", "5", "6", "7"].map(
+                                        (n) => (
+                                          <option value={n} key={n}>
+                                            {n === "7" ? "7–9" : n}
+                                          </option>
+                                        ),
+                                      )}
+                                    </select>
+                                  ) : (
+                                    <input
+                                      type="number"
+                                      min="1"
+                                      placeholder="Any"
+                                      value={filters[k]}
+                                      onChange={(e) =>
+                                        updateFilter(k, e.target.value)
+                                      }
+                                    />
+                                  )}
+                                </Field>
+                              ))}
+                              <Field label="Added from">
+                                <input
+                                  type="date"
+                                  value={filters.dateMin}
+                                  onChange={(e) =>
+                                    updateFilter("dateMin", e.target.value)
+                                  }
+                                />
+                              </Field>
+                              <Field label="Added through">
+                                <input
+                                  type="date"
+                                  value={filters.dateMax}
+                                  onChange={(e) =>
+                                    updateFilter("dateMax", e.target.value)
+                                  }
+                                />
+                              </Field>
+                              <Field label="Slang">
+                                <select
+                                  value={filters.slang}
+                                  onChange={(e) =>
+                                    updateFilter("slang", e.target.value)
+                                  }
+                                >
+                                  <option value="">All words</option>
+                                  <option value="0">Non-slang</option>
+                                  <option value="1">Slang only</option>
+                                </select>
+                              </Field>
+                              <label className="check-field">
+                                <input
+                                  type="checkbox"
+                                  checked={filters.excludeAdult !== false}
+                                  onChange={(e) =>
+                                    updateFilter(
+                                      "excludeAdult",
+                                      e.target.checked,
+                                    )
+                                  }
+                                />
+                                Exclude adult-themed words
+                              </label>
+                              <label className="check-field">
+                                <input
+                                  type="checkbox"
+                                  checked={filters.unknown}
+                                  onChange={(e) =>
+                                    updateFilter("unknown", e.target.checked)
+                                  }
+                                />
+                                Include unknown filter values
+                              </label>
+                            </div>
+                            {categoryFields()}
+                            {posFields()}
+                            <p className="helper">
+                              Lower numbers pass maximum filters. HSK uses the
+                              lowest listed level; 7–9 is one band. Slang 0.5 is
+                              treated as non-slang.
+                            </p>
+                          </>
+                        )}
+                      </details>
+                      <details className="preset-details">
+                        <summary>Saved study setups</summary>
+                        <div className="inline">
+                          <input
+                            aria-label="Setup name"
+                            placeholder="Name this setup"
+                            value={presetName}
+                            onChange={(e) => setPresetName(e.target.value)}
+                          />
+                          <button
+                            onClick={savePreset}
+                            disabled={!presetName.trim()}
+                          >
+                            Save setup
+                          </button>
+                        </div>
+                        {presets.map((p) => (
+                          <div className="preset" key={p.name}>
+                            <button
+                              onClick={() => {
+                                setMode(p.mode);
+                                setDirection(p.direction);
+                                setFilters({ ...defaultFilters, ...p.filters });
                               }}
                             >
-                              <option value="en-zh">English → Chinese</option>
-                              <option value="zh-en">Chinese → English</option>
-                            </select>
-                          </Field>
-                        )}
-                      </div>
-                    )}
-                    {reviewMode === "grammar"
-                      ? grammarFields(true)
-                      : posFields()}
-                    <div className="start-bar">
-                      <span>
-                        {reviewMode === "grammar"
-                          ? `${reviewRule?.exercises.length || 0} examples`
-                          : `${reviewWords.length.toLocaleString()} words`}
-                      </span>
-                      <button
-                        className="primary"
-                        disabled={
-                          reviewMode === "grammar"
-                            ? !reviewRule
-                            : !reviewWords.length
-                        }
-                        onClick={() => {
-                          audio.stop();
-                          setReviewStarted(true);
-                        }}
-                      >
-                        Open review →
-                      </button>
-                    </div>
-                  </section>
-                  {reviewMode !== "grammar" && (
-                    <label className="check-field">
-                      <input
-                        type="checkbox"
-                        checked={reviewSentences}
-                        onChange={(e) => {
-                          audio.stop();
-                          setReviewSentences(e.target.checked);
-                        }}
-                      />
-                      Also read Chinese example sentences
-                    </label>
-                  )}
-                  {reviewStarted && (
-                    <>
-                      <div className="review-toolbar">
+                              {p.name} ↗
+                            </button>
+                            <button
+                              className="quiet"
+                              onClick={() => {
+                                const next = presets.filter(
+                                  (x) => x.name !== p.name,
+                                );
+                                try {
+                                  localStorage.setItem(
+                                    "zili-presets",
+                                    JSON.stringify(next),
+                                  );
+                                  setPresets(next);
+                                } catch {
+                                  setNotice("Could not remove setup.");
+                                }
+                              }}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))}
+                      </details>
+                      <div className="start-bar">
                         <span>
-                          {reviewMode === "grammar"
-                            ? reviewRule?.title
-                            : `${reviewWords.length.toLocaleString()} words in your review`}
+                          {eligible.length
+                            ? `${Math.min(Math.max(1, Number(filters.count) || 30), 500, eligible.length)} questions · one step closer`
+                            : "No matching items. Adjust your filters, streak exclusion, or prompt cooldown."}
                         </span>
                         <button
                           className="primary"
+                          disabled={
+                            !eligible.length ||
+                            (["examples", "top-example"].includes(mode) &&
+                              !exampleParticipant.trim()) ||
+                            !progress.ready ||
+                            !promptHistory.ready
+                          }
+                          onClick={start}
+                        >
+                          Start practicing <span>→</span>
+                        </button>
+                      </div>
+                    </section>
+                    <p className="footer-note">
+                      {words.length.toLocaleString()} words & phrases{" "}
+                      <span>·</span> {content.characters.length} characters{" "}
+                      <span>·</span> {rules.length} grammar rules <span>·</span>{" "}
+                      Your own pace
+                    </p>
+                  </>
+                )}
+              </>
+            )}
+            {tab === "quiz" &&
+              questions.length > 0 &&
+              (finished ? (
+                <section className="panel completion">
+                  <div className="eyebrow">SESSION COMPLETE</div>
+                  <h1>Another step forward.</h1>
+                  <div className="score">
+                    {sessionResults.filter((a) => a.correct).length}
+                    <span> / {questions.length}</span>
+                  </div>
+                  <p>Answers correct, including your accepted alternatives.</p>
+                  <div className="session-misses">
+                    <h2>Incorrect answers</h2>
+                    {sessionResults.some((a) => !a.correct) ? (
+                      <>
+                        <button
                           onClick={() =>
                             audio.play(
-                              reviewMode === "grammar"
-                                ? reviewRule!.exercises.map((e, row) => ({
-                                    text: e.expected.chinese,
-                                    row,
-                                  }))
-                                : reviewWords.flatMap((w, row) => [
-                                    { text: w.chinese, row },
-                                    ...(reviewSentences && w.sentence
-                                      ? [{ text: w.sentence, row }]
-                                      : []),
-                                  ]),
+                              questions
+                                .filter((q) =>
+                                  sessionResults.some(
+                                    (a) => a.item_id === q.id && !a.correct,
+                                  ),
+                                )
+                                .map((q, row) => ({
+                                  text: questionChinese(q),
+                                  row,
+                                })),
                             )
                           }
                         >
-                          ◖)) Listen to all{" "}
-                          {reviewMode === "grammar"
-                            ? "examples"
-                            : reviewSentences
-                              ? "words + sentences"
-                              : "words"}
+                          ◖)) Read all incorrect answers in Chinese
+                        </button>
+                        {questions
+                          .filter((q) =>
+                            sessionResults.some(
+                              (a) => a.item_id === q.id && !a.correct,
+                            ),
+                          )
+                          .map((q) => (
+                            <div className="example" key={q.id}>
+                              <p lang="zh">{questionChinese(q)}</p>
+                              {questionPinyin(q) && (
+                                <p className="pinyin">{questionPinyin(q)}</p>
+                              )}
+                              <p>{questionEnglish(q)}</p>
+                              <p className="helper">
+                                Your answer:{" "}
+                                {sessionResults.find((a) => a.item_id === q.id)
+                                  ?.answer || "(blank)"}
+                              </p>
+                              {q.mode === "tones" && (
+                                <p>Dictionary tones: {q.word?.tone_pattern}</p>
+                              )}
+                            </div>
+                          ))}
+                      </>
+                    ) : (
+                      <p>No incorrect answers this session.</p>
+                    )}
+                  </div>
+                  <div className="inline centered">
+                    <button
+                      className="primary"
+                      onClick={() => {
+                        audio.stop();
+                        setQuestions([]);
+                        setFinished(false);
+                      }}
+                    >
+                      Choose your next practice →
+                    </button>
+                    <button
+                      onClick={() => {
+                        audio.stop();
+                        const missed = sessionResults
+                          .filter((a) => !a.correct)
+                          .map((a) => a.item_id);
+                        const nextQuestions = questions.filter((x) =>
+                          missed.includes(x.id),
+                        );
+                        if (nextQuestions.length) {
+                          setQuestions(nextQuestions);
+                          setIndex(0);
+                          setSubmitted(null);
+                          setAnswer("");
+                          setFinished(false);
+                          setSessionIds([]);
+                          promptSpeech(nextQuestions[0]);
+                        }
+                      }}
+                      disabled={!sessionResults.some((a) => !a.correct)}
+                    >
+                      Retry missed questions
+                    </button>
+                  </div>
+                </section>
+              ) : (
+                <>
+                  <div className="section-line">
+                    <button
+                      className="quiet"
+                      onClick={() => {
+                        audio.stop();
+                        setQuestions([]);
+                      }}
+                    >
+                      ← End session
+                    </button>
+                    <span>
+                      {modeNames[mode]} · {index + 1} / {questions.length}
+                    </span>
+                  </div>
+                  <div className="progress-track">
+                    <div
+                      style={{ width: `${(index / questions.length) * 100}%` }}
+                    />
+                  </div>
+                  {!submitted && (
+                    <section className="panel question">
+                      <div className="eyebrow">
+                        {q.mode === "top-example"
+                          ? "GUESS THE TOP DATABASE WORD"
+                          : q.mode === "tones"
+                            ? "LISTEN FOR THE DICTIONARY TONES"
+                            : q.mode === "examples"
+                              ? "GIVE A WORD CONTAINING THIS CHARACTER"
+                              : q.mode === "characters"
+                                ? "WRITE THE SIMPLIFIED CHARACTER"
+                                : q.mode === "grammar" || q.mode === "sentences"
+                                  ? "WRITE THE SENTENCE IN CHINESE"
+                                  : direction === "en-zh"
+                                    ? choices.length
+                                      ? "CHOOSE THE CHINESE"
+                                      : "WRITE THE CHINESE"
+                                    : "WHAT DOES THIS MEAN?"}
+                      </div>
+                      {q.word && (
+                        <>
+                          {q.mode === "vocabulary" &&
+                          direction === "zh-en" &&
+                          audioOnly ? (
+                            <h1>Listen and give the English meaning</h1>
+                          ) : (
+                            <h1
+                              lang={
+                                q.mode === "tones" || direction === "zh-en"
+                                  ? "zh-Hans"
+                                  : "en"
+                              }
+                            >
+                              {q.mode === "tones" || direction === "zh-en"
+                                ? q.word.chinese
+                                : q.word.english}
+                            </h1>
+                          )}
+                          {q.mode === "sentences" && (
+                            <p className="sentence-prompt">
+                              {q.word.sentence_english}
+                            </p>
+                          )}
+                          {(q.mode === "tones" || direction === "zh-en") && (
+                            <button
+                              className="audio-button"
+                              onClick={() =>
+                                audio.play([{ text: q.word!.chinese, row: 0 }])
+                              }
+                            >
+                              ◖)) Listen again
+                            </button>
+                          )}
+                        </>
+                      )}
+                      {q.character && (
+                        <h1
+                          className="character-prompt"
+                          lang={
+                            q.mode === "examples" || q.mode === "top-example"
+                              ? "zh-Hans"
+                              : "zh-Hant"
+                          }
+                        >
+                          {q.mode === "examples" || q.mode === "top-example" ? (
+                            q.character.simp
+                          ) : (
+                            <TraditionalText
+                              traditional={q.character.trad}
+                              simplified={q.character.simp}
+                            />
+                          )}
+                        </h1>
+                      )}
+                      {q.exercise && (
+                        <>
+                          <div className="pattern">
+                            {q.rule!.title} <span>{q.rule!.pattern}</span>
+                          </div>
+                          <h1 className="sentence-prompt">
+                            {q.exercise.prompt_english}
+                          </h1>
+                        </>
+                      )}
+                      <form onSubmit={submit}>
+                        {choices.length ? (
+                          <fieldset className="multiple-choice">
+                            <legend>Choose your answer</legend>
+                            {choices.map((word) => (
+                              <label className="choice-option" key={word.id}>
+                                <input
+                                  type="radio"
+                                  name="quiz-choice"
+                                  value={word.id}
+                                  checked={answer === word.id}
+                                  onChange={() => setAnswer(word.id)}
+                                  required
+                                />
+                                <span
+                                  lang={
+                                    direction === "en-zh" ? "zh-Hans" : "en"
+                                  }
+                                >
+                                  {choiceLabel(word, direction)}
+                                </span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        ) : (
+                          <Field
+                            label={
+                              q.mode === "top-example"
+                                ? "Guess the most common word containing this character"
+                                : q.mode === "examples"
+                                  ? "A Chinese word containing this character"
+                                  : q.mode === "tones"
+                                    ? "Tone numbers (neutral tone = 5)"
+                                    : "Your answer"
+                            }
+                          >
+                            <input
+                              autoFocus
+                              ref={input}
+                              autoComplete="off"
+                              autoCapitalize="off"
+                              spellCheck={false}
+                              inputMode={
+                                q.mode === "tones" ? "numeric" : "text"
+                              }
+                              value={answer}
+                              onChange={(e) => setAnswer(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (
+                                  e.nativeEvent.isComposing &&
+                                  e.key === "Enter"
+                                )
+                                  e.preventDefault();
+                              }}
+                              placeholder={
+                                q.mode === "tones"
+                                  ? "e.g. 13"
+                                  : q.mode === "examples" ||
+                                      q.mode === "top-example"
+                                    ? "e.g. 自豪"
+                                    : "Type your answer…"
+                              }
+                              readOnly={!!submitted}
+                            />
+                          </Field>
+                        )}
+                        {!submitted && (
+                          <button className="primary" type="submit">
+                            {q.mode === "top-example"
+                              ? "Submit guess →"
+                              : "Check answer →"}
+                          </button>
+                        )}
+                      </form>
+                      {q.mode === "top-example" &&
+                        topExampleGuesses.length > 0 && (
+                          <div className="top-example-guesses">
+                            <p>
+                              {topExampleGuesses.length}{" "}
+                              {topExampleGuesses.length === 1
+                                ? "guess"
+                                : "guesses"}{" "}
+                              so far
+                            </p>
+                            <div>
+                              {topExampleGuesses.map((guess, guessIndex) => (
+                                <span
+                                  key={`${guessIndex}:${guess}`}
+                                  lang="zh-Hans"
+                                >
+                                  {guess}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                    </section>
+                  )}
+                  {submitted && (
+                    <section className="panel feedback" aria-live="polite">
+                      <div className="section-line">
+                        <h2
+                          className={
+                            submitted.correct ? "correct" : "unmatched"
+                          }
+                        >
+                          {submitted.correct
+                            ? submitted.overridden
+                              ? "✓ Answer accepted"
+                              : "✓ You got it"
+                            : q.mode === "top-example"
+                              ? "○ Not the top example yet — try another word"
+                              : q.mode === "examples"
+                                ? "○ This word doesn’t contain the character"
+                                : "○ Not in the accepted answer list"}
+                        </h2>
+                        <button
+                          className="quiet"
+                          disabled={
+                            !feedbackSpeech(q, submitted.correct).length
+                          }
+                          onClick={() =>
+                            audio.play(
+                              feedbackSpeech(q, submitted.correct).map(
+                                (text) => ({ text, row: 0 }),
+                              ),
+                              {
+                                gap:
+                                  q.mode === "tones" || q.mode === "characters"
+                                    ? 0
+                                    : audio.gap,
+                              },
+                            )
+                          }
+                        >
+                          ◖)) Replay feedback
                         </button>
                       </div>
-                      {reviewMode === "grammar" && reviewRule ? (
-                        <>
-                          <div className="panel pattern">
-                            <h2>{reviewRule.title}</h2>
-                            <p>{reviewRule.pattern}</p>
-                            <p>{reviewRule.explanation}</p>
+                      {q.mode === "top-example" ? (
+                        <div className="example-feedback">
+                          <p className="top-example-score">
+                            Found the top example in {topExampleGuesses.length}{" "}
+                            {topExampleGuesses.length === 1
+                              ? "guess"
+                              : "guesses"}
+                          </p>
+                          <ExampleWord
+                            word={q.groundTruth!.top5[0].chinese}
+                            character={q.character!.simp}
+                            vocabulary={words}
+                          />
+                        </div>
+                      ) : q.mode === "examples" ? (
+                        <div className="example-feedback">
+                          <p>Your example · {exampleParticipant.trim()}</p>
+                          <ExampleWord
+                            word={answer.trim()}
+                            character={q.character!.simp}
+                            vocabulary={words}
+                          />
+                        </div>
+                      ) : (
+                        !submitted.correct && (
+                          <p>
+                            Your answer: <strong>{submitted.answer}</strong>.
+                            Compare with the answer below; other translations
+                            may also be valid.
+                          </p>
+                        )
+                      )}
+                      {q.word && (
+                        <div className="feedback-columns">
+                          <div className="feedback-main">
+                            <AnswerHistory
+                              attempts={progress.attempts}
+                              current={submitted}
+                            />
+                            <WordDetails
+                              w={q.word}
+                              feedback
+                              idiom={q.mode === "idioms"}
+                            />
                           </div>
-                          {reviewRule.exercises.map((e, i) => (
-                            <div
-                              ref={audio.row === i ? activeRow : undefined}
-                              key={e.id}
-                              className={`panel review-row ${audio.row === i ? "reading" : ""}`}
-                            >
-                              <span className="row-number">
-                                {String(i + 1).padStart(2, "0")}
-                              </span>
-                              <div>
-                                <div className="word-title" lang="zh">
-                                  {e.expected.chinese}
-                                </div>
+                          <div className="feedback-extras">
+                            {choices.length > 0 && (
+                              <details key={q.id} className="choice-feedback">
+                                <summary>Other multiple-choice options</summary>
+                                {choices
+                                  .filter((word) => word.id !== q.word!.id)
+                                  .map((word) => (
+                                    <div key={word.id}>
+                                      <p lang="zh-Hans">{word.chinese}</p>
+                                      <p className="pinyin">{word.pinyin}</p>
+                                      <p>{word.english}</p>
+                                    </div>
+                                  ))}
+                              </details>
+                            )}
+                            {q.mode === "tones" && (
+                              <div className="pattern">
+                                Dictionary tones:{" "}
+                                <strong>{q.word.tone_pattern}</strong>
+                                {q.word.tone_change && (
+                                  <p>{q.word.tone_change}</p>
+                                )}
+                              </div>
+                            )}
+                            <div className="extra-fields">
+                              {[
+                                ["Synonyms", q.word["synonym(s)"]],
+                                [
+                                  "Common collocations",
+                                  q.word.common_collocations,
+                                ],
+                                ["Measure word", q.word.measure_word],
+                              ]
+                                .filter(([, v]) => v)
+                                .map(([label, value]) => (
+                                  <div key={label}>
+                                    <span>{label}</span>
+                                    <p>{value}</p>
+                                  </div>
+                                ))}
+                            </div>
+                            <div className="character-exploration">
+                              <h3>Explore the characters</h3>
+                              {[
+                                ...new Set(
+                                  q.word.chinese.match(/\p{Script=Han}/gu) ||
+                                    [],
+                                ),
+                              ].map((c) => {
+                                const related = words.filter(
+                                  (w) =>
+                                    characterWordEligible(w) &&
+                                    w.id !== q.word!.id &&
+                                    w.chinese.includes(c),
+                                );
+                                return (
+                                  <Localized>
+                                    <details key={c}>
+                                      <summary>
+                                        <span lang="zh">{c}</span> Words
+                                        containing this character{" "}
+                                        <small>{related.length}</small>
+                                      </summary>
+                                      <button
+                                        disabled={!related.length}
+                                        onClick={() =>
+                                          audio.play(
+                                            related.map((w, row) => ({
+                                              text: w.chinese,
+                                              row,
+                                            })),
+                                            { gap: 0 },
+                                          )
+                                        }
+                                      >
+                                        ◖)) Listen to all words containing {c}
+                                      </button>
+                                      {related.slice(0, 30).map((w) => (
+                                        <div
+                                          className="related-word"
+                                          key={w.id}
+                                        >
+                                          <span lang="zh">{w.chinese}</span>
+                                          <span>{w.pinyin}</span>
+                                          <span>{w.english}</span>
+                                          <button
+                                            className="quiet"
+                                            aria-label={`Listen to ${w.chinese}`}
+                                            onClick={() =>
+                                              audio.play([
+                                                { text: w.chinese, row: 0 },
+                                              ])
+                                            }
+                                          >
+                                            ◖))
+                                          </button>
+                                        </div>
+                                      ))}
+                                      {related.length > 30 && (
+                                        <p className="helper">
+                                          Showing 30 of {related.length}. Use
+                                          character review to explore the
+                                          complete list.
+                                        </p>
+                                      )}
+                                      {!related.length && (
+                                        <p>
+                                          No other words in this collection.
+                                        </p>
+                                      )}
+                                    </details>
+                                  </Localized>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      {q.character && q.mode !== "top-example" && (
+                        <>
+                          <div className="word-title" lang="zh">
+                            <span>
+                              <TraditionalText
+                                traditional={q.character.trad}
+                                simplified={q.character.simp}
+                              />{" "}
+                              → {q.character.simp}
+                            </span>
+                          </div>
+                          <p className="pinyin">{q.character.pinyin}</p>
+                          <p>{q.character.English}</p>
+                          <div className="example character-examples">
+                            {characterExamples(q.character, words).map(
+                              (e, i) => (
+                                <p key={i}>
+                                  <span lang="zh">
+                                    <TraditionalText
+                                      traditional={e.trad}
+                                      simplified={e.simp}
+                                    />{" "}
+                                    ({e.simp})
+                                  </span>
+                                  : {e.english}
+                                </p>
+                              ),
+                            )}
+                          </div>
+                        </>
+                      )}
+                      {q.exercise && (
+                        <>
+                          <div className="word-title" lang="zh-Hans">
+                            {q.exercise.expected.chinese}
+                          </div>
+                          <p className="pinyin">{q.exercise.expected.pinyin}</p>
+                          <p>{q.exercise.expected.english}</p>
+                          <div className="pattern">
+                            <strong>{q.rule!.pattern}</strong>
+                            <p>{q.rule!.explanation}</p>
+                          </div>
+                          {q.exercise.accepted_answers.length > 1 && (
+                            <details>
+                              <summary>Other accepted answers</summary>
+                              {q.exercise.accepted_answers.slice(1).map((a) => (
+                                <p key={a} lang="zh">
+                                  {a}
+                                </p>
+                              ))}
+                            </details>
+                          )}
+                          <h3>More examples of this rule</h3>
+                          {q.exercise.feedback_example_ids
+                            .map((id) =>
+                              q.rule!.exercises.find((e) => e.id === id)!,
+                            )
+                            .filter(Boolean)
+                            .map((e) => (
+                              <div className="example" key={e.id}>
+                                <p lang="zh">{e.expected.chinese}</p>
                                 <p className="pinyin">{e.expected.pinyin}</p>
                                 <p>{e.expected.english}</p>
                               </div>
-                              <button
-                                className="quiet"
-                                aria-label={`Listen to example ${i + 1}`}
-                                onClick={() =>
-                                  audio.play([
-                                    { text: e.expected.chinese, row: i },
-                                  ])
-                                }
-                              >
-                                ◖))
-                              </button>
-                            </div>
-                          ))}
+                            ))}
                         </>
-                      ) : (
-                        <>
-                          <p role="status" className="helper">
-                            {priorities.status}
-                          </p>
-                          {reviewWords
-                            .slice(0, Math.max(reviewLimit, audio.row + 1))
-                            .map((w, i) => (
+                      )}
+                      <div className="feedback-footer">
+                        {q.word && (
+                          <div className="feedback-priority">
+                            <PriorityControls
+                              key={`${progress.user?.id || "guest"}:${q.word.id}`}
+                              word={originalWords.get(q.word.id) || q.word}
+                              change={priorityChanges.get(q.word.id)}
+                              ready={priorities.ready}
+                              save={priorities.save}
+                            />
+                            <p role="status" className="helper">
+                              {priorities.status}
+                            </p>
+                          </div>
+                        )}
+                        <div className="start-bar">
+                          {!submitted.correct ? (
+                            <button
+                              onClick={() => {
+                                progress.override(submitted.id);
+                                setSubmitted({
+                                  ...submitted,
+                                  correct: true,
+                                  overridden: true,
+                                });
+                              }}
+                            >
+                              Accept my answer
+                            </button>
+                          ) : (
+                            <span>Progress saved</span>
+                          )}
+                          <button className="primary" onClick={next}>
+                            {index + 1 === questions.length
+                              ? "Finish session"
+                              : "Next question"}{" "}
+                            →
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                  )}
+                </>
+              ))}
+            {tab === "review" && (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <div className="eyebrow">LET IT SINK IN</div>
+                    <h1>
+                      Revisit. Listen. <em>Remember.</em>
+                    </h1>
+                    <p>Take a slower walk through your collection.</p>
+                  </div>
+                </div>
+                <div className="review-tabs">
+                  {(Object.keys(reviewNames) as ReviewMode[]).map((m) => (
+                    <button
+                      className={reviewMode === m ? "selected" : ""}
+                      key={m}
+                      onClick={() => {
+                        audio.stop();
+                        setReviewMode(m);
+                        setReviewStarted(false);
+                        setReviewLimit(50);
+                      }}
+                    >
+                      {reviewNames[m]}
+                    </button>
+                  ))}
+                </div>
+                {reviewMode === "radical" ? (
+                  <RadicalReview
+                    key={progress.user?.id || "guest"}
+                    words={words}
+                    originalWords={originalWords}
+                    changes={priorityChanges}
+                    ready={priorities.ready}
+                    status={priorities.status}
+                    save={priorities.save}
+                    play={(text) => audio.play([{ text, row: 0 }])}
+                    playExamples={(texts) =>
+                      audio.play(texts.map((text, row) => ({ text, row })))
+                    }
+                    stop={audio.stop}
+                  />
+                ) : (
+                  <>
+                    <section className="panel setup">
+                      {reviewMode === "category" && categoryFields()}
+                      {reviewMode === "character" && (
+                        <Field label="Chinese character">
+                          <input
+                            value={character}
+                            placeholder="e.g. 学 or 學"
+                            onChange={(e) => {
+                              audio.stop();
+                              setCharacter(e.target.value);
+                              setReviewStarted(false);
+                              setReviewLimit(50);
+                            }}
+                          />
+                        </Field>
+                      )}
+                      {reviewMode === "history" && (
+                        <div className="field-grid">
+                          <Field label="Priority level">
+                            <Select
+                              value={reviewPriority}
+                              onChange={(v) => {
+                                audio.stop();
+                                setReviewPriority(v);
+                                setReviewStarted(false);
+                              }}
+                              options={["1", "2", "3", "4", "5", "6", "7", "8"]}
+                            />
+                          </Field>
+                          <Field label="Quiz type">
+                            <select
+                              value={reviewQuiz}
+                              onChange={(e) => {
+                                audio.stop();
+                                setReviewQuiz(e.target.value as Mode);
+                                setReviewStarted(false);
+                              }}
+                            >
+                              {(
+                                [
+                                  "vocabulary",
+                                  "idioms",
+                                  "tones",
+                                  "sentences",
+                                ] as Mode[]
+                              ).map((m) => (
+                                <option value={m} key={m}>
+                                  {modeNames[m]}
+                                </option>
+                              ))}
+                            </select>
+                          </Field>
+                          <Field label="Streak filter">
+                            <select
+                              value={reviewStreakType}
+                              onChange={(e) => {
+                                audio.stop();
+                                setReviewStreakType(e.target.value);
+                                setReviewStarted(false);
+                                setReviewLimit(50);
+                              }}
+                            >
+                              <option value="correct">
+                                Correct streak below
+                              </option>
+                              <option value="incorrect">
+                                Incorrect streak at least
+                              </option>
+                            </select>
+                          </Field>
+                          {reviewStreakType === "incorrect" ? (
+                            <Field label="Incorrect streak at least">
+                              <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={reviewIncorrectStreak}
+                                onChange={(e) => {
+                                  audio.stop();
+                                  setReviewIncorrectStreak(
+                                    Math.max(
+                                      1,
+                                      Math.floor(Number(e.target.value)),
+                                    ),
+                                  );
+                                  setReviewStarted(false);
+                                  setReviewLimit(50);
+                                }}
+                              />
+                            </Field>
+                          ) : (
+                            <Field label="Correct streak below">
+                              <input
+                                type="number"
+                                min="1"
+                                value={Math.max(1, filters.streak)}
+                                onChange={(e) =>
+                                  updateFilter(
+                                    "streak",
+                                    Math.max(
+                                      1,
+                                      Math.floor(Number(e.target.value)),
+                                    ),
+                                  )
+                                }
+                              />
+                            </Field>
+                          )}
+                          {reviewQuiz !== "tones" && (
+                            <Field label="Prompt direction">
+                              <select
+                                value={direction}
+                                onChange={(e) => {
+                                  audio.stop();
+                                  setDirection(e.target.value as Direction);
+                                  setReviewStarted(false);
+                                }}
+                              >
+                                <option value="en-zh">English → Chinese</option>
+                                <option value="zh-en">Chinese → English</option>
+                              </select>
+                            </Field>
+                          )}
+                        </div>
+                      )}
+                      {reviewMode === "grammar"
+                        ? grammarFields(true)
+                        : posFields()}
+                      <div className="start-bar">
+                        <span>
+                          {reviewMode === "grammar"
+                            ? `${reviewRule?.exercises.length || 0} examples`
+                            : `${reviewWords.length.toLocaleString()} words`}
+                        </span>
+                        <button
+                          className="primary"
+                          disabled={
+                            reviewMode === "grammar"
+                              ? !reviewRule
+                              : !reviewWords.length
+                          }
+                          onClick={() => {
+                            audio.stop();
+                            setReviewStarted(true);
+                          }}
+                        >
+                          Open review →
+                        </button>
+                      </div>
+                    </section>
+                    {reviewMode !== "grammar" && (
+                      <label className="check-field">
+                        <input
+                          type="checkbox"
+                          checked={reviewSentences}
+                          onChange={(e) => {
+                            audio.stop();
+                            setReviewSentences(e.target.checked);
+                          }}
+                        />
+                        Also read Chinese example sentences
+                      </label>
+                    )}
+                    {reviewStarted && (
+                      <>
+                        <div className="review-toolbar">
+                          <span>
+                            {reviewMode === "grammar"
+                              ? reviewRule?.title
+                              : `${reviewWords.length.toLocaleString()} words in your review`}
+                          </span>
+                          <button
+                            className="primary"
+                            onClick={() =>
+                              audio.play(
+                                reviewMode === "grammar"
+                                  ? reviewRule!.exercises.map((e, row) => ({
+                                      text: e.expected.chinese,
+                                      row,
+                                    }))
+                                  : reviewWords.flatMap((w, row) => [
+                                      { text: w.chinese, row },
+                                      ...(reviewSentences && w.sentence
+                                        ? [{ text: w.sentence, row }]
+                                        : []),
+                                    ]),
+                              )
+                            }
+                          >
+                            ◖)) Listen to all{" "}
+                            {reviewMode === "grammar"
+                              ? "examples"
+                              : reviewSentences
+                                ? "words + sentences"
+                                : "words"}
+                          </button>
+                        </div>
+                        {reviewMode === "grammar" && reviewRule ? (
+                          <>
+                            <div className="panel pattern">
+                              <h2>{reviewRule.title}</h2>
+                              <p>{reviewRule.pattern}</p>
+                              <p>{reviewRule.explanation}</p>
+                            </div>
+                            {reviewRule.exercises.map((e, i) => (
                               <div
                                 ref={audio.row === i ? activeRow : undefined}
-                                key={w.id}
+                                key={e.id}
                                 className={`panel review-row ${audio.row === i ? "reading" : ""}`}
                               >
                                 <span className="row-number">
                                   {String(i + 1).padStart(2, "0")}
                                 </span>
                                 <div>
-                                  <WordDetails
-                                    w={w}
-                                    compact={reviewMode === "character"}
-                                  />
-                                  <PriorityControls
-                                    key={`${progress.user?.id || "guest"}:${w.id}`}
-                                    word={originalWords.get(w.id) || w}
-                                    change={priorityChanges.get(w.id)}
-                                    ready={priorities.ready}
-                                    save={(word, value) => {
-                                      audio.stop();
-                                      return priorities.save(word, value);
-                                    }}
-                                  />
+                                  <div className="word-title" lang="zh">
+                                    {e.expected.chinese}
+                                  </div>
+                                  <p className="pinyin">{e.expected.pinyin}</p>
+                                  <p>{e.expected.english}</p>
                                 </div>
                                 <button
                                   className="quiet"
-                                  aria-label={`Listen to ${w.chinese}`}
+                                  aria-label={`Listen to example ${i + 1}`}
                                   onClick={() =>
                                     audio.play([
-                                      { text: w.chinese, row: i },
-                                      ...(reviewSentences && w.sentence
-                                        ? [{ text: w.sentence, row: i }]
-                                        : []),
+                                      { text: e.expected.chinese, row: i },
                                     ])
                                   }
                                 >
@@ -2314,242 +2341,294 @@ export default function Home() {
                                 </button>
                               </div>
                             ))}
-                          {Math.max(reviewLimit, audio.row + 1) <
-                            reviewWords.length && (
-                            <button
-                              onClick={() =>
-                                setReviewLimit(
-                                  (n) => Math.max(n, audio.row + 1) + 50,
-                                )
-                              }
-                            >
-                              Show next 50 words
-                            </button>
-                          )}
-                        </>
-                      )}
-                    </>
-                  )}
-                </>
-              )}
-            </>
-          )}
-          {tab === "writing" && (
-            <>
-              <SentenceWriting
-                key={progress.user?.id || "guest"}
-                words={words}
-                writtenSentences={written.rows}
-                ready={written.ready}
-                save={written.save}
-                status={written.status}
-              />
-              <SentenceLibrary
-                rows={written.rows}
-                markCopied={written.markCopied}
-              />
-            </>
-          )}
-          {tab === "responses" && (
-            <ExampleResponses
-              key={progress.user?.id || "guest"}
-              clearPlayer={progress.clearPlayer}
-              ready={progress.ready}
-              attempts={progress.attempts}
-              characters={content.characters}
-              words={words}
-            />
-          )}
-          {tab === "progress" && (
-            <ProgressPanel
-              content={{ ...content, words }}
-              attempts={progress.attempts}
-              play={audio.play}
-              stop={audio.stop}
-              exportHistory={exportProgress}
-            />
-          )}
-          {tab === "priorities" && (
-            <PriorityPanel
-              key={progress.user?.id || "guest"}
-              words={content.words}
-              rows={priorities.rows}
-              ready={priorities.ready}
-              status={priorities.status}
-              save={priorities.save}
-              sync={priorities.sync}
-            />
-          )}
-          {tab === "settings" && (
-            <>
-              <div className="page-heading">
-                <div>
-                  <div className="eyebrow">MAKE YOURSELF AT HOME</div>
-                  <h1>
-                    Your study <em>preferences.</em>
-                  </h1>
-                  <p>
-                    Connect your devices and find a comfortable listening pace.
-                  </p>
-                </div>
-              </div>
-              <section className="panel">
-                <h2>Account & device sync</h2>
-                <p>{progress.status}</p>
-                {!supabase ? (
-                  <div className="notice">
-                    You can study now; progress saves in this browser. Connect
-                    Supabase to sync your MacBook and Pixel. Setup instructions
-                    are in the project README.
-                  </div>
-                ) : progress.user ? (
-                  <>
-                    <p>
-                      Signed in as <strong>{progress.user.email}</strong>
-                    </p>
-                    <div className="inline">
-                      <button onClick={() => void progress.sync()}>
-                        Sync now
-                      </button>
-                      <button onClick={progress.importGuest}>
-                        Import this device’s guest progress
-                      </button>
-                      <button
-                        onClick={async () => {
-                          const { error } = await supabase!.auth.signOut();
-                          if (error) setAuthMessage(error.message);
-                        }}
-                      >
-                        Sign out
-                      </button>
-                    </div>
+                          </>
+                        ) : (
+                          <>
+                            <p role="status" className="helper">
+                              {priorities.status}
+                            </p>
+                            {reviewWords
+                              .slice(0, Math.max(reviewLimit, audio.row + 1))
+                              .map((w, i) => (
+                                <div
+                                  ref={audio.row === i ? activeRow : undefined}
+                                  key={w.id}
+                                  className={`panel review-row ${audio.row === i ? "reading" : ""}`}
+                                >
+                                  <span className="row-number">
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  <div>
+                                    <WordDetails
+                                      w={w}
+                                      compact={reviewMode === "character"}
+                                    />
+                                    <PriorityControls
+                                      key={`${progress.user?.id || "guest"}:${w.id}`}
+                                      word={originalWords.get(w.id) || w}
+                                      change={priorityChanges.get(w.id)}
+                                      ready={priorities.ready}
+                                      save={(word, value) => {
+                                        audio.stop();
+                                        return priorities.save(word, value);
+                                      }}
+                                    />
+                                  </div>
+                                  <button
+                                    className="quiet"
+                                    aria-label={`Listen to ${w.chinese}`}
+                                    onClick={() =>
+                                      audio.play([
+                                        { text: w.chinese, row: i },
+                                        ...(reviewSentences && w.sentence
+                                          ? [{ text: w.sentence, row: i }]
+                                          : []),
+                                      ])
+                                    }
+                                  >
+                                    ◖))
+                                  </button>
+                                </div>
+                              ))}
+                            {Math.max(reviewLimit, audio.row + 1) <
+                              reviewWords.length && (
+                              <button
+                                onClick={() =>
+                                  setReviewLimit(
+                                    (n) => Math.max(n, audio.row + 1) + 50,
+                                  )
+                                }
+                              >
+                                Show next 50 words
+                              </button>
+                            )}
+                          </>
+                        )}
+                      </>
+                    )}
                   </>
-                ) : (
-                  <form className="inline" onSubmit={signIn}>
-                    <Field label="Email address">
+                )}
+              </>
+            )}
+            {tab === "writing" && (
+              <>
+                <SentenceWriting
+                  key={progress.user?.id || "guest"}
+                  words={words}
+                  writtenSentences={written.rows}
+                  ready={written.ready}
+                  save={written.save}
+                  status={written.status}
+                />
+                <SentenceLibrary
+                  rows={written.rows}
+                  markCopied={written.markCopied}
+                />
+              </>
+            )}
+            {tab === "responses" && (
+              <ExampleResponses
+                key={progress.user?.id || "guest"}
+                clearPlayer={progress.clearPlayer}
+                ready={progress.ready}
+                attempts={progress.attempts}
+                characters={content.characters}
+                words={words}
+              />
+            )}
+            {tab === "progress" && (
+              <ProgressPanel
+                content={{ ...content, words }}
+                attempts={progress.attempts}
+                play={audio.play}
+                stop={audio.stop}
+                exportHistory={exportProgress}
+              />
+            )}
+            {tab === "priorities" && (
+              <PriorityPanel
+                key={progress.user?.id || "guest"}
+                words={content.words}
+                rows={priorities.rows}
+                ready={priorities.ready}
+                status={priorities.status}
+                save={priorities.save}
+                sync={priorities.sync}
+              />
+            )}
+            {tab === "settings" && (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <div className="eyebrow">MAKE YOURSELF AT HOME</div>
+                    <h1>
+                      Your study <em>preferences.</em>
+                    </h1>
+                    <p>
+                      Connect your devices and find a comfortable listening
+                      pace.
+                    </p>
+                  </div>
+                </div>
+                <section className="panel">
+                  <h2>Account & device sync</h2>
+                  <p>{progress.status}</p>
+                  {!supabase ? (
+                    <div className="notice">
+                      You can study now; progress saves in this browser. Connect
+                      Supabase to sync your MacBook and Pixel. Setup
+                      instructions are in the project README.
+                    </div>
+                  ) : progress.user ? (
+                    <>
+                      <p>
+                        Signed in as <strong>{progress.user.email}</strong>
+                      </p>
+                      <div className="inline">
+                        <button onClick={() => void progress.sync()}>
+                          Sync now
+                        </button>
+                        <button onClick={progress.importGuest}>
+                          Import this device’s guest progress
+                        </button>
+                        <button
+                          onClick={async () => {
+                            const { error } = await supabase!.auth.signOut();
+                            if (error) setAuthMessage(error.message);
+                          }}
+                        >
+                          Sign out
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <form className="inline" onSubmit={signIn}>
+                      <Field label="Email address">
+                        <input
+                          type="email"
+                          autoComplete="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@example.com"
+                        />
+                      </Field>
+                      <button className="primary" type="submit">
+                        Send sign-in link
+                      </button>
+                    </form>
+                  )}
+                  {authMessage && <p role="status">{authMessage}</p>}
+                  <p className="helper">
+                    Guest and signed-in histories are separate. After signing
+                    in, import guest progress once on each device if needed.
+                  </p>
+                </section>
+                <section className="panel">
+                  <h2>Mandarin audio</h2>
+                  <div className="field-grid">
+                    <Field label="Voice">
+                      <select
+                        value={audio.voice}
+                        onChange={(e) => audio.setVoice(e.target.value)}
+                      >
+                        <option value="">Default Mandarin voice</option>
+                        {audio.voices.map((v) => (
+                          <option key={v.voiceURI} value={v.voiceURI}>
+                            {v.name} ({v.lang})
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field label={`Speaking speed · ${audio.rate}×`}>
                       <input
-                        type="email"
-                        autoComplete="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
+                        type="range"
+                        min="0.5"
+                        max="1.2"
+                        step="0.05"
+                        value={audio.rate}
+                        onChange={(e) => audio.setRate(Number(e.target.value))}
                       />
                     </Field>
-                    <button className="primary" type="submit">
-                      Send sign-in link
-                    </button>
-                  </form>
-                )}
-                {authMessage && <p role="status">{authMessage}</p>}
-                <p className="helper">
-                  Guest and signed-in histories are separate. After signing in,
-                  import guest progress once on each device if needed.
-                </p>
-              </section>
-              <section className="panel">
-                <h2>Mandarin audio</h2>
-                <div className="field-grid">
-                  <Field label="Voice">
-                    <select
-                      value={audio.voice}
-                      onChange={(e) => audio.setVoice(e.target.value)}
-                    >
-                      <option value="">Default Mandarin voice</option>
-                      {audio.voices.map((v) => (
-                        <option key={v.voiceURI} value={v.voiceURI}>
-                          {v.name} ({v.lang})
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <Field label={`Speaking speed · ${audio.rate}×`}>
+                    <Field label={`Pause between clips · ${audio.gap}s`}>
+                      <input
+                        type="range"
+                        min="0"
+                        max="3"
+                        step="0.2"
+                        value={audio.gap}
+                        onChange={(e) => audio.setGap(Number(e.target.value))}
+                      />
+                    </Field>
+                  </div>
+                  <label className="check-field">
                     <input
-                      type="range"
-                      min="0.5"
-                      max="1.2"
-                      step="0.05"
-                      value={audio.rate}
-                      onChange={(e) => audio.setRate(Number(e.target.value))}
+                      type="checkbox"
+                      checked={autoAudio}
+                      onChange={(e) => setAutoAudio(e.target.checked)}
                     />
-                  </Field>
-                  <Field label={`Pause between clips · ${audio.gap}s`}>
-                    <input
-                      type="range"
-                      min="0"
-                      max="3"
-                      step="0.2"
-                      value={audio.gap}
-                      onChange={(e) => audio.setGap(Number(e.target.value))}
-                    />
-                  </Field>
-                </div>
-                <label className="check-field">
-                  <input
-                    type="checkbox"
-                    checked={autoAudio}
-                    onChange={(e) => setAutoAudio(e.target.checked)}
-                  />
-                  Automatically play Chinese prompts and feedback
-                </label>
-                <button
-                  onClick={() =>
-                    audio.play([{ text: "每天进步一点点。", row: 0 }])
-                  }
-                >
-                  ◖)) Test Mandarin voice
-                </button>
-                <p className="helper">
-                  Voices depend on your device. If none appear, enable Mandarin
-                  in your system’s text-to-speech settings. Keep this page open
-                  while listening.
-                </p>
-              </section>
-              <section className="panel">
-                <h2>Your collection</h2>
-                <p>
-                  {words.length.toLocaleString()} words ·{" "}
-                  {content.characters.length} characters · {rules.length}{" "}
-                  grammar rules ·{" "}
-                  {rules
-                    .reduce((n, r) => n + r.exercises.length, 0)
-                    .toLocaleString()}{" "}
-                  grammar examples
-                </p>
-                <p className="helper">
-                  Content updates preserve progress using stable source IDs.
-                  Deleted entries leave study lists but remain in your history.
-                </p>
-                <button onClick={exportProgress}>
-                  Export progress as JSON
-                </button>
-              </section>
-            </>
-          )}
-        </main>
-        <footer className="main-footer">
-          字里 <span>A little Chinese. Every day.</span>
-        </footer>
-      </div>
-      {(audio.playing || audio.error) && (
-        <div className="audio-dock" role="status">
-          {audio.error ? (
-            <>
-              <span>{audio.error}</span>
-              <button onClick={audio.stop}>Stop</button>
-            </>
-          ) : (
-            <>
-              <span className="sound-waves">▂ ▅ ▃ ▆</span>
-              <span>{audio.paused ? "Paused" : "Listening in Mandarin"}</span>
-              <button onClick={audio.togglePause}>
-                {audio.paused ? "Resume" : "Pause"}
-              </button>
-              <button onClick={audio.stop}>Stop</button>
-            </>
-          )}
+                    Automatically play Chinese prompts and feedback
+                  </label>
+                  <button
+                    onClick={() =>
+                      audio.play([{ text: "每天进步一点点。", row: 0 }])
+                    }
+                  >
+                    ◖)) Test Mandarin voice
+                  </button>
+                  <p className="helper">
+                    Voices depend on your device. If none appear, enable
+                    Mandarin in your system’s text-to-speech settings. Keep this
+                    page open while listening.
+                  </p>
+                </section>
+                <section className="panel">
+                  <h2>Your collection</h2>
+                  <p>
+                    {words.length.toLocaleString()} words ·{" "}
+                    {content.characters.length} characters · {rules.length}{" "}
+                    grammar rules ·{" "}
+                    {rules
+                      .reduce((n, r) => n + r.exercises.length, 0)
+                      .toLocaleString()}{" "}
+                    grammar examples
+                  </p>
+                  <p className="helper">
+                    Content updates preserve progress using stable source IDs.
+                    Deleted entries leave study lists but remain in your
+                    history.
+                  </p>
+                  <button onClick={exportProgress}>
+                    Export progress as JSON
+                  </button>
+                </section>
+              </>
+            )}
+          </main>
+          <footer className="main-footer">
+            字里 <span>A little Chinese. Every day.</span>
+          </footer>
         </div>
-      )}
-    </div></Localized>
+        {(audio.playing || audio.error) && (
+          <div className="audio-dock" role="status">
+            {audio.error ? (
+              <>
+                <span>{audio.error}</span>
+                <button onClick={audio.stop}>Stop</button>
+              </>
+            ) : (
+              <>
+                <span className="sound-waves">▂ ▅ ▃ ▆</span>
+                <span>{audio.paused ? "Paused" : "Listening in Mandarin"}</span>
+                <button onClick={audio.togglePause}>
+                  {audio.paused ? "Resume" : "Pause"}
+                </button>
+                <button onClick={audio.stop}>Stop</button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </Localized>
   );
 }

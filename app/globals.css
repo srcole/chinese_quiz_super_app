@@ -1665,27 +1665,121 @@ summary::marker {
   }
 }
 
-.language-switch { flex-shrink: 0; white-space: nowrap; border: 1px solid var(--line); }
-.character-game-setup, .character-game-play { max-width: 880px; margin-inline: auto; }
-.character-game-play .character-game-prompt { font-size: clamp(76px, 14vw, 128px); line-height: 1.2; text-align: center; margin: 24px 0; }
-.character-game-play form { display: grid; gap: 16px; }
-.character-game-play input { font-size: 22px; }
-.game-score { font-weight: 700; }
-.game-targets { padding: 0; display: grid; gap: 8px; list-style: none; }
-.game-targets li { padding: 12px; background: #f6f2e8; border-radius: 8px; overflow-wrap: anywhere; }
-.game-guess-history ol { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-left: 24px; }
-.guess-frequency-table { width: 100%; border-collapse: collapse; }
-.guess-frequency-table th, .guess-frequency-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); }
-.guess-frequency-table meter { width: min(140px, 22vw); }
-.ranked-catalog { margin-top: 24px; }
-.ranked-catalog summary { cursor: pointer; font-weight: 600; }
-.ranked-catalog li { padding: 10px; }
-.ranked-catalog li span { display: block; margin-top: 4px; }
-.danger-button { border-color: #b42318; color: #b42318; }
-.table-scroll { max-width: 100%; overflow-x: auto; }
+.language-switch {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+}
+.character-game-setup,
+.character-game-play {
+  max-width: 880px;
+  margin-inline: auto;
+}
+.character-game-play .character-game-prompt {
+  font-size: clamp(76px, 14vw, 128px);
+  line-height: 1.2;
+  text-align: center;
+  margin: 24px 0;
+}
+.character-game-play form {
+  display: grid;
+  gap: 16px;
+}
+.character-game-play input {
+  font-size: 22px;
+}
+.game-score {
+  font-weight: 700;
+}
+.game-targets {
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+.game-targets li {
+  padding: 12px;
+  background: #f6f2e8;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.game-guess-history ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-left: 24px;
+}
+.guess-frequency-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.guess-frequency-table th,
+.guess-frequency-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.guess-frequency-table meter {
+  width: min(140px, 22vw);
+}
+.ranked-catalog {
+  margin-top: 24px;
+}
+.ranked-catalog summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ranked-catalog li {
+  padding: 10px;
+}
+.ranked-catalog li span {
+  display: block;
+  margin-top: 4px;
+}
+.danger-button {
+  border-color: #b42318;
+  color: #b42318;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
 @media (max-width: 600px) {
-  .character-game-setup .inline, .character-game-play .start-bar { align-items: stretch; flex-direction: column; }
-  .character-game-setup .inline button, .character-game-play button.primary { width: 100%; }
-  .topbar { flex-wrap: wrap; gap: 8px; }
-  .example-responses .field-grid { grid-template-columns: 1fr; }
+  .character-game-setup .inline,
+  .character-game-play .start-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .character-game-setup .inline button,
+  .character-game-play button.primary {
+    width: 100%;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .example-responses .field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.character-info-toggle {
+  display: block;
+  margin: 0 auto;
+}
+.character-prompt-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 8px auto 18px;
+  text-align: center;
+}
+.other-player-examples {
+  margin: 22px 0;
+}
+.other-player-examples > h2 {
+  font-size: 1.15rem;
+}
+.other-player-examples .example-response-list li {
+  align-items: center;
 }

@@ -542,5 +542,9 @@
   "Priority changes saved on this device": "优先级修改已保存在此设备",
   "Sentences synced across devices": "句子已跨设备同步",
   "Could not save your sentence on this device. Please free up storage and retry.": "无法在此设备保存句子，请释放存储空间后重试。",
-  "Guess the ranked examples for each character.": "猜出每个汉字排名靠前的示例词语。"
+  "Guess the ranked examples for each character.": "猜出每个汉字排名靠前的示例词语。",
+  "Hide character pinyin and English": "隐藏汉字的拼音和英文释义",
+  "Show character pinyin and English": "显示汉字的拼音和英文释义",
+  "Other players entered": "其他玩家填写的词语",
+  "No other responses for this character yet.": "还没有其他玩家回答这个汉字。"
 }

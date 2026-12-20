@@ -4,7 +4,11 @@ import type { User } from "@supabase/supabase-js";
 import { HistorySync, watchHistorySync } from "./history-sync";
 import { supabase } from "./supabase";
 import { Attempt, mergeAttempts } from "./study";
-import { clearPlayerGameAttempts, isClearedGameAttempt, type CharacterGameMode } from "./character-games";
+import {
+  clearPlayerGameAttempts,
+  isClearedGameAttempt,
+  type CharacterGameMode,
+} from "./character-games";
 const key = (id?: string) => `zili-attempts-v1:${id || "guest"}`;
 export function useProgress() {
   const [user, setUser] = useState<User | null>(null),
@@ -137,7 +141,12 @@ export function useProgress() {
     return persist(mergeAttempts(current.current, [a]));
   }
   function clearPlayer(player: string, mode: CharacterGameMode | "both") {
-    const rows = clearPlayerGameAttempts(current.current, player, mode, new Date().toISOString());
+    const rows = clearPlayerGameAttempts(
+      current.current,
+      player,
+      mode,
+      new Date().toISOString(),
+    );
     dirty.current = true;
     return persist(rows);
   }
@@ -160,5 +169,15 @@ export function useProgress() {
       setStatus("Could not import device progress");
     }
   }
-  return { user, attempts: attempts.filter(a => !isClearedGameAttempt(a)), ready, status, record, override, sync, importGuest, clearPlayer };
+  return {
+    user,
+    attempts: attempts.filter((a) => !isClearedGameAttempt(a)),
+    ready,
+    status,
+    record,
+    override,
+    sync,
+    importGuest,
+    clearPlayer,
+  };
 }
