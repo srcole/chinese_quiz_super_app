@@ -42,6 +42,9 @@ export default function CharacterGames({
     "database",
   );
   const [active, setActive] = useState<string | null>(null);
+  const [sessionSkipped, setSessionSkipped] = useState<Set<string>>(
+    () => new Set(),
+  );
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [lastResult, setLastResult] = useState("");
@@ -104,7 +107,25 @@ export default function CharacterGames({
         )
     : [];
   function goNext() {
-    setActive(remaining[0]?.simp || null);
+    setActive(
+      remaining.find((row) => !sessionSkipped.has(row.simp))?.simp || null,
+    );
+    setAnswer("");
+    setLastResult("");
+    setError("");
+    setShowCharacterInfo(false);
+    setTimeout(() => input.current?.focus(), 0);
+  }
+  function skipCharacter() {
+    if (!entry || complete) return;
+    const nextSkipped = new Set(sessionSkipped);
+    nextSkipped.add(entry.simp);
+    setSessionSkipped(nextSkipped);
+    setActive(
+      remaining.find(
+        (row) => row.simp !== entry.simp && !nextSkipped.has(row.simp),
+      )?.simp || null,
+    );
     setAnswer("");
     setLastResult("");
     setError("");
@@ -249,7 +270,10 @@ export default function CharacterGames({
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              if (player.trim() && ready) goNext();
+              if (player.trim() && ready) {
+                setSessionSkipped(new Set());
+                setActive(remaining[0]?.simp || null);
+              }
             }}
           >
             <div className="field-grid">
@@ -468,6 +492,9 @@ export default function CharacterGames({
                   Give up and show answers
                 </button>
               )}
+              <button type="button" className="quiet" onClick={skipCharacter}>
+                Skip character →
+              </button>
             </form>
           )}
           {error && <p role="alert">{error}</p>}

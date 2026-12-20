@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
 test("open examples use only the name, show other entries, and resume in fixed order", async ({
   page,
 }) => {
-  await openGame(page, "Character examples");
+  await openGame(page, "Hanzi to word association");
   await expect(page.getByLabel("Questions", { exact: true })).toHaveCount(0);
   await expect(page.getByLabel("Character pool size")).toHaveCount(0);
   await expect(page.getByLabel("Words to find")).toHaveCount(0);
@@ -65,7 +65,7 @@ test("open examples use only the name, show other entries, and resume in fixed o
     groundTruth.characters[1].simp,
   );
   await page.reload();
-  await openGame(page, "Character examples");
+  await openGame(page, "Hanzi to word association");
   await start(page, " alice ");
   await expect(page.locator(".character-game-prompt")).toHaveText(
     groundTruth.characters[1].simp,
@@ -74,7 +74,7 @@ test("open examples use only the name, show other entries, and resume in fixed o
 test("ranked top-two persists misses, resumes, analyzes all guesses, and clears only that game", async ({
   page,
 }) => {
-  await openGame(page, "Guess the top example");
+  await openGame(page, "Hanzi's top words");
   await page.getByLabel("Words to find").selectOption("2");
   await start(page, "Alice");
   await page
@@ -87,7 +87,7 @@ test("ranked top-two persists misses, resumes, analyzes all guesses, and clears 
   await guess(page, first.top5[0].chinese);
   await expect(page.getByText("2 guesses · 1 of 2 words found")).toBeVisible();
   await page.reload();
-  await openGame(page, "Guess the top example");
+  await openGame(page, "Hanzi's top words");
   await page.getByLabel("Words to find").selectOption("2");
   await start(page, "Alice");
   await expect(page.locator(".character-game-prompt")).toHaveText(first.simp);
@@ -126,7 +126,7 @@ test("ranked top-two persists misses, resumes, analyzes all guesses, and clears 
     first.top5[0].chinese,
   );
   await page.reload();
-  await openGame(page, "Guess the top example");
+  await openGame(page, "Hanzi's top words");
   await start(page, "Alice");
   await expect(page.locator(".character-game-prompt")).toHaveText(first.simp);
 });

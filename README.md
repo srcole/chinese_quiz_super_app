@@ -124,9 +124,9 @@ Incremental sync uses server revisions rather than device timestamps, so delayed
 
 ### Character games
 
-Both **Character examples** (open responses, no correctness grading) and
-**Guess the top example** use `data/character-example-ground-truth.json` in its
-array order. The catalog starts with 300 characters and five editorially ranked
+Both **Hanzi to word association** (open responses, no correctness grading) and
+**Hanzi's top words** use `data/character-example-ground-truth.json` in its
+array order. The catalog starts with 500 characters and five editorially ranked
 words per character, with pinyin and English for both the character and each
 example. The first 20 prompts mix more specific characters into the order.
 These rankings are estimates of familiar usages, not measured corpus frequency.

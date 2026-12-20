@@ -84,8 +84,8 @@ export const modeNames: Record<Mode, string> = {
   sentences: "Sentence application",
   characters: "Traditional characters",
   grammar: "Grammar",
-  examples: "Character examples",
-  "top-example": "Guess the top example",
+  examples: "Hanzi to word association",
+  "top-example": "Hanzi's top words",
 };
 export function normalize(value: string) {
   return value

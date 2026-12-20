@@ -147,8 +147,8 @@ export default function ExampleResponses({
               onChange={(event) => setGame(event.target.value as typeof game)}
             >
               <option value="both">Both games</option>
-              <option value="examples">Character examples</option>
-              <option value="top-example">Guess the top example</option>
+              <option value="examples">Hanzi to word association</option>
+              <option value="top-example">Hanzi's top words</option>
             </select>
           </label>
           <label className="field">
@@ -285,8 +285,8 @@ export default function ExampleResponses({
               }
             >
               <option value="both">Both games</option>
-              <option value="examples">Character examples</option>
-              <option value="top-example">Guess the top example</option>
+              <option value="examples">Hanzi to word association</option>
+              <option value="top-example">Hanzi's top words</option>
             </select>
           </label>
         </div>
