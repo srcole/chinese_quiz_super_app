@@ -37,6 +37,7 @@ export default function CharacterGames({
   const { t } = useLanguage();
   const [player, setPlayer] = useState("");
   const [targetCount, setTargetCount] = useState(1);
+  const [maxGuesses, setMaxGuesses] = useState(10);
   const [active, setActive] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
@@ -54,6 +55,8 @@ export default function CharacterGames({
   const entryResponses = responses.filter((row) => row.character === active);
   const guesses = entryResponses.flatMap((row) => row.guesses);
   const found = entry ? matchedTargets(entry, guesses, targetCount) : [];
+  const savedMaxGuesses = entryResponses.at(-1)?.maxGuesses ?? maxGuesses;
+  const surrendered = entryResponses.some((row) => row.surrendered);
   const complete = entry
     ? characterComplete(entry, responses, mode, targetCount)
     : false;
@@ -130,9 +133,14 @@ export default function CharacterGames({
       ...entryResponses.slice(0, -1).flatMap((row) => row.guesses),
       ...nextGuesses,
     ];
-    const done =
+    const foundAll =
       mode === "examples" ||
       matchedTargets(entry, allGuesses, targetCount).length === targetCount;
+    const forcedGiveUp =
+      mode === "top-example" &&
+      !foundAll &&
+      nextGuesses.length >= savedMaxGuesses;
+    const done = foundAll || forcedGiveUp;
     const payload: GameAnswer = {
       kind: "character-game",
       version: 2,
@@ -141,6 +149,8 @@ export default function CharacterGames({
       targetCount: mode === "examples" ? 1 : targetCount,
       guesses: nextGuesses,
       completed: done,
+      surrendered: forcedGiveUp,
+      maxGuesses: mode === "top-example" ? savedMaxGuesses : undefined,
     };
     const attempt: Attempt = {
       id: previous?.attempt.id || crypto.randomUUID(),
@@ -159,16 +169,54 @@ export default function CharacterGames({
       return;
     }
     setLastResult(
-      mode === "examples"
-        ? "Example saved. There is no single correct answer."
-        : found.some((row) => row.chinese === word)
-          ? "You already found this word. This guess still counts."
-          : entry.top5.slice(0, targetCount).some((row) => row.chinese === word)
-            ? "You found one of the target words!"
-            : "That is not one of the target words. Keep guessing.",
+      forcedGiveUp
+        ? "Guess limit reached. The remaining answers are shown below."
+        : mode === "examples"
+          ? "Example saved. There is no single correct answer."
+          : found.some((row) => row.chinese === word)
+            ? "You already found this word. This guess still counts."
+            : entry.top5
+                  .slice(0, targetCount)
+                  .some((row) => row.chinese === word)
+              ? "You found one of the target words!"
+              : "That is not one of the target words. Keep guessing.",
     );
     setAnswer("");
     setError("");
+  }
+  function giveUp() {
+    if (!entry || mode !== "top-example" || complete) return;
+    const now = new Date().toISOString();
+    const previous = entryResponses.at(-1);
+    const payload: GameAnswer = {
+      kind: "character-game",
+      version: 2,
+      player: player.trim(),
+      character: entry.simp,
+      targetCount,
+      guesses: previous?.guesses || [],
+      completed: true,
+      surrendered: true,
+      maxGuesses: savedMaxGuesses,
+    };
+    const attempt: Attempt = {
+      id: previous?.attempt.id || crypto.randomUUID(),
+      item_id: `char:${entry.idx}`,
+      mode,
+      direction: "fixed",
+      answer: JSON.stringify(payload),
+      correct: false,
+      overridden: false,
+      multiple_choice: false,
+      created_at: previous?.attempt.created_at || now,
+      updated_at: now,
+    };
+    if (!save(attempt)) {
+      setError("Could not save. Please free up device storage and retry.");
+      return;
+    }
+    setError("");
+    setLastResult("You gave up. The remaining answers are shown below.");
   }
   return (
     <Localized>
@@ -208,21 +256,36 @@ export default function CharacterGames({
                 ))}
               </datalist>
               {mode === "top-example" && (
-                <label className="field">
-                  <span>Words to find</span>
-                  <select
-                    value={targetCount}
-                    onChange={(event) =>
-                      setTargetCount(Number(event.target.value))
-                    }
-                  >
-                    {[1, 2, 3, 4, 5].map((count) => (
-                      <option key={count} value={count}>
-                        {t("Top {count}", { count })}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <>
+                  <label className="field">
+                    <span>Words to find</span>
+                    <select
+                      value={targetCount}
+                      onChange={(event) =>
+                        setTargetCount(Number(event.target.value))
+                      }
+                    >
+                      {[1, 2, 3, 4, 5].map((count) => (
+                        <option key={count} value={count}>
+                          {t("Top {count}", { count })}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="field">
+                    <span>Guesses before forced give-up</span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={maxGuesses}
+                      onChange={(event) => {
+                        const value = Number(event.target.value);
+                        if (value >= 1 && value <= 100) setMaxGuesses(value);
+                      }}
+                    />
+                  </label>
+                </>
               )}
             </div>
             <p>
@@ -310,17 +373,22 @@ export default function CharacterGames({
           {mode === "top-example" && (
             <>
               <p className="game-score" aria-live="polite">
-                {t("{count} guesses · {found} of {target} words found", {
-                  count: guesses.length,
-                  found: found.length,
-                  target: targetCount,
-                })}
+                {t(
+                  "{count} guesses · {found} of {target} words found · limit {limit}",
+                  {
+                    count: guesses.length,
+                    found: found.length,
+                    target: targetCount,
+                    limit: savedMaxGuesses,
+                  },
+                )}
               </p>
               <ol className="game-targets">
                 {entry.top5.slice(0, targetCount).map((target, index) => (
                   <li key={target.chinese}>
                     <span>{index + 1}.</span>{" "}
-                    {found.some((row) => row.chinese === target.chinese) ? (
+                    {found.some((row) => row.chinese === target.chinese) ||
+                    surrendered ? (
                       <span translate="no">
                         <strong lang="zh-Hans">{target.chinese}</strong> ·{" "}
                         {target.pinyin} · {target.english}
@@ -365,6 +433,11 @@ export default function CharacterGames({
               >
                 {mode === "examples" ? "Save example →" : "Submit guess →"}
               </button>
+              {mode === "top-example" && (
+                <button type="button" className="quiet" onClick={giveUp}>
+                  Give up and show answers
+                </button>
+              )}
             </form>
           )}
           {error && <p role="alert">{error}</p>}
@@ -415,7 +488,11 @@ export default function CharacterGames({
             <div className="start-bar">
               <strong>
                 {mode === "top-example"
-                  ? t("Score: {count} guesses", { count: guesses.length })
+                  ? surrendered
+                    ? t("Gave up after {count} guesses", {
+                        count: guesses.length,
+                      })
+                    : t("Score: {count} guesses", { count: guesses.length })
                   : t("Example saved")}
               </strong>
               <button className="primary" onClick={goNext}>

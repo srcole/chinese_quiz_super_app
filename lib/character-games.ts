@@ -13,6 +13,8 @@ export type GameAnswer = {
   targetCount: number;
   guesses: GameGuess[];
   completed: boolean;
+  surrendered?: boolean;
+  maxGuesses?: number;
   cleared?: boolean;
 };
 export type GameResponse = GameAnswer & { attempt: Attempt };
@@ -115,6 +117,7 @@ export function characterComplete(
     (r) => r.character === entry.simp && r.attempt.mode === mode,
   );
   if (mode === "examples") return rows.some((r) => r.guesses.length > 0);
+  if (rows.some((r) => r.surrendered)) return true;
   return (
     matchedTargets(
       entry,
