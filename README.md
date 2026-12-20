@@ -126,7 +126,7 @@ Incremental sync uses server revisions rather than device timestamps, so delayed
 
 Both **Character examples** (open responses, no correctness grading) and
 **Guess the top example** use `data/character-example-ground-truth.json` in its
-array order. The catalog starts with 200 characters and five editorially ranked
+array order. The catalog starts with 300 characters and five editorially ranked
 words per character, with pinyin and English for both the character and each
 example. The first 20 prompts mix more specific characters into the order.
 These rankings are estimates of familiar usages, not measured corpus frequency.
@@ -135,8 +135,9 @@ in that file; keep each `id` stable (`han:字`). Run
 `npm run content:build-character-examples` to validate the catalog. The command
 validates your edits and never replaces them with study-priority rankings.
 
-Players enter their names and resume at their first unfinished character. The
-ranked game supports finding the top 1–5 words, in any guess order. Increasing
+Players enter their names and resume at their first unfinished character. Both
+games default to database order and can use a stable random order for each
+player. The ranked game supports finding the top 1–5 words, in any guess order. Increasing
 the target count reopens characters whose additional target words have not been
 found. Every guess is saved immediately, including repeated and incorrect
 ranked-game guesses. Names are matched after trimming whitespace and ignoring

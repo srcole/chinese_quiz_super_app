@@ -38,6 +38,9 @@ export default function CharacterGames({
   const [player, setPlayer] = useState("");
   const [targetCount, setTargetCount] = useState(1);
   const [maxGuesses, setMaxGuesses] = useState(10);
+  const [promptOrder, setPromptOrder] = useState<"database" | "random">(
+    "database",
+  );
   const [active, setActive] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
@@ -48,7 +51,22 @@ export default function CharacterGames({
     () => playerResponses(attempts, player, mode, legacyCharacters),
     [attempts, player, mode, legacyCharacters],
   );
-  const remaining = characterCatalog.filter(
+  const orderedCharacters = useMemo(() => {
+    if (promptOrder === "database") return characterCatalog;
+    const seed = `${playerKey(player)}:${mode}`;
+    const hash = (value: string) => {
+      let result = 2166136261;
+      for (const char of value) {
+        result ^= char.codePointAt(0) || 0;
+        result = Math.imul(result, 16777619);
+      }
+      return result >>> 0;
+    };
+    return [...characterCatalog].sort(
+      (a, b) => hash(`${seed}:${a.simp}`) - hash(`${seed}:${b.simp}`),
+    );
+  }, [player, mode, promptOrder]);
+  const remaining = orderedCharacters.filter(
     (entry) => !characterComplete(entry, responses, mode, targetCount),
   );
   const entry = characterCatalog.find((row) => row.simp === active);
@@ -287,6 +305,18 @@ export default function CharacterGames({
                   </label>
                 </>
               )}
+              <label className="field">
+                <span>Character order</span>
+                <select
+                  value={promptOrder}
+                  onChange={(event) =>
+                    setPromptOrder(event.target.value as "database" | "random")
+                  }
+                >
+                  <option value="database">Database order</option>
+                  <option value="random">Random order</option>
+                </select>
+              </label>
             </div>
             <p>
               {t(
@@ -341,7 +371,7 @@ export default function CharacterGames({
           </div>
           <p className="helper">
             {t("Character {position} of {total}", {
-              position: characterCatalog.indexOf(entry) + 1,
+              position: orderedCharacters.indexOf(entry) + 1,
               total: characterCatalog.length,
             })}
           </p>

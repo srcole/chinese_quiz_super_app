@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "source": "Editorial estimates of familiar everyday usages, ranked from 1 to 5. Array order is the fixed game order. Add characters by appending entries with stable han:字 ids; each row includes character pinyin/English and five ranked word pinyin/English entries.",
+  "version": 4,
+  "source": "Editorial estimates of familiar everyday usages, ranked by bundled vocabulary commonness and study priority. Array order is the fixed game order. Each row includes character pinyin/English and five ranked word pinyin/English entries.",
   "characters": [
     {
       "id": "han:夹",
@@ -7801,6 +7801,3906 @@
           "english": "chain store"
         }
       ]
+    },
+    {
+      "id": "han:子",
+      "idx": "han:子",
+      "simp": "子",
+      "top5": [
+        {
+          "id": "6338",
+          "chinese": "儿子",
+          "pinyin": "ér zi",
+          "english": "son"
+        },
+        {
+          "id": "5780",
+          "chinese": "孩子",
+          "pinyin": "hái zi",
+          "english": "child"
+        },
+        {
+          "id": "3882",
+          "chinese": "孔子",
+          "pinyin": "kǒng zǐ",
+          "english": "Confucius"
+        },
+        {
+          "id": "5793",
+          "chinese": "椅子",
+          "pinyin": "yǐ zi",
+          "english": "chair"
+        },
+        {
+          "id": "7039",
+          "chinese": "猴子",
+          "pinyin": "hóu zi",
+          "english": "monkey"
+        }
+      ],
+      "pinyin": "zi",
+      "english": "suffix for noun"
+    },
+    {
+      "id": "han:地",
+      "idx": "han:地",
+      "simp": "地",
+      "top5": [
+        {
+          "id": "3730",
+          "chinese": "地点",
+          "pinyin": "dì diǎn",
+          "english": "location point"
+        },
+        {
+          "id": "7363",
+          "chinese": "地球",
+          "pinyin": "dì qiú",
+          "english": "earth"
+        },
+        {
+          "id": "6718",
+          "chinese": "草地",
+          "pinyin": "cǎo dì",
+          "english": "grassland;field;lawn"
+        },
+        {
+          "id": "4780",
+          "chinese": "小心地滑",
+          "pinyin": "xiǎo xīn dì huá",
+          "english": "Be careful of slippery ground"
+        },
+        {
+          "id": "5259",
+          "chinese": "高德地图",
+          "pinyin": "gāo dé dì tú",
+          "english": "Amap; Gaode Maps"
+        }
+      ],
+      "pinyin": "dì",
+      "english": "land"
+    },
+    {
+      "id": "han:自",
+      "idx": "han:自",
+      "simp": "自",
+      "top5": [
+        {
+          "id": "418",
+          "chinese": "自行车",
+          "pinyin": "zì xíng chē",
+          "english": "bicycle"
+        },
+        {
+          "id": "144",
+          "chinese": "自由",
+          "pinyin": "zì yóu",
+          "english": "free;freedom;liberty"
+        },
+        {
+          "id": "141",
+          "chinese": "自动",
+          "pinyin": "zì dòng",
+          "english": "automatic"
+        },
+        {
+          "id": "2536",
+          "chinese": "自律",
+          "pinyin": "zì lǜ",
+          "english": "self-disciplined"
+        },
+        {
+          "id": "4044",
+          "chinese": "自拍",
+          "pinyin": "zì pāi",
+          "english": "selfie"
+        }
+      ],
+      "pinyin": "zì",
+      "english": "self"
+    },
+    {
+      "id": "han:可",
+      "idx": "han:可",
+      "simp": "可",
+      "top5": [
+        {
+          "id": "36",
+          "chinese": "可爱",
+          "pinyin": "kě ài",
+          "english": "cute"
+        },
+        {
+          "id": "692",
+          "chinese": "可怕",
+          "pinyin": "kě pà",
+          "english": "horrible"
+        },
+        {
+          "id": "282",
+          "chinese": "可乐",
+          "pinyin": "kě lè",
+          "english": "coke;cola;amusing;entertaining"
+        },
+        {
+          "id": "39",
+          "chinese": "可回收",
+          "pinyin": "kě huí shōu",
+          "english": "recyclable"
+        },
+        {
+          "id": "8984",
+          "chinese": "有可能",
+          "pinyin": "yǒu kě néng",
+          "english": "possibly"
+        }
+      ],
+      "pinyin": "kě",
+      "english": "can"
+    },
+    {
+      "id": "han:科",
+      "idx": "han:科",
+      "simp": "科",
+      "top5": [
+        {
+          "id": "2414",
+          "chinese": "本科",
+          "pinyin": "běn kē",
+          "english": "undergraduate study; bachelor's-level program"
+        },
+        {
+          "id": "5492",
+          "chinese": "牙科",
+          "pinyin": "yá kē",
+          "english": "dentistry"
+        },
+        {
+          "id": "2693",
+          "chinese": "科学家",
+          "pinyin": "kē xué jiā",
+          "english": "scientist"
+        },
+        {
+          "id": "3780",
+          "chinese": "脑科学",
+          "pinyin": "nǎo kē xué",
+          "english": "neuroscience;brain science"
+        },
+        {
+          "id": "4554",
+          "chinese": "数据科学",
+          "pinyin": "shù jù kē xué",
+          "english": "data science"
+        }
+      ],
+      "pinyin": "kē",
+      "english": "department"
+    },
+    {
+      "id": "han:行",
+      "idx": "han:行",
+      "simp": "行",
+      "top5": [
+        {
+          "id": "418",
+          "chinese": "自行车",
+          "pinyin": "zì xíng chē",
+          "english": "bicycle"
+        },
+        {
+          "id": "2085",
+          "chinese": "银行",
+          "pinyin": "yín háng",
+          "english": "bank"
+        },
+        {
+          "id": "861",
+          "chinese": "行人",
+          "pinyin": "xíng rén",
+          "english": "pedestrian"
+        },
+        {
+          "id": "8005",
+          "chinese": "行动",
+          "pinyin": "xíng dòng",
+          "english": "action"
+        },
+        {
+          "id": "502",
+          "chinese": "流行",
+          "pinyin": "liú xíng",
+          "english": "popular; fashionable; to be prevalent"
+        }
+      ],
+      "pinyin": "xíng",
+      "english": "walk"
+    },
+    {
+      "id": "han:花",
+      "idx": "han:花",
+      "simp": "花",
+      "top5": [
+        {
+          "id": "259",
+          "chinese": "菜花",
+          "pinyin": "cài huā",
+          "english": "cauliflower"
+        },
+        {
+          "id": "223",
+          "chinese": "西兰花",
+          "pinyin": "xī lán huā",
+          "english": "broccoli"
+        },
+        {
+          "id": "1180",
+          "chinese": "花园",
+          "pinyin": "huā yuán",
+          "english": "garden"
+        },
+        {
+          "id": "237",
+          "chinese": "无花果",
+          "pinyin": "wú huā guǒ",
+          "english": "fig"
+        },
+        {
+          "id": "381",
+          "chinese": "爆米花",
+          "pinyin": "bào mǐ huā",
+          "english": "popcorn"
+        }
+      ],
+      "pinyin": "huā",
+      "english": "flower"
+    },
+    {
+      "id": "han:色",
+      "idx": "han:色",
+      "simp": "色",
+      "top5": [
+        {
+          "id": "5962",
+          "chinese": "白色",
+          "pinyin": "bái sè",
+          "english": "white"
+        },
+        {
+          "id": "6961",
+          "chinese": "颜色",
+          "pinyin": "yán sè",
+          "english": "color"
+        },
+        {
+          "id": "715",
+          "chinese": "特色",
+          "pinyin": "tè sè",
+          "english": "characteristic;unique feature"
+        },
+        {
+          "id": "6582",
+          "chinese": "彩色",
+          "pinyin": "cǎi sè",
+          "english": "multicolored;colorful"
+        },
+        {
+          "id": "6585",
+          "chinese": "亮色",
+          "pinyin": "liàng sè",
+          "english": "bright color"
+        }
+      ],
+      "pinyin": "sè",
+      "english": "color"
+    },
+    {
+      "id": "han:物",
+      "idx": "han:物",
+      "simp": "物",
+      "top5": [
+        {
+          "id": "162",
+          "chinese": "动物",
+          "pinyin": "dòng wù",
+          "english": "animal"
+        },
+        {
+          "id": "5139",
+          "chinese": "礼物",
+          "pinyin": "lǐ wù",
+          "english": "gift"
+        },
+        {
+          "id": "296",
+          "chinese": "杂物",
+          "pinyin": "zá wù",
+          "english": "stuff"
+        },
+        {
+          "id": "794",
+          "chinese": "物理",
+          "pinyin": "wù lǐ",
+          "english": "physics"
+        },
+        {
+          "id": "5199",
+          "chinese": "储物柜",
+          "pinyin": "chǔ wù guì",
+          "english": "locker"
+        }
+      ],
+      "pinyin": "wù",
+      "english": "thing"
+    },
+    {
+      "id": "han:成",
+      "idx": "han:成",
+      "simp": "成",
+      "top5": [
+        {
+          "id": "5588",
+          "chinese": "变成",
+          "pinyin": "biàn chéng",
+          "english": "to turn into"
+        },
+        {
+          "id": "6219",
+          "chinese": "成绩",
+          "pinyin": "chéng jì",
+          "english": "score;grades"
+        },
+        {
+          "id": "3",
+          "chinese": "组成",
+          "pinyin": "zǔ chéng",
+          "english": "to form;make up"
+        },
+        {
+          "id": "1287",
+          "chinese": "成熟",
+          "pinyin": "chéng shú",
+          "english": "ripen;mature"
+        },
+        {
+          "id": "288",
+          "chinese": "造成",
+          "pinyin": "zào chéng",
+          "english": "to cause;to bring about"
+        }
+      ],
+      "pinyin": "chéng",
+      "english": "become"
+    },
+    {
+      "id": "han:理",
+      "idx": "han:理",
+      "simp": "理",
+      "top5": [
+        {
+          "id": "493",
+          "chinese": "经理",
+          "pinyin": "jīng lǐ",
+          "english": "manager"
+        },
+        {
+          "id": "3245",
+          "chinese": "有道理",
+          "pinyin": "yǒu dào li",
+          "english": "makes sense"
+        },
+        {
+          "id": "3763",
+          "chinese": "理想",
+          "pinyin": "lǐ xiǎng",
+          "english": "ideal;dream"
+        },
+        {
+          "id": "492",
+          "chinese": "理解",
+          "pinyin": "lǐ jiě",
+          "english": "to understand"
+        },
+        {
+          "id": "641",
+          "chinese": "合理",
+          "pinyin": "hé lǐ",
+          "english": "reasonable"
+        }
+      ],
+      "pinyin": "lǐ",
+      "english": "reason"
+    },
+    {
+      "id": "han:三",
+      "idx": "han:三",
+      "simp": "三",
+      "top5": [
+        {
+          "id": "43",
+          "chinese": "三角形",
+          "pinyin": "sān jiǎo xíng",
+          "english": "triangle"
+        },
+        {
+          "id": "269",
+          "chinese": "三文鱼",
+          "pinyin": "sān wén yú",
+          "english": "salmon"
+        },
+        {
+          "id": "4119",
+          "chinese": "三点多",
+          "pinyin": "sān diǎn duō",
+          "english": "sometime after three o'clock; three-something"
+        },
+        {
+          "id": "422",
+          "chinese": "三轮车",
+          "pinyin": "sān lún chē",
+          "english": "tricycle"
+        },
+        {
+          "id": "1347",
+          "chinese": "三十几岁",
+          "pinyin": "sān shí jǐ suì",
+          "english": "thirties;thirty-something"
+        }
+      ],
+      "pinyin": "sān",
+      "english": "three"
+    },
+    {
+      "id": "han:意",
+      "idx": "han:意",
+      "simp": "意",
+      "top5": [
+        {
+          "id": "4285",
+          "chinese": "什么意思呢",
+          "pinyin": "shén me yì si ne",
+          "english": "What does it mean?"
+        },
+        {
+          "id": "149",
+          "chinese": "意见",
+          "pinyin": "yì jiàn",
+          "english": "opinion"
+        },
+        {
+          "id": "710",
+          "chinese": "满意",
+          "pinyin": "mǎn yì",
+          "english": "satisfied;pleased"
+        },
+        {
+          "id": "7266",
+          "chinese": "意大利语",
+          "pinyin": "yì dà lì yǔ",
+          "english": "Italian language"
+        },
+        {
+          "id": "1058",
+          "chinese": "没意识到",
+          "pinyin": "méi yì shí dào",
+          "english": "didn't realize"
+        }
+      ],
+      "pinyin": "yì",
+      "english": "idea"
+    },
+    {
+      "id": "han:力",
+      "idx": "han:力",
+      "simp": "力",
+      "top5": [
+        {
+          "id": "2057",
+          "chinese": "压力",
+          "pinyin": "yā lì",
+          "english": "pressure"
+        },
+        {
+          "id": "5148",
+          "chinese": "有压力",
+          "pinyin": "yǒu yā lì",
+          "english": "under pressure; feeling stressed"
+        },
+        {
+          "id": "6836",
+          "chinese": "实力",
+          "pinyin": "shí lì",
+          "english": "strength;abilities"
+        },
+        {
+          "id": "2753",
+          "chinese": "没有压力",
+          "pinyin": "méi yǒu yā lì",
+          "english": "no pressure!"
+        },
+        {
+          "id": "6550",
+          "chinese": "热巧克力",
+          "pinyin": "rè qiǎo kè lì",
+          "english": "hot chocolate"
+        }
+      ],
+      "pinyin": "lì",
+      "english": "power"
+    },
+    {
+      "id": "han:性",
+      "idx": "han:性",
+      "simp": "性",
+      "top5": [
+        {
+          "id": "3451",
+          "chinese": "性价比不好",
+          "pinyin": "xìng jià bǐ bù hǎo",
+          "english": "poor value for money"
+        },
+        {
+          "id": "884",
+          "chinese": "性别",
+          "pinyin": "xìng bié",
+          "english": "gender"
+        },
+        {
+          "id": "1437",
+          "chinese": "随性",
+          "pinyin": "suí xìng",
+          "english": "casual"
+        },
+        {
+          "id": "1263",
+          "chinese": "同性恋",
+          "pinyin": "tóng xìng liàn",
+          "english": "homosexuality"
+        },
+        {
+          "id": "1446",
+          "chinese": "个性",
+          "pinyin": "gè xìng",
+          "english": "personality;individuality"
+        }
+      ],
+      "pinyin": "xìng",
+      "english": "nature"
+    },
+    {
+      "id": "han:肉",
+      "idx": "han:肉",
+      "simp": "肉",
+      "top5": [
+        {
+          "id": "1194",
+          "chinese": "肉丸",
+          "pinyin": "ròu wán",
+          "english": "meatball"
+        },
+        {
+          "id": "3094",
+          "chinese": "肉桂",
+          "pinyin": "ròu guì",
+          "english": "cinnamon"
+        },
+        {
+          "id": "7455",
+          "chinese": "红烧肉",
+          "pinyin": "hóng shāo ròu",
+          "english": "braised pork"
+        },
+        {
+          "id": "5853",
+          "chinese": "鱼香肉丝",
+          "pinyin": "yú xiāng ròu sī",
+          "english": "fish-flavored shredded pork"
+        },
+        {
+          "id": "1846",
+          "chinese": "肉松",
+          "pinyin": "ròu sōng",
+          "english": "meat floss"
+        }
+      ],
+      "pinyin": "ròu",
+      "english": "meat"
+    },
+    {
+      "id": "han:公",
+      "idx": "han:公",
+      "simp": "公",
+      "top5": [
+        {
+          "id": "91",
+          "chinese": "公里",
+          "pinyin": "gōng lǐ",
+          "english": "kilometer"
+        },
+        {
+          "id": "8853",
+          "chinese": "公交车",
+          "pinyin": "gōng jiāo chē",
+          "english": "bus"
+        },
+        {
+          "id": "419",
+          "chinese": "公共汽车",
+          "pinyin": "gōng gòng qì chē",
+          "english": "bus"
+        },
+        {
+          "id": "58",
+          "chinese": "公平",
+          "pinyin": "gōng píng",
+          "english": "fair"
+        },
+        {
+          "id": "915",
+          "chinese": "分公司",
+          "pinyin": "fēn gōng sī",
+          "english": "branch (office)"
+        }
+      ],
+      "pinyin": "gōng",
+      "english": "public"
+    },
+    {
+      "id": "han:白",
+      "idx": "han:白",
+      "simp": "白",
+      "top5": [
+        {
+          "id": "2",
+          "chinese": "白天",
+          "pinyin": "bái tiān",
+          "english": "daytime"
+        },
+        {
+          "id": "5962",
+          "chinese": "白色",
+          "pinyin": "bái sè",
+          "english": "white"
+        },
+        {
+          "id": "226",
+          "chinese": "白菜",
+          "pinyin": "bái cài",
+          "english": "Chinese cabbage"
+        },
+        {
+          "id": "5128",
+          "chinese": "白酒",
+          "pinyin": "bái jiǔ",
+          "english": "Chinese liquor"
+        },
+        {
+          "id": "8646",
+          "chinese": "白勺的",
+          "pinyin": "bái sháo de",
+          "english": "white ladle de (的)"
+        }
+      ],
+      "pinyin": "bái",
+      "english": "white"
+    },
+    {
+      "id": "han:金",
+      "idx": "han:金",
+      "simp": "金",
+      "top5": [
+        {
+          "id": "2790",
+          "chinese": "现金",
+          "pinyin": "xiàn jīn",
+          "english": "cash"
+        },
+        {
+          "id": "12",
+          "chinese": "黄金",
+          "pinyin": "huáng jīn",
+          "english": "gold"
+        },
+        {
+          "id": "5020",
+          "chinese": "大金刚",
+          "pinyin": "dà jīn gāng",
+          "english": "Donkey Kong"
+        },
+        {
+          "id": "734",
+          "chinese": "奖学金",
+          "pinyin": "jiǎng xué jīn",
+          "english": "scholarship"
+        },
+        {
+          "id": "280",
+          "chinese": "金枪鱼",
+          "pinyin": "jīn qiāng yú",
+          "english": "tuna"
+        }
+      ],
+      "pinyin": "jīn",
+      "english": "metal"
+    },
+    {
+      "id": "han:分",
+      "idx": "han:分",
+      "simp": "分",
+      "top5": [
+        {
+          "id": "1008",
+          "chinese": "百分之",
+          "pinyin": "bǎi fēn zhī",
+          "english": "percent"
+        },
+        {
+          "id": "2754",
+          "chinese": "大部分",
+          "pinyin": "dà bù fen",
+          "english": "most"
+        },
+        {
+          "id": "5614",
+          "chinese": "分开",
+          "pinyin": "fēn kāi",
+          "english": "to separate"
+        },
+        {
+          "id": "113",
+          "chinese": "十分",
+          "pinyin": "shí fēn",
+          "english": "very;extremely"
+        },
+        {
+          "id": "3840",
+          "chinese": "七分甜",
+          "pinyin": "qī fēn tián",
+          "english": "70% sweet"
+        }
+      ],
+      "pinyin": "fēn",
+      "english": "part"
+    },
+    {
+      "id": "han:化",
+      "idx": "han:化",
+      "simp": "化",
+      "top5": [
+        {
+          "id": "645",
+          "chinese": "化学",
+          "pinyin": "huà xué",
+          "english": "chemistry"
+        },
+        {
+          "id": "4870",
+          "chinese": "文化冲击",
+          "pinyin": "wén huà chōng jī",
+          "english": "culture shock"
+        },
+        {
+          "id": "2271",
+          "chinese": "文化差异",
+          "pinyin": "wén huà chā yì",
+          "english": "cultural differences"
+        },
+        {
+          "id": "8126",
+          "chinese": "消化",
+          "pinyin": "xiāo huà",
+          "english": "digestion;to digest (information)"
+        },
+        {
+          "id": "1248",
+          "chinese": "退化",
+          "pinyin": "tuì huà",
+          "english": "deteriorate;degeneration"
+        }
+      ],
+      "pinyin": "huà",
+      "english": "to make into;-ize"
+    },
+    {
+      "id": "han:多",
+      "idx": "han:多",
+      "simp": "多",
+      "top5": [
+        {
+          "id": "14",
+          "chinese": "多少",
+          "pinyin": "duō shǎo",
+          "english": "how many; how much"
+        },
+        {
+          "id": "508",
+          "chinese": "大多数",
+          "pinyin": "dà duō shù",
+          "english": "majority"
+        },
+        {
+          "id": "351",
+          "chinese": "差不多",
+          "pinyin": "chà bu duō",
+          "english": "almost;more or less"
+        },
+        {
+          "id": "4255",
+          "chinese": "最多",
+          "pinyin": "zuì duō",
+          "english": "at most"
+        },
+        {
+          "id": "4119",
+          "chinese": "三点多",
+          "pinyin": "sān diǎn duō",
+          "english": "sometime after three o'clock; three-something"
+        }
+      ],
+      "pinyin": "duō",
+      "english": "many"
+    },
+    {
+      "id": "han:身",
+      "idx": "han:身",
+      "simp": "身",
+      "top5": [
+        {
+          "id": "5744",
+          "chinese": "身体",
+          "pinyin": "shēn tǐ",
+          "english": "body"
+        },
+        {
+          "id": "341",
+          "chinese": "身边",
+          "pinyin": "shēn biān",
+          "english": "beside;on hand;around"
+        },
+        {
+          "id": "1164",
+          "chinese": "身份证",
+          "pinyin": "shēn fèn zhèng",
+          "english": "ID card"
+        },
+        {
+          "id": "4370",
+          "chinese": "纹身",
+          "pinyin": "wén shēn",
+          "english": "tattoo"
+        },
+        {
+          "id": "702",
+          "chinese": "随身的行李",
+          "pinyin": "suí shēn de xíng li",
+          "english": "carry-on luggage"
+        }
+      ],
+      "pinyin": "shēn",
+      "english": "body"
+    },
+    {
+      "id": "han:主",
+      "idx": "han:主",
+      "simp": "主",
+      "top5": [
+        {
+          "id": "836",
+          "chinese": "博主",
+          "pinyin": "bó zhǔ",
+          "english": "blogger;vlogger"
+        },
+        {
+          "id": "5997",
+          "chinese": "主要",
+          "pinyin": "zhǔ yào",
+          "english": "mainly"
+        },
+        {
+          "id": "136",
+          "chinese": "主题",
+          "pinyin": "zhǔ tí",
+          "english": "theme;subject"
+        },
+        {
+          "id": "1434",
+          "chinese": "个人主义",
+          "pinyin": "gè rén zhǔ yì",
+          "english": "individualism"
+        },
+        {
+          "id": "99",
+          "chinese": "共产主义",
+          "pinyin": "gòng chǎn zhǔ yì",
+          "english": "communism"
+        }
+      ],
+      "pinyin": "zhǔ",
+      "english": "owner"
+    },
+    {
+      "id": "han:线",
+      "idx": "han:线",
+      "simp": "线",
+      "top5": [
+        {
+          "id": "5204",
+          "chinese": "牙线",
+          "pinyin": "yá xiàn",
+          "english": "floss"
+        },
+        {
+          "id": "3479",
+          "chinese": "线上",
+          "pinyin": "xiàn shàng",
+          "english": "online"
+        },
+        {
+          "id": "3480",
+          "chinese": "线下",
+          "pinyin": "xiàn xià",
+          "english": "offline"
+        },
+        {
+          "id": "4150",
+          "chinese": "斑马线",
+          "pinyin": "bān mǎ xiàn",
+          "english": "crosswalk"
+        },
+        {
+          "id": "2372",
+          "chinese": "路线",
+          "pinyin": "lù xiàn",
+          "english": "route;itinerary"
+        }
+      ],
+      "pinyin": "xiàn",
+      "english": "thread"
+    },
+    {
+      "id": "han:打",
+      "idx": "han:打",
+      "simp": "打",
+      "top5": [
+        {
+          "id": "5612",
+          "chinese": "打开",
+          "pinyin": "dǎ kāi",
+          "english": "to open"
+        },
+        {
+          "id": "503",
+          "chinese": "打算",
+          "pinyin": "dǎ suàn",
+          "english": "to plan; to intend; plan; intention"
+        },
+        {
+          "id": "4237",
+          "chinese": "打不开",
+          "pinyin": "dǎ bù kāi",
+          "english": "cannot open"
+        },
+        {
+          "id": "1618",
+          "chinese": "打喷嚏",
+          "pinyin": "dǎ pēn tì",
+          "english": "to sneeze"
+        },
+        {
+          "id": "5307",
+          "chinese": "打卡",
+          "pinyin": "dǎ kǎ",
+          "english": "check in"
+        }
+      ],
+      "pinyin": "dǎ",
+      "english": "to hit"
+    },
+    {
+      "id": "han:眼",
+      "idx": "han:眼",
+      "simp": "眼",
+      "top5": [
+        {
+          "id": "245",
+          "chinese": "龙眼",
+          "pinyin": "lóng yǎn",
+          "english": "longan"
+        },
+        {
+          "id": "663",
+          "chinese": "眼皮",
+          "pinyin": "yǎn pí",
+          "english": "eyelid"
+        },
+        {
+          "id": "753",
+          "chinese": "眼镜",
+          "pinyin": "yǎn jìng",
+          "english": "glasses"
+        },
+        {
+          "id": "1256",
+          "chinese": "眼熟",
+          "pinyin": "yǎn shú",
+          "english": "look familiar;seem familiar"
+        },
+        {
+          "id": "4269",
+          "chinese": "眼屎",
+          "pinyin": "yǎn shǐ",
+          "english": "eye booger"
+        }
+      ],
+      "pinyin": "yǎn",
+      "english": "eye"
+    },
+    {
+      "id": "han:美",
+      "idx": "han:美",
+      "simp": "美",
+      "top5": [
+        {
+          "id": "5246",
+          "chinese": "美团",
+          "pinyin": "měi tuán",
+          "english": "Meituan (local services and food-delivery platform)"
+        },
+        {
+          "id": "35",
+          "chinese": "完美",
+          "pinyin": "wán měi",
+          "english": "perfect"
+        },
+        {
+          "id": "7476",
+          "chinese": "老美",
+          "pinyin": "lǎo měi",
+          "english": "Americans"
+        },
+        {
+          "id": "937",
+          "chinese": "优美",
+          "pinyin": "yōu měi",
+          "english": "graceful;elegant"
+        },
+        {
+          "id": "8209",
+          "chinese": "美颜",
+          "pinyin": "měi yán",
+          "english": "beauty filter"
+        }
+      ],
+      "pinyin": "měi",
+      "english": "beautiful"
+    },
+    {
+      "id": "han:西",
+      "idx": "han:西",
+      "simp": "西",
+      "top5": [
+        {
+          "id": "388",
+          "chinese": "东西",
+          "pinyin": "dōng xi",
+          "english": "thing;stuff"
+        },
+        {
+          "id": "223",
+          "chinese": "西兰花",
+          "pinyin": "xī lán huā",
+          "english": "broccoli"
+        },
+        {
+          "id": "6755",
+          "chinese": "西湖",
+          "pinyin": "xī hú",
+          "english": "West Lake"
+        },
+        {
+          "id": "1737",
+          "chinese": "东升西降",
+          "pinyin": "dōng shēng xī jiàng",
+          "english": "rising in the east and setting in the west; the East rising and the West declining (geopolitical slogan)"
+        },
+        {
+          "id": "231",
+          "chinese": "西瓜",
+          "pinyin": "xī guā",
+          "english": "watermelon"
+        }
+      ],
+      "pinyin": "xi",
+      "english": "west"
+    },
+    {
+      "id": "han:品",
+      "idx": "han:品",
+      "simp": "品",
+      "top5": [
+        {
+          "id": "1118",
+          "chinese": "纪念品",
+          "pinyin": "jì niàn pǐn",
+          "english": "souvenir"
+        },
+        {
+          "id": "806",
+          "chinese": "装饰品",
+          "pinyin": "zhuāng shì pǐn",
+          "english": "ornament;decoration"
+        },
+        {
+          "id": "235",
+          "chinese": "调味品",
+          "pinyin": "tiáo wèi pǐn",
+          "english": "seasoning"
+        },
+        {
+          "id": "547",
+          "chinese": "日用品",
+          "pinyin": "rì yòng pǐn",
+          "english": "daily products"
+        },
+        {
+          "id": "6468",
+          "chinese": "护肤品",
+          "pinyin": "hù fū pǐn",
+          "english": "skincare products"
+        }
+      ],
+      "pinyin": "pǐn",
+      "english": "product"
+    },
+    {
+      "id": "han:平",
+      "idx": "han:平",
+      "simp": "平",
+      "top5": [
+        {
+          "id": "2722",
+          "chinese": "平常",
+          "pinyin": "píng cháng",
+          "english": "usually"
+        },
+        {
+          "id": "1637",
+          "chinese": "平时",
+          "pinyin": "píng shí",
+          "english": "usually"
+        },
+        {
+          "id": "413",
+          "chinese": "水平",
+          "pinyin": "shuǐ píng",
+          "english": "level;standard"
+        },
+        {
+          "id": "58",
+          "chinese": "公平",
+          "pinyin": "gōng píng",
+          "english": "fair"
+        },
+        {
+          "id": "59",
+          "chinese": "和平",
+          "pinyin": "hé píng",
+          "english": "peace"
+        }
+      ],
+      "pinyin": "píng",
+      "english": "flat"
+    },
+    {
+      "id": "han:能",
+      "idx": "han:能",
+      "simp": "能",
+      "top5": [
+        {
+          "id": "4168",
+          "chinese": "能够",
+          "pinyin": "néng gòu",
+          "english": "be able to"
+        },
+        {
+          "id": "1467",
+          "chinese": "功能",
+          "pinyin": "gōng néng",
+          "english": "function"
+        },
+        {
+          "id": "127",
+          "chinese": "才能",
+          "pinyin": "cái néng",
+          "english": "talent"
+        },
+        {
+          "id": "8984",
+          "chinese": "有可能",
+          "pinyin": "yǒu kě néng",
+          "english": "possibly"
+        },
+        {
+          "id": "1819",
+          "chinese": "怎么可能",
+          "pinyin": "zěn me kě néng",
+          "english": "How is that possible?"
+        }
+      ],
+      "pinyin": "néng",
+      "english": "ability"
+    },
+    {
+      "id": "han:安",
+      "idx": "han:安",
+      "simp": "安",
+      "top5": [
+        {
+          "id": "633",
+          "chinese": "安排",
+          "pinyin": "ān pái",
+          "english": "to arrange;plans"
+        },
+        {
+          "id": "1375",
+          "chinese": "安装",
+          "pinyin": "ān zhuāng",
+          "english": "install"
+        },
+        {
+          "id": "4927",
+          "chinese": "安卓系统",
+          "pinyin": "ān zhuó xì tǒng",
+          "english": "Android system"
+        },
+        {
+          "id": "4775",
+          "chinese": "注意安全",
+          "pinyin": "zhù yì ān quán",
+          "english": "Be careful"
+        },
+        {
+          "id": "292",
+          "chinese": "不安",
+          "pinyin": "bù ān",
+          "english": "disturbed;uneasy;worried"
+        }
+      ],
+      "pinyin": "ān",
+      "english": "safe"
+    },
+    {
+      "id": "han:度",
+      "idx": "han:度",
+      "simp": "度",
+      "top5": [
+        {
+          "id": "72",
+          "chinese": "温度",
+          "pinyin": "wēn dù",
+          "english": "temperature"
+        },
+        {
+          "id": "71",
+          "chinese": "角度",
+          "pinyin": "jiǎo dù",
+          "english": "angle"
+        },
+        {
+          "id": "5258",
+          "chinese": "百度",
+          "pinyin": "bǎi dù",
+          "english": "Baidu (search engine and technology company)"
+        },
+        {
+          "id": "70",
+          "chinese": "速度",
+          "pinyin": "sù dù",
+          "english": "speed"
+        },
+        {
+          "id": "1211",
+          "chinese": "持怀疑态度",
+          "pinyin": "chí huái yí tài du",
+          "english": "skeptical"
+        }
+      ],
+      "pinyin": "dù",
+      "english": "degree"
+    },
+    {
+      "id": "han:方",
+      "idx": "han:方",
+      "simp": "方",
+      "top5": [
+        {
+          "id": "3961",
+          "chinese": "方式",
+          "pinyin": "fāng shì",
+          "english": "way;manner;style"
+        },
+        {
+          "id": "6255",
+          "chinese": "另一方面",
+          "pinyin": "lìng yī fāng miàn",
+          "english": "on the other hand"
+        },
+        {
+          "id": "6681",
+          "chinese": "双方",
+          "pinyin": "shuāng fāng",
+          "english": "both sides"
+        },
+        {
+          "id": "7402",
+          "chinese": "东方航空",
+          "pinyin": "dōng fāng háng kōng",
+          "english": "China Eastern Airlines"
+        },
+        {
+          "id": "7403",
+          "chinese": "南方航空",
+          "pinyin": "nán fāng háng kōng",
+          "english": "China Southern Airlines"
+        }
+      ],
+      "pinyin": "fāng",
+      "english": "square"
+    },
+    {
+      "id": "han:器",
+      "idx": "han:器",
+      "simp": "器",
+      "top5": [
+        {
+          "id": "1376",
+          "chinese": "计时器",
+          "pinyin": "jì shí qì",
+          "english": "timer"
+        },
+        {
+          "id": "3669",
+          "chinese": "蹲便器",
+          "pinyin": "dūn biàn qì",
+          "english": "squat toilet"
+        },
+        {
+          "id": "954",
+          "chinese": "武器",
+          "pinyin": "wǔ qì",
+          "english": "weapon"
+        },
+        {
+          "id": "300",
+          "chinese": "充电器",
+          "pinyin": "chōng diàn qì",
+          "english": "charger"
+        },
+        {
+          "id": "829",
+          "chinese": "器官",
+          "pinyin": "qì guān",
+          "english": "organ"
+        }
+      ],
+      "pinyin": "qì",
+      "english": "device"
+    },
+    {
+      "id": "han:女",
+      "idx": "han:女",
+      "simp": "女",
+      "top5": [
+        {
+          "id": "6339",
+          "chinese": "女儿",
+          "pinyin": "nǚ ér",
+          "english": "daughter"
+        },
+        {
+          "id": "6406",
+          "chinese": "女朋友",
+          "pinyin": "nǚ péng you",
+          "english": "girlfriend"
+        },
+        {
+          "id": "6341",
+          "chinese": "独生女",
+          "pinyin": "dú shēng nǚ",
+          "english": "only child who is a daughter"
+        },
+        {
+          "id": "6343",
+          "chinese": "孙女",
+          "pinyin": "sūn nǚ",
+          "english": "granddaughter (son’s daughter)"
+        },
+        {
+          "id": "4175",
+          "chinese": "女同",
+          "pinyin": "nǚ tóng",
+          "english": "lesbian"
+        }
+      ],
+      "pinyin": "nǚ",
+      "english": "woman"
+    },
+    {
+      "id": "han:拉",
+      "idx": "han:拉",
+      "simp": "拉",
+      "top5": [
+        {
+          "id": "3845",
+          "chinese": "拉伸",
+          "pinyin": "lā shēn",
+          "english": "stretch"
+        },
+        {
+          "id": "265",
+          "chinese": "沙拉",
+          "pinyin": "shā lā",
+          "english": "salad"
+        },
+        {
+          "id": "456",
+          "chinese": "拉尿",
+          "pinyin": "lā niào",
+          "english": "to urinate;pee"
+        },
+        {
+          "id": "455",
+          "chinese": "拉屎",
+          "pinyin": "lā shǐ",
+          "english": "to crap;shit"
+        },
+        {
+          "id": "658",
+          "chinese": "拉黑",
+          "pinyin": "lā hēi",
+          "english": "to blacklist;block"
+        }
+      ],
+      "pinyin": "lā",
+      "english": "pull"
+    },
+    {
+      "id": "han:感",
+      "idx": "han:感",
+      "simp": "感",
+      "top5": [
+        {
+          "id": "7065",
+          "chinese": "感动",
+          "pinyin": "gǎn dòng",
+          "english": "touched"
+        },
+        {
+          "id": "3475",
+          "chinese": "感谢",
+          "pinyin": "gǎn xiè",
+          "english": "thanks"
+        },
+        {
+          "id": "1533",
+          "chinese": "情感",
+          "pinyin": "qíng gǎn",
+          "english": "emotion"
+        },
+        {
+          "id": "7272",
+          "chinese": "感冒",
+          "pinyin": "gǎn mào",
+          "english": "cold"
+        },
+        {
+          "id": "6251",
+          "chinese": "感恩节",
+          "pinyin": "gǎn ēn jié",
+          "english": "Thanksgiving"
+        }
+      ],
+      "pinyin": "gǎn",
+      "english": "feeling"
+    },
+    {
+      "id": "han:期",
+      "idx": "han:期",
+      "simp": "期",
+      "top5": [
+        {
+          "id": "660",
+          "chinese": "星期",
+          "pinyin": "xīng qī",
+          "english": "week"
+        },
+        {
+          "id": "1104",
+          "chinese": "日期",
+          "pinyin": "rì qī",
+          "english": "date (calendar)"
+        },
+        {
+          "id": "723",
+          "chinese": "假期",
+          "pinyin": "jià qī",
+          "english": "vacation"
+        },
+        {
+          "id": "885",
+          "chinese": "学期",
+          "pinyin": "xué qī",
+          "english": "semester;term"
+        },
+        {
+          "id": "2846",
+          "chinese": "短期",
+          "pinyin": "duǎn qī",
+          "english": "short-term"
+        }
+      ],
+      "pinyin": "qī",
+      "english": "period of time"
+    },
+    {
+      "id": "han:正",
+      "idx": "han:正",
+      "simp": "正",
+      "top5": [
+        {
+          "id": "2720",
+          "chinese": "正常",
+          "pinyin": "zhèng cháng",
+          "english": "normal"
+        },
+        {
+          "id": "2100",
+          "chinese": "是正常的",
+          "pinyin": "shì zhèng cháng de",
+          "english": "it's normal"
+        },
+        {
+          "id": "686",
+          "chinese": "正好",
+          "pinyin": "zhèng hǎo",
+          "english": "just right"
+        },
+        {
+          "id": "6483",
+          "chinese": "正式",
+          "pinyin": "zhèng shì",
+          "english": "formal;officially"
+        },
+        {
+          "id": "5695",
+          "chinese": "反正",
+          "pinyin": "fǎn zhèng",
+          "english": "anyway"
+        }
+      ],
+      "pinyin": "zhèng",
+      "english": "straight;correct"
+    },
+    {
+      "id": "han:流",
+      "idx": "han:流",
+      "simp": "流",
+      "top5": [
+        {
+          "id": "687",
+          "chinese": "流利",
+          "pinyin": "liú lì",
+          "english": "fluent"
+        },
+        {
+          "id": "502",
+          "chinese": "流行",
+          "pinyin": "liú xíng",
+          "english": "popular; fashionable; to be prevalent"
+        },
+        {
+          "id": "1361",
+          "chinese": "交流",
+          "pinyin": "jiāo liú",
+          "english": "communication"
+        },
+        {
+          "id": "4873",
+          "chinese": "流浪汉",
+          "pinyin": "liú làng hàn",
+          "english": "homeless person"
+        },
+        {
+          "id": "1170",
+          "chinese": "流浪狗",
+          "pinyin": "liú làng gǒu",
+          "english": "stray dog"
+        }
+      ],
+      "pinyin": "liú",
+      "english": "to flow"
+    },
+    {
+      "id": "han:热",
+      "idx": "han:热",
+      "simp": "热",
+      "top5": [
+        {
+          "id": "8049",
+          "chinese": "热情",
+          "pinyin": "rè qíng",
+          "english": "enthusiastic"
+        },
+        {
+          "id": "2569",
+          "chinese": "热爱",
+          "pinyin": "rè ài",
+          "english": "passionate;deep love;to love ardently"
+        },
+        {
+          "id": "2251",
+          "chinese": "热闹",
+          "pinyin": "rè nao",
+          "english": "lively"
+        },
+        {
+          "id": "7862",
+          "chinese": "怕热",
+          "pinyin": "pà rè",
+          "english": "afraid of heat"
+        },
+        {
+          "id": "6550",
+          "chinese": "热巧克力",
+          "pinyin": "rè qiǎo kè lì",
+          "english": "hot chocolate"
+        }
+      ],
+      "pinyin": "rè",
+      "english": "hot"
+    },
+    {
+      "id": "han:猫",
+      "idx": "han:猫",
+      "simp": "猫",
+      "top5": [
+        {
+          "id": "183",
+          "chinese": "熊猫",
+          "pinyin": "xióng māo",
+          "english": "panda"
+        },
+        {
+          "id": "5345",
+          "chinese": "流浪猫",
+          "pinyin": "liú làng māo",
+          "english": "stray cat"
+        },
+        {
+          "id": "5260",
+          "chinese": "天猫",
+          "pinyin": "tiān māo",
+          "english": "Tmall (online marketplace)"
+        },
+        {
+          "id": "5325",
+          "chinese": "小猫",
+          "pinyin": "xiǎo māo",
+          "english": "kitten"
+        },
+        {
+          "id": "8295",
+          "chinese": "橘猫",
+          "pinyin": "jú māo",
+          "english": "orange cat"
+        }
+      ],
+      "pinyin": "māo",
+      "english": "cat"
+    },
+    {
+      "id": "han:省",
+      "idx": "han:省",
+      "simp": "省",
+      "top5": [
+        {
+          "id": "4378",
+          "chinese": "省长",
+          "pinyin": "shěng zhǎng",
+          "english": "governor"
+        },
+        {
+          "id": "5969",
+          "chinese": "省钱",
+          "pinyin": "shěng qián",
+          "english": "save money"
+        },
+        {
+          "id": "2276",
+          "chinese": "他会省钱",
+          "pinyin": "tā huì shěng qián",
+          "english": "he is good at saving money"
+        },
+        {
+          "id": "7828",
+          "chinese": "省会",
+          "pinyin": "shěng huì",
+          "english": "provincial capital"
+        },
+        {
+          "id": "6165",
+          "chinese": "云南省",
+          "pinyin": "yún nán shěng",
+          "english": "Yunnan Province"
+        }
+      ],
+      "pinyin": "shěng",
+      "english": "province"
+    },
+    {
+      "id": "han:重",
+      "idx": "han:重",
+      "simp": "重",
+      "top5": [
+        {
+          "id": "110",
+          "chinese": "重视",
+          "pinyin": "zhòng shì",
+          "english": "pay attention to;to value;to attach importance to"
+        },
+        {
+          "id": "677",
+          "chinese": "重点",
+          "pinyin": "zhòng diǎn",
+          "english": "focus;key;main point"
+        },
+        {
+          "id": "5431",
+          "chinese": "重启",
+          "pinyin": "chóng qǐ",
+          "english": "to restart; to reboot"
+        },
+        {
+          "id": "128",
+          "chinese": "重量",
+          "pinyin": "zhòng liàng",
+          "english": "weight"
+        },
+        {
+          "id": "1691",
+          "chinese": "净重",
+          "pinyin": "jìng zhòng",
+          "english": "net weight"
+        }
+      ],
+      "pinyin": "zhòng",
+      "english": "heavy"
+    },
+    {
+      "id": "han:信",
+      "idx": "han:信",
+      "simp": "信",
+      "top5": [
+        {
+          "id": "859",
+          "chinese": "信号",
+          "pinyin": "xìn hào",
+          "english": "signal; sign"
+        },
+        {
+          "id": "499",
+          "chinese": "信用卡",
+          "pinyin": "xìn yòng kǎ",
+          "english": "credit card"
+        },
+        {
+          "id": "860",
+          "chinese": "信任",
+          "pinyin": "xìn rèn",
+          "english": "to trust"
+        },
+        {
+          "id": "3960",
+          "chinese": "微信群",
+          "pinyin": "wēi xìn qún",
+          "english": "WeChat Group"
+        },
+        {
+          "id": "5262",
+          "chinese": "微信",
+          "pinyin": "wēi xìn",
+          "english": "WeChat"
+        }
+      ],
+      "pinyin": "xìn",
+      "english": "letter"
+    },
+    {
+      "id": "han:到",
+      "idx": "han:到",
+      "simp": "到",
+      "top5": [
+        {
+          "id": "5595",
+          "chinese": "听到",
+          "pinyin": "tīng dào",
+          "english": "to hear"
+        },
+        {
+          "id": "5597",
+          "chinese": "找到",
+          "pinyin": "zhǎo dào",
+          "english": "to have found"
+        },
+        {
+          "id": "5596",
+          "chinese": "看到",
+          "pinyin": "kàn dào",
+          "english": "to see"
+        },
+        {
+          "id": "1303",
+          "chinese": "提到",
+          "pinyin": "tí dào",
+          "english": "mentioned"
+        },
+        {
+          "id": "763",
+          "chinese": "到处",
+          "pinyin": "dào chù",
+          "english": "everywhere"
+        }
+      ],
+      "pinyin": "dào",
+      "english": "to arrive"
+    },
+    {
+      "id": "han:包",
+      "idx": "han:包",
+      "simp": "包",
+      "top5": [
+        {
+          "id": "380",
+          "chinese": "钱包",
+          "pinyin": "qián bāo",
+          "english": "wallet;purse"
+        },
+        {
+          "id": "5914",
+          "chinese": "面包",
+          "pinyin": "miàn bāo",
+          "english": "bread"
+        },
+        {
+          "id": "454",
+          "chinese": "书包",
+          "pinyin": "shū bāo",
+          "english": "backpack;school bag;bookbag"
+        },
+        {
+          "id": "911",
+          "chinese": "表情包",
+          "pinyin": "biǎo qíng bāo",
+          "english": "emoji;emoticon;meme"
+        },
+        {
+          "id": "3712",
+          "chinese": "包邮",
+          "pinyin": "bāo yóu",
+          "english": "free shipping"
+        }
+      ],
+      "pinyin": "bāo",
+      "english": "bundle"
+    },
+    {
+      "id": "han:南",
+      "idx": "han:南",
+      "simp": "南",
+      "top5": [
+        {
+          "id": "7403",
+          "chinese": "南方航空",
+          "pinyin": "nán fāng háng kōng",
+          "english": "China Southern Airlines"
+        },
+        {
+          "id": "5432",
+          "chinese": "南京红姐",
+          "pinyin": "nán jīng hóng jiě",
+          "english": "Nanjing Red Sister"
+        },
+        {
+          "id": "5867",
+          "chinese": "南美",
+          "pinyin": "nán měi",
+          "english": "South America"
+        },
+        {
+          "id": "217",
+          "chinese": "越南",
+          "pinyin": "yuè nán",
+          "english": "Vietnam"
+        },
+        {
+          "id": "3885",
+          "chinese": "东南亚",
+          "pinyin": "dōng nán yà",
+          "english": "Southeast Asia"
+        }
+      ],
+      "pinyin": "nán",
+      "english": "south"
+    },
+    {
+      "id": "han:火",
+      "idx": "han:火",
+      "simp": "火",
+      "top5": [
+        {
+          "id": "389",
+          "chinese": "火车",
+          "pinyin": "huǒ chē",
+          "english": "train"
+        },
+        {
+          "id": "648",
+          "chinese": "打火机",
+          "pinyin": "dǎ huǒ jī",
+          "english": "lighter"
+        },
+        {
+          "id": "4460",
+          "chinese": "大火",
+          "pinyin": "dà huǒ",
+          "english": "high heat"
+        },
+        {
+          "id": "4459",
+          "chinese": "小火",
+          "pinyin": "xiǎo huǒ",
+          "english": "low heat"
+        },
+        {
+          "id": "228",
+          "chinese": "火鸡",
+          "pinyin": "huǒ jī",
+          "english": "turkey"
+        }
+      ],
+      "pinyin": "huǒ",
+      "english": "fire"
+    },
+    {
+      "id": "han:音",
+      "idx": "han:音",
+      "simp": "音",
+      "top5": [
+        {
+          "id": "8680",
+          "chinese": "音节",
+          "pinyin": "yīn jié",
+          "english": "syllable"
+        },
+        {
+          "id": "1023",
+          "chinese": "音乐会",
+          "pinyin": "yīn yuè huì",
+          "english": "concert"
+        },
+        {
+          "id": "1286",
+          "chinese": "发音",
+          "pinyin": "fā yīn",
+          "english": "pronunciation"
+        },
+        {
+          "id": "4363",
+          "chinese": "录音",
+          "pinyin": "lù yīn",
+          "english": "(audio) recording"
+        },
+        {
+          "id": "3796",
+          "chinese": "谐音梗",
+          "pinyin": "xié yīn gěng",
+          "english": "pun"
+        }
+      ],
+      "pinyin": "yīn",
+      "english": "sound"
+    },
+    {
+      "id": "han:加",
+      "idx": "han:加",
+      "simp": "加",
+      "top5": [
+        {
+          "id": "1893",
+          "chinese": "加料",
+          "pinyin": "jiā liào",
+          "english": "add-ons"
+        },
+        {
+          "id": "1518",
+          "chinese": "增加",
+          "pinyin": "zēng jiā",
+          "english": "to increase"
+        },
+        {
+          "id": "963",
+          "chinese": "加工的",
+          "pinyin": "jiā gōng de",
+          "english": "processed"
+        },
+        {
+          "id": "5000",
+          "chinese": "加油站",
+          "pinyin": "jiā yóu zhàn",
+          "english": "gas station; petrol station"
+        },
+        {
+          "id": "3934",
+          "chinese": "加热",
+          "pinyin": "jiā rè",
+          "english": "heat up"
+        }
+      ],
+      "pinyin": "jiā",
+      "english": "add"
+    },
+    {
+      "id": "han:号",
+      "idx": "han:号",
+      "simp": "号",
+      "top5": [
+        {
+          "id": "859",
+          "chinese": "信号",
+          "pinyin": "xìn hào",
+          "english": "signal; sign"
+        },
+        {
+          "id": "5560",
+          "chinese": "括号",
+          "pinyin": "kuò hào",
+          "english": "parentheses"
+        },
+        {
+          "id": "4817",
+          "chinese": "口号",
+          "pinyin": "kǒu hào",
+          "english": "slogan"
+        },
+        {
+          "id": "1281",
+          "chinese": "冒号",
+          "pinyin": "mào hào",
+          "english": "colon"
+        },
+        {
+          "id": "1278",
+          "chinese": "句号",
+          "pinyin": "jù hào",
+          "english": "period (punctuation)"
+        }
+      ],
+      "pinyin": "hào",
+      "english": "mark"
+    },
+    {
+      "id": "han:表",
+      "idx": "han:表",
+      "simp": "表",
+      "top5": [
+        {
+          "id": "911",
+          "chinese": "表情包",
+          "pinyin": "biǎo qíng bāo",
+          "english": "emoji;emoticon;meme"
+        },
+        {
+          "id": "431",
+          "chinese": "手表",
+          "pinyin": "shǒu biǎo",
+          "english": "wrist watch"
+        },
+        {
+          "id": "968",
+          "chinese": "代表",
+          "pinyin": "dài biǎo",
+          "english": "representative;delegate;represents"
+        },
+        {
+          "id": "3030",
+          "chinese": "电子表格",
+          "pinyin": "diàn zǐ biǎo gé",
+          "english": "spreadsheet"
+        },
+        {
+          "id": "4620",
+          "chinese": "表格",
+          "pinyin": "biǎo gé",
+          "english": "table (data)"
+        }
+      ],
+      "pinyin": "biǎo",
+      "english": "show"
+    },
+    {
+      "id": "han:通",
+      "idx": "han:通",
+      "simp": "通",
+      "top5": [
+        {
+          "id": "3869",
+          "chinese": "通知",
+          "pinyin": "tōng zhī",
+          "english": "notification;notify"
+        },
+        {
+          "id": "1606",
+          "chinese": "通过",
+          "pinyin": "tōng guò",
+          "english": "to pass"
+        },
+        {
+          "id": "501",
+          "chinese": "普通话",
+          "pinyin": "pǔ tōng huà",
+          "english": "Mandarin"
+        },
+        {
+          "id": "1605",
+          "chinese": "通货膨胀",
+          "pinyin": "tōng huò péng zhàng",
+          "english": "inflation"
+        },
+        {
+          "id": "2721",
+          "chinese": "通常",
+          "pinyin": "tōng cháng",
+          "english": "generally;usually"
+        }
+      ],
+      "pinyin": "tōng",
+      "english": "pass through"
+    },
+    {
+      "id": "han:民",
+      "idx": "han:民",
+      "simp": "民",
+      "top5": [
+        {
+          "id": "1071",
+          "chinese": "人民币",
+          "pinyin": "rén mín bì",
+          "english": "Chinese yuan"
+        },
+        {
+          "id": "4062",
+          "chinese": "少数民族",
+          "pinyin": "shǎo shù mín zú",
+          "english": "ethnic minority; minority ethnic group"
+        },
+        {
+          "id": "1729",
+          "chinese": "为人民服务",
+          "pinyin": "wèi rén mín fú wù",
+          "english": "Serve the people"
+        },
+        {
+          "id": "888",
+          "chinese": "移民",
+          "pinyin": "yí mín",
+          "english": "immigrant;to migrate"
+        },
+        {
+          "id": "5986",
+          "chinese": "难民",
+          "pinyin": "nàn mín",
+          "english": "refugee"
+        }
+      ],
+      "pinyin": "mín",
+      "english": "people"
+    },
+    {
+      "id": "han:清",
+      "idx": "han:清",
+      "simp": "清",
+      "top5": [
+        {
+          "id": "1563",
+          "chinese": "清楚",
+          "pinyin": "qīng chu",
+          "english": "clear;to understand thoroughly"
+        },
+        {
+          "id": "821",
+          "chinese": "弄清楚",
+          "pinyin": "nòng qīng chǔ",
+          "english": "figure out"
+        },
+        {
+          "id": "2620",
+          "chinese": "听不清楚",
+          "pinyin": "tīng bù qīng chǔ",
+          "english": "can't hear clearly"
+        },
+        {
+          "id": "4084",
+          "chinese": "清真",
+          "pinyin": "qīng zhēn",
+          "english": "halal"
+        },
+        {
+          "id": "494",
+          "chinese": "分不清",
+          "pinyin": "fēn bù qīng",
+          "english": "can't tell"
+        }
+      ],
+      "pinyin": "qīng",
+      "english": "clear;clean"
+    },
+    {
+      "id": "han:特",
+      "idx": "han:特",
+      "simp": "特",
+      "top5": [
+        {
+          "id": "2574",
+          "chinese": "特点",
+          "pinyin": "tè diǎn",
+          "english": "characteristic feature;trait"
+        },
+        {
+          "id": "715",
+          "chinese": "特色",
+          "pinyin": "tè sè",
+          "english": "characteristic;unique feature"
+        },
+        {
+          "id": "5414",
+          "chinese": "特朗普",
+          "pinyin": "tè lǎng pǔ",
+          "english": "Trump"
+        },
+        {
+          "id": "356",
+          "chinese": "独特",
+          "pinyin": "dú tè",
+          "english": "unique;distinct"
+        },
+        {
+          "id": "4559",
+          "chinese": "特征",
+          "pinyin": "tè zhēng",
+          "english": "feature; characteristic; distinguishing trait"
+        }
+      ],
+      "pinyin": "tè",
+      "english": "special"
+    },
+    {
+      "id": "han:网",
+      "idx": "han:网",
+      "simp": "网",
+      "top5": [
+        {
+          "id": "4238",
+          "chinese": "网友",
+          "pinyin": "wǎng yǒu",
+          "english": "netizen;internet user"
+        },
+        {
+          "id": "2073",
+          "chinese": "网上",
+          "pinyin": "wǎng shàng",
+          "english": "On the internet"
+        },
+        {
+          "id": "86",
+          "chinese": "网球",
+          "pinyin": "wǎng qiú",
+          "english": "tennis"
+        },
+        {
+          "id": "96",
+          "chinese": "网站",
+          "pinyin": "wǎng zhàn",
+          "english": "website"
+        },
+        {
+          "id": "461",
+          "chinese": "网红",
+          "pinyin": "wǎng hóng",
+          "english": "influencer"
+        }
+      ],
+      "pinyin": "wǎng",
+      "english": "net"
+    },
+    {
+      "id": "han:鸡",
+      "idx": "han:鸡",
+      "simp": "鸡",
+      "top5": [
+        {
+          "id": "2658",
+          "chinese": "鸡爪",
+          "pinyin": "jī zhuǎ",
+          "english": "chicken feet"
+        },
+        {
+          "id": "228",
+          "chinese": "火鸡",
+          "pinyin": "huǒ jī",
+          "english": "turkey"
+        },
+        {
+          "id": "1947",
+          "chinese": "鸡柳",
+          "pinyin": "jī liǔ",
+          "english": "chicken fillet"
+        },
+        {
+          "id": "542",
+          "chinese": "铁公鸡",
+          "pinyin": "tiě gōng jī",
+          "english": "miser; cheapskate"
+        },
+        {
+          "id": "1859",
+          "chinese": "宫保鸡丁",
+          "pinyin": "gōng bǎo jī dīng",
+          "english": "Kung Pao Chicken"
+        }
+      ],
+      "pinyin": "jī",
+      "english": "chicken"
+    },
+    {
+      "id": "han:内",
+      "idx": "han:内",
+      "simp": "内",
+      "top5": [
+        {
+          "id": "4469",
+          "chinese": "内卷",
+          "pinyin": "nèi juǎn",
+          "english": "involution;competitive overexertion"
+        },
+        {
+          "id": "6222",
+          "chinese": "内容",
+          "pinyin": "nèi róng",
+          "english": "content"
+        },
+        {
+          "id": "5798",
+          "chinese": "内裤",
+          "pinyin": "nèi kù",
+          "english": "underpants"
+        },
+        {
+          "id": "818",
+          "chinese": "室内",
+          "pinyin": "shì nèi",
+          "english": "indoor"
+        },
+        {
+          "id": "8663",
+          "chinese": "国共内战",
+          "pinyin": "guó gòng nèi zhàn",
+          "english": "Chinese Civil War"
+        }
+      ],
+      "pinyin": "nèi",
+      "english": "inner"
+    },
+    {
+      "id": "han:空",
+      "idx": "han:空",
+      "simp": "空",
+      "top5": [
+        {
+          "id": "359",
+          "chinese": "空调",
+          "pinyin": "kōng tiáo",
+          "english": "air conditioning"
+        },
+        {
+          "id": "5878",
+          "chinese": "天空",
+          "pinyin": "tiān kōng",
+          "english": "sky"
+        },
+        {
+          "id": "3938",
+          "chinese": "空气炸锅",
+          "pinyin": "kōng qì zhá guō",
+          "english": "air fryer"
+        },
+        {
+          "id": "1773",
+          "chinese": "空闲时间",
+          "pinyin": "kòng xián shí jiān",
+          "english": "free time"
+        },
+        {
+          "id": "5438",
+          "chinese": "空姐",
+          "pinyin": "kōng jiě",
+          "english": "flight attendant"
+        }
+      ],
+      "pinyin": "kōng",
+      "english": "empty"
+    },
+    {
+      "id": "han:全",
+      "idx": "han:全",
+      "simp": "全",
+      "top5": [
+        {
+          "id": "1389",
+          "chinese": "全职",
+          "pinyin": "quán zhí",
+          "english": "full time"
+        },
+        {
+          "id": "960",
+          "chinese": "全球变暖",
+          "pinyin": "quán qiú biàn nuǎn",
+          "english": "global warming"
+        },
+        {
+          "id": "4775",
+          "chinese": "注意安全",
+          "pinyin": "zhù yì ān quán",
+          "english": "Be careful"
+        },
+        {
+          "id": "5058",
+          "chinese": "全家便利店",
+          "pinyin": "quán jiā biàn lì diàn",
+          "english": "FamilyMart"
+        },
+        {
+          "id": "108",
+          "chinese": "全面",
+          "pinyin": "quán miàn",
+          "english": "thorough;all-around"
+        }
+      ],
+      "pinyin": "quán",
+      "english": "entire"
+    },
+    {
+      "id": "han:得",
+      "idx": "han:得",
+      "simp": "得",
+      "top5": [
+        {
+          "id": "4257",
+          "chinese": "你觉得呢",
+          "pinyin": "nǐ jué de ne",
+          "english": "what do you think?"
+        },
+        {
+          "id": "662",
+          "chinese": "值得",
+          "pinyin": "zhí de",
+          "english": "to be worth;deserve"
+        },
+        {
+          "id": "8650",
+          "chinese": "不得不",
+          "pinyin": "bù dé bù",
+          "english": "to have to"
+        },
+        {
+          "id": "2666",
+          "chinese": "获得",
+          "pinyin": "huò dé",
+          "english": "to get;obtain"
+        },
+        {
+          "id": "3656",
+          "chinese": "问得好",
+          "pinyin": "wèn de hǎo",
+          "english": "Good question"
+        }
+      ],
+      "pinyin": "de",
+      "english": "to get"
+    },
+    {
+      "id": "han:收",
+      "idx": "han:收",
+      "simp": "收",
+      "top5": [
+        {
+          "id": "504",
+          "chinese": "收入",
+          "pinyin": "shōu rù",
+          "english": "income"
+        },
+        {
+          "id": "39",
+          "chinese": "可回收",
+          "pinyin": "kě huí shōu",
+          "english": "recyclable"
+        },
+        {
+          "id": "6428",
+          "chinese": "收拾好行李",
+          "pinyin": "shōu shi hǎo xíng li",
+          "english": "pack luggage"
+        },
+        {
+          "id": "408",
+          "chinese": "收音机",
+          "pinyin": "shōu yīn jī",
+          "english": "radio"
+        },
+        {
+          "id": "799",
+          "chinese": "吸收",
+          "pinyin": "xī shōu",
+          "english": "to absorb"
+        }
+      ],
+      "pinyin": "shōu",
+      "english": "to receive"
+    },
+    {
+      "id": "han:新",
+      "idx": "han:新",
+      "simp": "新",
+      "top5": [
+        {
+          "id": "57",
+          "chinese": "新闻",
+          "pinyin": "xīn wén",
+          "english": "news"
+        },
+        {
+          "id": "6842",
+          "chinese": "创新",
+          "pinyin": "chuàng xīn",
+          "english": "innovation"
+        },
+        {
+          "id": "140",
+          "chinese": "重新装修",
+          "pinyin": "chóng xīn zhuāng xiū",
+          "english": "renovation"
+        },
+        {
+          "id": "1108",
+          "chinese": "更新",
+          "pinyin": "gēng xīn",
+          "english": "to update;renew"
+        },
+        {
+          "id": "7060",
+          "chinese": "新闻联播",
+          "pinyin": "xīn wén lián bō",
+          "english": "Xinwen Lianbo;CCTV news"
+        }
+      ],
+      "pinyin": "xīn",
+      "english": "new"
+    },
+    {
+      "id": "han:者",
+      "idx": "han:者",
+      "simp": "者",
+      "top5": [
+        {
+          "id": "6941",
+          "chinese": "记者",
+          "pinyin": "jì zhě",
+          "english": "reporter"
+        },
+        {
+          "id": "1033",
+          "chinese": "志愿者",
+          "pinyin": "zhì yuàn zhě",
+          "english": "volunteer"
+        },
+        {
+          "id": "2696",
+          "chinese": "作者",
+          "pinyin": "zuò zhě",
+          "english": "author"
+        },
+        {
+          "id": "2697",
+          "chinese": "读者",
+          "pinyin": "dú zhě",
+          "english": "reader"
+        },
+        {
+          "id": "1358",
+          "chinese": "受害者",
+          "pinyin": "shòu hài zhě",
+          "english": "victim"
+        }
+      ],
+      "pinyin": "zhě",
+      "english": "one who"
+    },
+    {
+      "id": "han:豆",
+      "idx": "han:豆",
+      "simp": "豆",
+      "top5": [
+        {
+          "id": "272",
+          "chinese": "毛豆",
+          "pinyin": "máo dòu",
+          "english": "edamame"
+        },
+        {
+          "id": "4077",
+          "chinese": "豆角",
+          "pinyin": "dòu jiǎo",
+          "english": "green beans;string beans"
+        },
+        {
+          "id": "5786",
+          "chinese": "臭豆腐",
+          "pinyin": "chòu dòu fu",
+          "english": "stinky tofu"
+        },
+        {
+          "id": "7454",
+          "chinese": "麻婆豆腐",
+          "pinyin": "má pó dòu fǔ",
+          "english": "Mapo tofu"
+        },
+        {
+          "id": "236",
+          "chinese": "豆腐",
+          "pinyin": "dòu fu",
+          "english": "tofu"
+        }
+      ],
+      "pinyin": "dòu",
+      "english": "bean"
+    },
+    {
+      "id": "han:香",
+      "idx": "han:香",
+      "simp": "香",
+      "top5": [
+        {
+          "id": "5948",
+          "chinese": "香蕉",
+          "pinyin": "xiāng jiāo",
+          "english": "banana"
+        },
+        {
+          "id": "2802",
+          "chinese": "香芋",
+          "pinyin": "xiāng yù",
+          "english": "taro"
+        },
+        {
+          "id": "276",
+          "chinese": "香草",
+          "pinyin": "xiāng cǎo",
+          "english": "vanilla"
+        },
+        {
+          "id": "248",
+          "chinese": "百香果",
+          "pinyin": "bǎi xiāng guǒ",
+          "english": "passionfruit"
+        },
+        {
+          "id": "5853",
+          "chinese": "鱼香肉丝",
+          "pinyin": "yú xiāng ròu sī",
+          "english": "fish-flavored shredded pork"
+        }
+      ],
+      "pinyin": "xiāng",
+      "english": "fragrant"
+    },
+    {
+      "id": "han:价",
+      "idx": "han:价",
+      "simp": "价",
+      "top5": [
+        {
+          "id": "3451",
+          "chinese": "性价比不好",
+          "pinyin": "xìng jià bǐ bù hǎo",
+          "english": "poor value for money"
+        },
+        {
+          "id": "1314",
+          "chinese": "价值",
+          "pinyin": "jià zhí",
+          "english": "values;value"
+        },
+        {
+          "id": "319",
+          "chinese": "评价",
+          "pinyin": "píng jià",
+          "english": "opinion;to evaluate"
+        },
+        {
+          "id": "3548",
+          "chinese": "原价",
+          "pinyin": "yuán jià",
+          "english": "Original Price"
+        },
+        {
+          "id": "3546",
+          "chinese": "降价",
+          "pinyin": "jiàng jià",
+          "english": "Price reduction"
+        }
+      ],
+      "pinyin": "jià",
+      "english": "price"
+    },
+    {
+      "id": "han:同",
+      "idx": "han:同",
+      "simp": "同",
+      "top5": [
+        {
+          "id": "135",
+          "chinese": "同事",
+          "pinyin": "tóng shì",
+          "english": "colleague;coworker"
+        },
+        {
+          "id": "586",
+          "chinese": "同时",
+          "pinyin": "tóng shí",
+          "english": "at the same time;simultaneously"
+        },
+        {
+          "id": "1263",
+          "chinese": "同性恋",
+          "pinyin": "tóng xìng liàn",
+          "english": "homosexuality"
+        },
+        {
+          "id": "642",
+          "chinese": "合同",
+          "pinyin": "hé tong",
+          "english": "contract"
+        },
+        {
+          "id": "4175",
+          "chinese": "女同",
+          "pinyin": "nǚ tóng",
+          "english": "lesbian"
+        }
+      ],
+      "pinyin": "tóng",
+      "english": "same"
+    },
+    {
+      "id": "han:太",
+      "idx": "han:太",
+      "simp": "太",
+      "top5": [
+        {
+          "id": "2209",
+          "chinese": "太乱了",
+          "pinyin": "tài luàn le",
+          "english": "too messy;chaotic"
+        },
+        {
+          "id": "3663",
+          "chinese": "太可惜了",
+          "pinyin": "tài kě xī le",
+          "english": "What a shame"
+        },
+        {
+          "id": "4877",
+          "chinese": "太客气了",
+          "pinyin": "tài kè qi le",
+          "english": "you're too kind"
+        },
+        {
+          "id": "4141",
+          "chinese": "你太过分了",
+          "pinyin": "nǐ tài guò fèn le",
+          "english": "you've gone too far"
+        },
+        {
+          "id": "7201",
+          "chinese": "太平洋",
+          "pinyin": "tài píng yáng",
+          "english": "Pacific Ocean"
+        }
+      ],
+      "pinyin": "tài",
+      "english": "too"
+    },
+    {
+      "id": "han:婚",
+      "idx": "han:婚",
+      "simp": "婚",
+      "top5": [
+        {
+          "id": "6407",
+          "chinese": "未婚夫",
+          "pinyin": "wèi hūn fū",
+          "english": "fiancé (male)"
+        },
+        {
+          "id": "6408",
+          "chinese": "未婚妻",
+          "pinyin": "wèi hūn qī",
+          "english": "fiancée (female)"
+        },
+        {
+          "id": "8",
+          "chinese": "离婚",
+          "pinyin": "lí hūn",
+          "english": "divorce"
+        },
+        {
+          "id": "647",
+          "chinese": "婚礼",
+          "pinyin": "hūn lǐ",
+          "english": "wedding"
+        },
+        {
+          "id": "5440",
+          "chinese": "已订婚",
+          "pinyin": "yǐ dìng hūn",
+          "english": "engaged"
+        }
+      ],
+      "pinyin": "hūn",
+      "english": "married"
+    },
+    {
+      "id": "han:球",
+      "idx": "han:球",
+      "simp": "球",
+      "top5": [
+        {
+          "id": "1217",
+          "chinese": "发球",
+          "pinyin": "fā qiú",
+          "english": "serve (ball)"
+        },
+        {
+          "id": "7363",
+          "chinese": "地球",
+          "pinyin": "dì qiú",
+          "english": "earth"
+        },
+        {
+          "id": "77",
+          "chinese": "排球",
+          "pinyin": "pái qiú",
+          "english": "volleyball"
+        },
+        {
+          "id": "86",
+          "chinese": "网球",
+          "pinyin": "wǎng qiú",
+          "english": "tennis"
+        },
+        {
+          "id": "85",
+          "chinese": "球场",
+          "pinyin": "qiú chǎng",
+          "english": "sports ground"
+        }
+      ],
+      "pinyin": "qiú",
+      "english": "ball"
+    },
+    {
+      "id": "han:病",
+      "idx": "han:病",
+      "simp": "病",
+      "top5": [
+        {
+          "id": "1037",
+          "chinese": "病人",
+          "pinyin": "bìng rén",
+          "english": "patient"
+        },
+        {
+          "id": "1062",
+          "chinese": "看病",
+          "pinyin": "kàn bìng",
+          "english": "visit a doctor"
+        },
+        {
+          "id": "121",
+          "chinese": "毛病",
+          "pinyin": "máo bìng",
+          "english": "fault;defect"
+        },
+        {
+          "id": "3747",
+          "chinese": "性病",
+          "pinyin": "xìng bìng",
+          "english": "STD"
+        },
+        {
+          "id": "116",
+          "chinese": "病毒",
+          "pinyin": "bìng dú",
+          "english": "virus"
+        }
+      ],
+      "pinyin": "bìng",
+      "english": "illness"
+    },
+    {
+      "id": "han:言",
+      "idx": "han:言",
+      "simp": "言",
+      "top5": [
+        {
+          "id": "5738",
+          "chinese": "语言",
+          "pinyin": "yǔ yán",
+          "english": "language"
+        },
+        {
+          "id": "5201",
+          "chinese": "编程语言",
+          "pinyin": "biān chéng yǔ yán",
+          "english": "programming language"
+        },
+        {
+          "id": "4672",
+          "chinese": "语言障碍",
+          "pinyin": "yǔ yán zhàng ài",
+          "english": "language barrier"
+        },
+        {
+          "id": "16",
+          "chinese": "传言",
+          "pinyin": "chuán yán",
+          "english": "rumor"
+        },
+        {
+          "id": "8079",
+          "chinese": "留言",
+          "pinyin": "liú yán",
+          "english": "to leave a comment;message"
+        }
+      ],
+      "pinyin": "yán",
+      "english": "words"
+    },
+    {
+      "id": "han:之",
+      "idx": "han:之",
+      "simp": "之",
+      "top5": [
+        {
+          "id": "1008",
+          "chinese": "百分之",
+          "pinyin": "bǎi fēn zhī",
+          "english": "percent"
+        },
+        {
+          "id": "6762",
+          "chinese": "丝绸之路",
+          "pinyin": "sī chóu zhī lù",
+          "english": "Silk Road"
+        },
+        {
+          "id": "3433",
+          "chinese": "之一",
+          "pinyin": "zhī yī",
+          "english": "one of"
+        },
+        {
+          "id": "2205",
+          "chinese": "之间",
+          "pinyin": "zhī jiān",
+          "english": "between"
+        },
+        {
+          "id": "2066",
+          "chinese": "之前的",
+          "pinyin": "zhī qián de",
+          "english": "previous"
+        }
+      ],
+      "pinyin": "zhī",
+      "english": "modifier word"
+    },
+    {
+      "id": "han:保",
+      "idx": "han:保",
+      "simp": "保",
+      "top5": [
+        {
+          "id": "5",
+          "chinese": "保险",
+          "pinyin": "bǎo xiǎn",
+          "english": "insurance"
+        },
+        {
+          "id": "782",
+          "chinese": "保持",
+          "pinyin": "bǎo chí",
+          "english": "to keep;maintain;preserve"
+        },
+        {
+          "id": "3764",
+          "chinese": "医保",
+          "pinyin": "yī bǎo",
+          "english": "medical insurance"
+        },
+        {
+          "id": "526",
+          "chinese": "保证",
+          "pinyin": "bǎo zhèng",
+          "english": "guarantee;ensure"
+        },
+        {
+          "id": "783",
+          "chinese": "保存",
+          "pinyin": "bǎo cún",
+          "english": "to conserve;preserve;save"
+        }
+      ],
+      "pinyin": "bǎo",
+      "english": "protect"
+    },
+    {
+      "id": "han:放",
+      "idx": "han:放",
+      "simp": "放",
+      "top5": [
+        {
+          "id": "788",
+          "chinese": "放心",
+          "pinyin": "fàng xīn",
+          "english": "to feel relieved;reassured;at ease"
+        },
+        {
+          "id": "2785",
+          "chinese": "少放点盐",
+          "pinyin": "shǎo fàng diǎn yán",
+          "english": "Use less salt"
+        },
+        {
+          "id": "2217",
+          "chinese": "开放",
+          "pinyin": "kāi fàng",
+          "english": "open"
+        },
+        {
+          "id": "290",
+          "chinese": "播放",
+          "pinyin": "bō fàng",
+          "english": "to play; to broadcast"
+        },
+        {
+          "id": "6035",
+          "chinese": "放外音",
+          "pinyin": "fàng wài yīn",
+          "english": "to play audio through a speaker; to play sound aloud"
+        }
+      ],
+      "pinyin": "fàng",
+      "english": "to put"
+    },
+    {
+      "id": "han:教",
+      "idx": "han:教",
+      "simp": "教",
+      "top5": [
+        {
+          "id": "4366",
+          "chinese": "教室",
+          "pinyin": "jiào shì",
+          "english": "classroom"
+        },
+        {
+          "id": "2700",
+          "chinese": "教师",
+          "pinyin": "jiào shī",
+          "english": "teacher"
+        },
+        {
+          "id": "1247",
+          "chinese": "应试教育",
+          "pinyin": "yìng shì jiào yù",
+          "english": "exam-oriented education"
+        },
+        {
+          "id": "2560",
+          "chinese": "教授",
+          "pinyin": "jiào shòu",
+          "english": "professor"
+        },
+        {
+          "id": "1522",
+          "chinese": "宗教",
+          "pinyin": "zōng jiào",
+          "english": "religion"
+        }
+      ],
+      "pinyin": "jiào",
+      "english": "to teach"
+    },
+    {
+      "id": "han:油",
+      "idx": "han:油",
+      "simp": "油",
+      "top5": [
+        {
+          "id": "808",
+          "chinese": "奶油",
+          "pinyin": "nǎi yóu",
+          "english": "cream"
+        },
+        {
+          "id": "15",
+          "chinese": "黄油",
+          "pinyin": "huáng yóu",
+          "english": "butter"
+        },
+        {
+          "id": "5742",
+          "chinese": "油条",
+          "pinyin": "yóu tiáo",
+          "english": "fried dough stick"
+        },
+        {
+          "id": "5141",
+          "chinese": "石油",
+          "pinyin": "shí yóu",
+          "english": "petroleum;oil"
+        },
+        {
+          "id": "182",
+          "chinese": "牛油果",
+          "pinyin": "niú yóu guǒ",
+          "english": "avocado"
+        }
+      ],
+      "pinyin": "yóu",
+      "english": "oil"
+    },
+    {
+      "id": "han:法",
+      "idx": "han:法",
+      "simp": "法",
+      "top5": [
+        {
+          "id": "4301",
+          "chinese": "算法",
+          "pinyin": "suàn fǎ",
+          "english": "algorithm"
+        },
+        {
+          "id": "287",
+          "chinese": "看法",
+          "pinyin": "kàn fǎ",
+          "english": "opinion;view"
+        },
+        {
+          "id": "639",
+          "chinese": "合法",
+          "pinyin": "hé fǎ",
+          "english": "legal"
+        },
+        {
+          "id": "1402",
+          "chinese": "语法",
+          "pinyin": "yǔ fǎ",
+          "english": "grammar"
+        },
+        {
+          "id": "1226",
+          "chinese": "说法",
+          "pinyin": "shuō fǎ",
+          "english": "saying;statement;wording"
+        }
+      ],
+      "pinyin": "fǎ",
+      "english": "law"
+    },
+    {
+      "id": "han:员",
+      "idx": "han:员",
+      "simp": "员",
+      "top5": [
+        {
+          "id": "581",
+          "chinese": "程序员",
+          "pinyin": "chéng xù yuán",
+          "english": "programmer"
+        },
+        {
+          "id": "8901",
+          "chinese": "会员",
+          "pinyin": "huì yuán",
+          "english": "member"
+        },
+        {
+          "id": "2510",
+          "chinese": "党员",
+          "pinyin": "dǎng yuán",
+          "english": "party member"
+        },
+        {
+          "id": "1370",
+          "chinese": "裁员",
+          "pinyin": "cái yuán",
+          "english": "layoff"
+        },
+        {
+          "id": "6310",
+          "chinese": "销售员",
+          "pinyin": "xiāo shòu yuán",
+          "english": "salesperson"
+        }
+      ],
+      "pinyin": "yuán",
+      "english": "worker"
+    },
+    {
+      "id": "han:图",
+      "idx": "han:图",
+      "simp": "图",
+      "top5": [
+        {
+          "id": "5259",
+          "chinese": "高德地图",
+          "pinyin": "gāo dé dì tú",
+          "english": "Amap; Gaode Maps"
+        },
+        {
+          "id": "1535",
+          "chinese": "截图",
+          "pinyin": "jié tú",
+          "english": "screenshot"
+        },
+        {
+          "id": "7977",
+          "chinese": "试图",
+          "pinyin": "shì tú",
+          "english": "attempt"
+        },
+        {
+          "id": "4442",
+          "chinese": "西雅图",
+          "pinyin": "xī yǎ tú",
+          "english": "Seattle"
+        },
+        {
+          "id": "814",
+          "chinese": "心电图",
+          "pinyin": "xīn diàn tú",
+          "english": "electrocardiogram;ECG"
+        }
+      ],
+      "pinyin": "tú",
+      "english": "diagram;picture"
+    },
+    {
+      "id": "han:排",
+      "idx": "han:排",
+      "simp": "排",
+      "top5": [
+        {
+          "id": "1339",
+          "chinese": "排序",
+          "pinyin": "pái xù",
+          "english": "sort"
+        },
+        {
+          "id": "76",
+          "chinese": "排队",
+          "pinyin": "pái duì",
+          "english": "to line up;wait in line;queue"
+        },
+        {
+          "id": "77",
+          "chinese": "排球",
+          "pinyin": "pái qiú",
+          "english": "volleyball"
+        },
+        {
+          "id": "633",
+          "chinese": "安排",
+          "pinyin": "ān pái",
+          "english": "to arrange;plans"
+        },
+        {
+          "id": "81",
+          "chinese": "排骨",
+          "pinyin": "pái gǔ",
+          "english": "ribs; spare ribs (usually pork)"
+        }
+      ],
+      "pinyin": "pái",
+      "english": "row"
+    },
+    {
+      "id": "han:星",
+      "idx": "han:星",
+      "simp": "星",
+      "top5": [
+        {
+          "id": "660",
+          "chinese": "星期",
+          "pinyin": "xīng qī",
+          "english": "week"
+        },
+        {
+          "id": "4967",
+          "chinese": "星星",
+          "pinyin": "xīng xing",
+          "english": "star"
+        },
+        {
+          "id": "3511",
+          "chinese": "明星",
+          "pinyin": "míng xīng",
+          "english": "star;celebrity"
+        },
+        {
+          "id": "5046",
+          "chinese": "星巴克",
+          "pinyin": "xīng bā kè",
+          "english": "Starbucks"
+        },
+        {
+          "id": "3790",
+          "chinese": "派大星",
+          "pinyin": "pài dà xīng",
+          "english": "Patrick Star"
+        }
+      ],
+      "pinyin": "xīng",
+      "english": "star"
+    },
+    {
+      "id": "han:比",
+      "idx": "han:比",
+      "simp": "比",
+      "top5": [
+        {
+          "id": "524",
+          "chinese": "比如说",
+          "pinyin": "bǐ rú shuō",
+          "english": "for example"
+        },
+        {
+          "id": "3451",
+          "chinese": "性价比不好",
+          "pinyin": "xìng jià bǐ bù hǎo",
+          "english": "poor value for money"
+        },
+        {
+          "id": "4599",
+          "chinese": "比例",
+          "pinyin": "bǐ lì",
+          "english": "proportion"
+        },
+        {
+          "id": "2681",
+          "chinese": "比率",
+          "pinyin": "bǐ lǜ",
+          "english": "rate"
+        },
+        {
+          "id": "5796",
+          "chinese": "比赛",
+          "pinyin": "bǐ sài",
+          "english": "competition;match"
+        }
+      ],
+      "pinyin": "bǐ",
+      "english": "to compare"
+    },
+    {
+      "id": "han:毛",
+      "idx": "han:毛",
+      "simp": "毛",
+      "top5": [
+        {
+          "id": "272",
+          "chinese": "毛豆",
+          "pinyin": "máo dòu",
+          "english": "edamame"
+        },
+        {
+          "id": "5423",
+          "chinese": "毛泽东",
+          "pinyin": "máo zé dōng",
+          "english": "Mao Zedong"
+        },
+        {
+          "id": "121",
+          "chinese": "毛病",
+          "pinyin": "máo bìng",
+          "english": "fault;defect"
+        },
+        {
+          "id": "1636",
+          "chinese": "毛巾",
+          "pinyin": "máo jīn",
+          "english": "towel"
+        },
+        {
+          "id": "4007",
+          "chinese": "体毛",
+          "pinyin": "tǐ máo",
+          "english": "body hair"
+        }
+      ],
+      "pinyin": "máo",
+      "english": "hair"
+    },
+    {
+      "id": "han:量",
+      "idx": "han:量",
+      "simp": "量",
+      "top5": [
+        {
+          "id": "4935",
+          "chinese": "量词",
+          "pinyin": "liàng cí",
+          "english": "measure word"
+        },
+        {
+          "id": "847",
+          "chinese": "数量",
+          "pinyin": "shù liàng",
+          "english": "quantity;amount"
+        },
+        {
+          "id": "6932",
+          "chinese": "尽量",
+          "pinyin": "jǐn liàng",
+          "english": "try one's best;as much as possible"
+        },
+        {
+          "id": "128",
+          "chinese": "重量",
+          "pinyin": "zhòng liàng",
+          "english": "weight"
+        },
+        {
+          "id": "2113",
+          "chinese": "质量",
+          "pinyin": "zhì liàng",
+          "english": "quality"
+        }
+      ],
+      "pinyin": "liàng",
+      "english": "measure"
+    },
+    {
+      "id": "han:入",
+      "idx": "han:入",
+      "simp": "入",
+      "top5": [
+        {
+          "id": "1410",
+          "chinese": "入住",
+          "pinyin": "rù zhù",
+          "english": "check-in (hotel)"
+        },
+        {
+          "id": "504",
+          "chinese": "收入",
+          "pinyin": "shōu rù",
+          "english": "income"
+        },
+        {
+          "id": "1331",
+          "chinese": "输入",
+          "pinyin": "shū rù",
+          "english": "to input"
+        },
+        {
+          "id": "357",
+          "chinese": "深入",
+          "pinyin": "shēn rù",
+          "english": "thorough"
+        },
+        {
+          "id": "724",
+          "chinese": "投入",
+          "pinyin": "tóu rù",
+          "english": "invest in;to throw into"
+        }
+      ],
+      "pinyin": "rù",
+      "english": "enter"
+    },
+    {
+      "id": "han:其",
+      "idx": "han:其",
+      "simp": "其",
+      "top5": [
+        {
+          "id": "8110",
+          "chinese": "其中",
+          "pinyin": "qí zhōng",
+          "english": "among them;one of"
+        },
+        {
+          "id": "317",
+          "chinese": "其实",
+          "pinyin": "qí shí",
+          "english": "actually"
+        },
+        {
+          "id": "2745",
+          "chinese": "其本上",
+          "pinyin": "qí běn shàng",
+          "english": "basically"
+        },
+        {
+          "id": "1450",
+          "chinese": "尤其是",
+          "pinyin": "yóu qí shì",
+          "english": "especially"
+        },
+        {
+          "id": "1445",
+          "chinese": "其次",
+          "pinyin": "qí cì",
+          "english": "secondly"
+        }
+      ],
+      "pinyin": "qí",
+      "english": "its;his;her"
+    },
+    {
+      "id": "han:味",
+      "idx": "han:味",
+      "simp": "味",
+      "top5": [
+        {
+          "id": "235",
+          "chinese": "调味品",
+          "pinyin": "tiáo wèi pǐn",
+          "english": "seasoning"
+        },
+        {
+          "id": "1999",
+          "chinese": "原味",
+          "pinyin": "yuán wèi",
+          "english": "original flavor"
+        },
+        {
+          "id": "8193",
+          "chinese": "班味",
+          "pinyin": "bān wèi",
+          "english": "a worn-down, work-dominated air or appearance (slang)"
+        },
+        {
+          "id": "5045",
+          "chinese": "赛百味",
+          "pinyin": "sài bǎi wèi",
+          "english": "Subway"
+        },
+        {
+          "id": "2786",
+          "chinese": "味道怎么样",
+          "pinyin": "wèi dao zěn me yàng",
+          "english": "How does it taste?"
+        }
+      ],
+      "pinyin": "wèi",
+      "english": "flavor"
+    },
+    {
+      "id": "han:处",
+      "idx": "han:处",
+      "simp": "处",
+      "top5": [
+        {
+          "id": "315",
+          "chinese": "坏处",
+          "pinyin": "huài chu",
+          "english": "harm;trouble;disadvantage;con"
+        },
+        {
+          "id": "314",
+          "chinese": "好处",
+          "pinyin": "hǎo chu",
+          "english": "benefit;advantage;pro"
+        },
+        {
+          "id": "763",
+          "chinese": "到处",
+          "pinyin": "dào chù",
+          "english": "everywhere"
+        },
+        {
+          "id": "6296",
+          "chinese": "处理",
+          "pinyin": "chǔ lǐ",
+          "english": "to handle"
+        },
+        {
+          "id": "1575",
+          "chinese": "相处",
+          "pinyin": "xiāng chǔ",
+          "english": "get along"
+        }
+      ],
+      "pinyin": "chu",
+      "english": "place"
+    },
+    {
+      "id": "han:客",
+      "idx": "han:客",
+      "simp": "客",
+      "top5": [
+        {
+          "id": "2710",
+          "chinese": "顾客",
+          "pinyin": "gù kè",
+          "english": "customer"
+        },
+        {
+          "id": "2709",
+          "chinese": "游客",
+          "pinyin": "yóu kè",
+          "english": "tourist"
+        },
+        {
+          "id": "1523",
+          "chinese": "客舱",
+          "pinyin": "kè cāng",
+          "english": "(passenger) cabin"
+        },
+        {
+          "id": "837",
+          "chinese": "播客",
+          "pinyin": "bō kè",
+          "english": "podcast"
+        },
+        {
+          "id": "3943",
+          "chinese": "客观",
+          "pinyin": "kè guān",
+          "english": "objective;impartial"
+        }
+      ],
+      "pinyin": "kè",
+      "english": "guest"
+    },
+    {
+      "id": "han:神",
+      "idx": "han:神",
+      "simp": "神",
+      "top5": [
+        {
+          "id": "2608",
+          "chinese": "精神",
+          "pinyin": "jīng shén",
+          "english": "spirit"
+        },
+        {
+          "id": "370",
+          "chinese": "神秘",
+          "pinyin": "shén mì",
+          "english": "mysterious;mystery"
+        },
+        {
+          "id": "8349",
+          "chinese": "神话",
+          "pinyin": "shén huà",
+          "english": "mythology"
+        },
+        {
+          "id": "1305",
+          "chinese": "精神状态",
+          "pinyin": "jīng shén zhuàng tài",
+          "english": "mental state"
+        },
+        {
+          "id": "2771",
+          "chinese": "神奇的口感",
+          "pinyin": "shén qí de kǒu gǎn",
+          "english": "an amazing texture or mouthfeel"
+        }
+      ],
+      "pinyin": "shén",
+      "english": "deity"
+    },
+    {
+      "id": "han:食",
+      "idx": "han:食",
+      "simp": "食",
+      "top5": [
+        {
+          "id": "367",
+          "chinese": "零食",
+          "pinyin": "líng shí",
+          "english": "snacks"
+        },
+        {
+          "id": "2925",
+          "chinese": "挑食",
+          "pinyin": "tiāo shí",
+          "english": "picky eater"
+        },
+        {
+          "id": "5271",
+          "chinese": "食堂",
+          "pinyin": "shí táng",
+          "english": "cafeteria"
+        },
+        {
+          "id": "1016",
+          "chinese": "食物中毒",
+          "pinyin": "shí wù zhòng dú",
+          "english": "food poisoning"
+        },
+        {
+          "id": "7870",
+          "chinese": "食谱",
+          "pinyin": "shí pǔ",
+          "english": "recipe"
+        }
+      ],
+      "pinyin": "shí",
+      "english": "food"
+    },
+    {
+      "id": "han:么",
+      "idx": "han:么",
+      "simp": "么",
+      "top5": [
+        {
+          "id": "5244",
+          "chinese": "饿了么",
+          "pinyin": "è le me",
+          "english": "Ele.me (food-delivery service)"
+        },
+        {
+          "id": "4285",
+          "chinese": "什么意思呢",
+          "pinyin": "shén me yì si ne",
+          "english": "What does it mean?"
+        },
+        {
+          "id": "4021",
+          "chinese": "什么的",
+          "pinyin": "shén me de",
+          "english": "or anything like that"
+        },
+        {
+          "id": "2064",
+          "chinese": "叫什么",
+          "pinyin": "jiào shén me",
+          "english": "what is it called?"
+        },
+        {
+          "id": "4677",
+          "chinese": "这怎么读",
+          "pinyin": "zhè zěn me dú",
+          "english": "How do you read this?"
+        }
+      ],
+      "pinyin": "me",
+      "english": "question particle"
+    },
+    {
+      "id": "han:儿",
+      "idx": "han:儿",
+      "simp": "儿",
+      "top5": [
+        {
+          "id": "6338",
+          "chinese": "儿子",
+          "pinyin": "ér zi",
+          "english": "son"
+        },
+        {
+          "id": "6339",
+          "chinese": "女儿",
+          "pinyin": "nǚ ér",
+          "english": "daughter"
+        },
+        {
+          "id": "1798",
+          "chinese": "没事儿",
+          "pinyin": "méi shìr",
+          "english": "It's okay"
+        },
+        {
+          "id": "1700",
+          "chinese": "差点儿",
+          "pinyin": "chà diǎnr",
+          "english": "almost"
+        },
+        {
+          "id": "3811",
+          "chinese": "儿时",
+          "pinyin": "ér shí",
+          "english": "childhood"
+        }
+      ],
+      "pinyin": "ér",
+      "english": "Beijing r"
+    },
+    {
+      "id": "han:光",
+      "idx": "han:光",
+      "simp": "光",
+      "top5": [
+        {
+          "id": "1663",
+          "chinese": "欢迎光临",
+          "pinyin": "huān yíng guāng lín",
+          "english": "welcome;honored for your presence"
+        },
+        {
+          "id": "5140",
+          "chinese": "灯光",
+          "pinyin": "dēng guāng",
+          "english": "lighting"
+        },
+        {
+          "id": "9041",
+          "chinese": "光头",
+          "pinyin": "guāng tóu",
+          "english": "bald head; bald person"
+        },
+        {
+          "id": "2247",
+          "chinese": "灯光秀",
+          "pinyin": "dēng guāng xiù",
+          "english": "light show"
+        },
+        {
+          "id": "3173",
+          "chinese": "光棍节",
+          "pinyin": "guāng gùn jié",
+          "english": "Singles Day"
+        }
+      ],
+      "pinyin": "guāng",
+      "english": "light"
     }
   ]
 }
