@@ -2430,6 +2430,7 @@ export default function Home() {
               <ExampleResponses
                 key={progress.user?.id || "guest"}
                 clearPlayer={progress.clearPlayer}
+                renamePlayer={progress.renamePlayer}
                 ready={progress.ready}
                 attempts={progress.attempts}
                 characters={content.characters}

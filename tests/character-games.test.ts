@@ -62,26 +62,28 @@ test("fixed catalog has five distinct containing words with pinyin and English",
   }
 });
 test("completion depends on player, game and requested targets; mistakes do not complete", () => {
+  const entry = characterCatalog.find((row) => row.simp === "见")!;
+  const other = characterCatalog.find((row) => row.simp === "夹")!;
   const attempts = [
     record("a", " Alice ", "top-example", ["见面", "看见"]),
     record("b", "Bob", "examples", ["见识"]),
   ];
   const alice = playerResponses(attempts, "alice", "top-example");
   assert.equal(
-    characterComplete(characterCatalog[0], alice, "top-example", 1),
+    characterComplete(entry, alice, "top-example", 1),
     true,
   );
   assert.equal(
-    characterComplete(characterCatalog[0], alice, "top-example", 2),
+    characterComplete(entry, alice, "top-example", 2),
     false,
   );
   assert.equal(
-    characterComplete(characterCatalog[0], alice, "examples", 1),
+    characterComplete(entry, alice, "examples", 1),
     false,
   );
   assert.equal(
     characterComplete(
-      characterCatalog[0],
+      entry,
       playerResponses(attempts, "Bob", "examples"),
       "examples",
       1,
@@ -89,7 +91,7 @@ test("completion depends on player, game and requested targets; mistakes do not 
     true,
   );
   assert.equal(
-    characterComplete(characterCatalog[1], alice, "top-example", 1),
+    characterComplete(other, alice, "top-example", 1),
     false,
   );
 });

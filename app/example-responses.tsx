@@ -43,6 +43,7 @@ export default function ExampleResponses({
   characters,
   words,
   clearPlayer,
+  renamePlayer,
   ready,
 }: {
   attempts: Attempt[];
@@ -50,6 +51,7 @@ export default function ExampleResponses({
   words: Word[];
   ready: boolean;
   clearPlayer: (player: string, mode: CharacterGameMode | "both") => boolean;
+  renamePlayer: (player: string, nextName: string) => boolean;
 }) {
   const { t, language } = useLanguage();
   const [selectedCharacter, setSelectedCharacter] = useState(
@@ -61,6 +63,9 @@ export default function ExampleResponses({
   const [clearMode, setClearMode] = useState<CharacterGameMode | "both">(
     "both",
   );
+  const [renameFrom, setRenameFrom] = useState("");
+  const [renameTo, setRenameTo] = useState("");
+  const [renameMessage, setRenameMessage] = useState("");
   const [message, setMessage] = useState("");
   const responses = useMemo(
     () => gameResponses(attempts, characters),
@@ -110,6 +115,24 @@ export default function ExampleResponses({
       setClearName("");
     } else
       setMessage("Could not save. Please free up device storage and retry.");
+  }
+  function rename() {
+    const nextName = renameTo.normalize("NFKC").trim().replace(/\s+/g, " ");
+    if (!renameFrom || !nextName) return;
+    if (renamePlayer(renameFrom, nextName)) {
+      setRenameMessage(
+        t('Renamed "{from}" to "{to}".', {
+          from: renameFrom,
+          to: nextName,
+        }),
+      );
+      setRenameFrom("");
+      setRenameTo("");
+    } else {
+      setRenameMessage(
+        "Could not save. Please free up device storage and retry.",
+      );
+    }
   }
   return (
     <Localized>
@@ -253,6 +276,46 @@ export default function ExampleResponses({
             </ol>
           </details>
         )}
+      </section>
+      <section className="panel">
+        <h2>Rename a player</h2>
+        <p>
+          Update this name across all saved answers in both character games.
+        </p>
+        <div className="field-grid">
+          <label className="field">
+            <span>Current player name</span>
+            <select
+              aria-label="Current player name"
+              value={renameFrom}
+              onChange={(event) => setRenameFrom(event.target.value)}
+            >
+              <option value="">Choose a player</option>
+              {players.map((player) => (
+                <option key={player} value={player} translate="no">
+                  {player}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>New player name</span>
+            <input
+              aria-label="New player name"
+              maxLength={80}
+              value={renameTo}
+              onChange={(event) => setRenameTo(event.target.value)}
+            />
+          </label>
+        </div>
+        <button
+          className="primary"
+          disabled={!ready || !renameFrom || !renameTo.trim()}
+          onClick={rename}
+        >
+          Rename player
+        </button>
+        {renameMessage && <p role="status">{renameMessage}</p>}
       </section>
       <section className="panel">
         <h2>Clear a player’s answers</h2>

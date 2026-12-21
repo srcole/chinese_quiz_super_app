@@ -6,6 +6,7 @@ import { supabase } from "./supabase";
 import { Attempt, mergeAttempts } from "./study";
 import {
   clearPlayerGameAttempts,
+  renamePlayerGameAttempts,
   isClearedGameAttempt,
   type CharacterGameMode,
 } from "./character-games";
@@ -150,6 +151,16 @@ export function useProgress() {
     dirty.current = true;
     return persist(rows);
   }
+  function renamePlayer(player: string, nextName: string) {
+    const rows = renamePlayerGameAttempts(
+      current.current,
+      player,
+      nextName,
+      new Date().toISOString(),
+    );
+    dirty.current = true;
+    return persist(rows);
+  }
   function override(id: string) {
     const a = current.current.find((x) => x.id === id);
     if (a)
@@ -179,5 +190,6 @@ export function useProgress() {
     sync,
     importGuest,
     clearPlayer,
+    renamePlayer,
   };
 }

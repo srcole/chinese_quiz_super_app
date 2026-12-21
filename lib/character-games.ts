@@ -168,6 +168,32 @@ export function clearPlayerGameAttempts(
     };
   });
 }
+export function renamePlayerGameAttempts(
+  attempts: Attempt[],
+  previousName: string,
+  nextName: string,
+  at: string,
+) {
+  const previousKey = playerKey(previousName);
+  const name = nextName.normalize("NFKC").trim().replace(/\s+/g, " ");
+  const currentName = previousName
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/g, " ");
+  if (!previousKey || !name || currentName === name) return attempts;
+  return attempts.map((attempt) => {
+    const data = decodeGameAnswer(attempt);
+    if (!data || data.cleared || playerKey(data.player) !== previousKey)
+      return attempt;
+    return {
+      ...attempt,
+      updated_at: new Date(
+        Math.max(Date.parse(at), Date.parse(attempt.updated_at) + 1),
+      ).toISOString(),
+      answer: JSON.stringify({ ...data, player: name }),
+    };
+  });
+}
 export function responseGuesses(
   responses: GameResponse[],
   character: string,
