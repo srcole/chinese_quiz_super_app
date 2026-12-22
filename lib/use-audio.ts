@@ -53,7 +53,7 @@ export function useAudio() {
     setError("");
     if (!supported) {
       setError("Speech is unavailable in this browser.");
-      return;
+      return false;
     }
     const available = window.speechSynthesis
       .getVoices()
@@ -66,22 +66,22 @@ export function useAudio() {
       setError(
         "No Chinese voice is available. Enable a Mandarin text-to-speech voice in your device settings, then reload.",
       );
-      return;
+      return false;
     }
     const queue = items.filter((x) => x.text.trim());
-    if (!queue.length) return;
+    if (!queue.length) return false;
     const token = generation.current;
     setPlaying(true);
-    function next(index: number) {
-      if (generation.current !== token) return;
+    function next(index: number): boolean {
+      if (generation.current !== token) return false;
       if (pauseRef.current) {
         continuation.current = () => next(index);
-        return;
+        return false;
       }
       if (index >= queue.length) {
         setPlaying(false);
         setRow(-1);
-        return;
+        return false;
       }
       const item = queue[index];
       setRow(item.row);
@@ -104,12 +104,14 @@ export function useAudio() {
       };
       try {
         window.speechSynthesis.speak(u);
+        return true;
       } catch {
         stop();
         setError("Audio could not start. Tap play to retry.");
+        return false;
       }
     }
-    next(0);
+    return next(0);
   }
   function togglePause() {
     if (!playing) return;

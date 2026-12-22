@@ -139,6 +139,8 @@
   "Grammar category": "语法分类",
   "Grammar listening": "语法听力",
   "Grammar rule": "语法规则",
+  "{count} listen": "已听 {count} 次",
+  "{count} listens": "已听 {count} 次",
   "Group accuracy by": "正确率分组方式",
   "Group practice by": "练习次数分组方式",
   "Guess the most common database word for each character.": "猜出每个汉字最常见的示例词语。",

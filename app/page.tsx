@@ -1,5 +1,5 @@
 "use client";
-import { Localized } from "@/lib/i18n";
+import { LanguageSwitch, Localized, useLanguage } from "@/lib/i18n";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -30,6 +30,7 @@ import {
 import { choiceLabel, multipleChoices } from "@/lib/multiple-choice";
 import { usePreference } from "@/lib/use-preference";
 import { useAudio } from "@/lib/use-audio";
+import { useGrammarReviewListens } from "@/lib/use-grammar-review-listens";
 import TraditionalText from "./traditional-text";
 import ProgressPanel from "./progress-panel";
 import AnswerHistory from "./answer-history";
@@ -49,7 +50,6 @@ import { supabase } from "@/lib/supabase";
 import groundTruthData from "@/data/character-example-ground-truth.json";
 import CharacterGames from "./character-games";
 import { isCharacterGame } from "@/lib/character-games";
-import { LanguageSwitch } from "@/lib/i18n";
 const descriptions: Record<Mode, string> = {
   vocabulary: "Find the meaning, build your vocabulary.",
   idioms: "Discover the stories inside expressions.",
@@ -177,6 +177,7 @@ function WordDetails({
   );
 }
 export default function Home() {
+  const { t } = useLanguage();
   const [content, setContent] = useState<Content | null>(null),
     [loadError, setLoadError] = useState(""),
     [contentNote, setContentNote] = useState("");
@@ -237,6 +238,7 @@ export default function Home() {
   );
   const audio = useAudio(),
     progress = useProgress(),
+    grammarReviewListens = useGrammarReviewListens(progress.user?.id),
     input = useRef<HTMLInputElement>(null),
     activeRow = useRef<HTMLDivElement>(null);
   const promptHistory = usePromptHistory(progress.user?.id);
@@ -828,6 +830,14 @@ export default function Home() {
               .map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title}
+                  {review &&
+                    ` · ${
+                      grammarReviewListens.counts[r.id] === 1
+                        ? t("{count} listen", { count: 1 })
+                        : t("{count} listens", {
+                            count: grammarReviewListens.counts[r.id] || 0,
+                          })
+                    }`}
                 </option>
               ))}
           </select>
@@ -2281,21 +2291,30 @@ export default function Home() {
                           </span>
                           <button
                             className="primary"
-                            onClick={() =>
-                              audio.play(
-                                reviewMode === "grammar"
-                                  ? reviewRule!.exercises.map((e, row) => ({
+                            onClick={() => {
+                              if (reviewMode === "grammar") {
+                                if (
+                                  audio.play(
+                                    reviewRule!.exercises.map((e, row) => ({
                                       text: e.expected.chinese,
                                       row,
-                                    }))
-                                  : reviewWords.flatMap((w, row) => [
-                                      { text: w.chinese, row },
-                                      ...(reviewSentences && w.sentence
-                                        ? [{ text: w.sentence, row }]
-                                        : []),
-                                    ]),
-                              )
-                            }
+                                    })),
+                                  )
+                                )
+                                  grammarReviewListens.increment(
+                                    reviewRule!.id,
+                                  );
+                              } else {
+                                audio.play(
+                                  reviewWords.flatMap((w, row) => [
+                                    { text: w.chinese, row },
+                                    ...(reviewSentences && w.sentence
+                                      ? [{ text: w.sentence, row }]
+                                      : []),
+                                  ]),
+                                );
+                              }
+                            }}
                           >
                             ◖)) Listen to all{" "}
                             {reviewMode === "grammar"

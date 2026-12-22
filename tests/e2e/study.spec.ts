@@ -168,6 +168,43 @@ test("review modes show appropriate content and mobile layout stays in viewport"
     ),
   ).toBe(true);
 });
+test("grammar review counts full-rule listens in the rule selector", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: /Review/ }).click();
+  await page
+    .getByRole("button", { name: "Grammar listening", exact: true })
+    .click();
+  const rule = page.getByRole("combobox", { name: "Grammar rule" });
+  const first = rule.locator('option[value="grammar-001"]');
+  await expect(first).toContainText("0 listens");
+  await rule.selectOption("grammar-001");
+  await page.getByRole("button", { name: "Open review" }).click();
+
+  await page.getByRole("button", { name: "Listen to all examples" }).click();
+  await expect(first).toContainText("1 listen");
+  await page
+    .getByRole("button", { name: "Listen to example 1", exact: true })
+    .click();
+  await expect(first).toContainText("1 listen");
+  await page.getByRole("button", { name: "Listen to all examples" }).click();
+  await expect(first).toContainText("2 listens");
+
+  await rule.selectOption("grammar-002");
+  await expect(rule.locator('option[value="grammar-002"]')).toContainText(
+    "0 listens",
+  );
+  await page.reload();
+  await page.getByRole("button", { name: /Review/ }).click();
+  await page
+    .getByRole("button", { name: "Grammar listening", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("combobox", { name: "Grammar rule" })
+      .locator('option[value="grammar-001"]'),
+  ).toContainText("2 listens");
+});
 test("filters treat unknown movie ranks explicitly and presets restore configuration", async ({
   page,
 }) => {
