@@ -1,5 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
-import groundTruth from "../../data/character-example-ground-truth.json";
+import fs from "node:fs";
+const groundTruth = JSON.parse(
+  fs.readFileSync("data/character-example-ground-truth.json", "utf8"),
+);
 const first = groundTruth.characters[0];
 async function openGame(page: Page, name: string) {
   await page
@@ -21,10 +24,81 @@ async function guess(page: Page, word: string) {
     .click();
 }
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const spoken: string[] = [];
+    (window as unknown as { spoken: string[] }).spoken = spoken;
+    Object.defineProperty(window, "SpeechSynthesisUtterance", {
+      value: class {
+        text: string;
+        onend?: (event: Event) => void;
+        constructor(text: string) {
+          this.text = text;
+        }
+      },
+    });
+    Object.defineProperty(window, "speechSynthesis", {
+      value: {
+        getVoices: () => [
+          { voiceURI: "test", name: "Test Mandarin", lang: "zh-CN" },
+        ],
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        cancel: () => {},
+        pause: () => {},
+        resume: () => {},
+        speak: (utterance: SpeechSynthesisUtterance) => {
+          spoken.push(utterance.text);
+          setTimeout(
+            () => utterance.onend?.(new Event("end") as SpeechSynthesisEvent),
+            0,
+          );
+        },
+      },
+    });
+  });
   await page.goto("/");
   await expect(
     page.getByRole("button", { name: "Start practicing" }),
   ).toBeEnabled();
+});
+test("Enter submits top words, advances after reveal, and reads revealed words", async ({
+  page,
+}) => {
+  await openGame(page, "Hanzi's top words");
+  await page.getByLabel("Words to find").selectOption("2");
+  await start(page, "Keyboard player");
+  const input = page.getByLabel("Your guess", { exact: true });
+  await input.fill(first.top5[0].chinese);
+  await input.press("Enter");
+  await expect(page.getByText("1 guesses · 1 of 2 words found")).toBeVisible();
+  await input.fill(first.top5[1].chinese);
+  await input.press("Enter");
+  await expect(
+    page.getByText("Score: 2 guesses", { exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { spoken: string[] }).spoken),
+    )
+    .toEqual([first.top5[0].chinese, first.top5[1].chinese]);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".character-game-prompt")).toHaveText(
+    groundTruth.characters[1].simp,
+  );
+  await page.getByRole("button", { name: "Give up and show answers" }).click();
+  await expect(page.locator(".game-targets")).toContainText(
+    groundTruth.characters[1].top5[1].chinese,
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { spoken: string[] }).spoken),
+    )
+    .toEqual([
+      first.top5[0].chinese,
+      first.top5[1].chinese,
+      groundTruth.characters[1].top5[0].chinese,
+      groundTruth.characters[1].top5[1].chinese,
+    ]);
 });
 test("open examples use only the name, show other entries, and resume in fixed order", async ({
   page,

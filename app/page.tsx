@@ -196,6 +196,9 @@ export default function Home() {
   const [reviewMode, setReviewMode] = useState<ReviewMode>("history"),
     [reviewQuiz, setReviewQuiz] = useState<Mode>("vocabulary"),
     [reviewPriority, setReviewPriority] = useState(""),
+    [reviewCategoryPriorities, setReviewCategoryPriorities] = useState<
+      string[]
+    >([]),
     [character, setCharacter] = useState(""),
     [ruleId, setRuleId] = useState(""),
     [grammarCategory, setGrammarCategory] = useState(""),
@@ -495,6 +498,9 @@ export default function Home() {
                 ) || 0) < Math.max(1, filters.streak))
           );
         return (
+          (reviewMode !== "category" ||
+            !reviewCategoryPriorities.length ||
+            reviewCategoryPriorities.includes(w.priority)) &&
           (!filters.category_l1 || w.category_l1 === filters.category_l1) &&
           (!filters.category_l2 || w.category_l2 === filters.category_l2) &&
           (!filters.category_l3 || w.category_l3 === filters.category_l3)
@@ -506,6 +512,7 @@ export default function Home() {
       reviewMode,
       character,
       reviewPriority,
+      reviewCategoryPriorities,
       reviewQuiz,
       reviewStreakType,
       reviewIncorrectStreak,
@@ -1886,13 +1893,18 @@ export default function Home() {
                                   <div key={label}>
                                     <span>{label}</span>
                                     {label === "Common collocations" ? (
-                                      <ol className="collocations" lang="zh-Hans">
+                                      <ol
+                                        className="collocations"
+                                        lang="zh-Hans"
+                                      >
                                         {value
                                           .split(";")
                                           .map((item) => item.trim())
                                           .filter(Boolean)
                                           .map((item, index) => (
-                                            <li key={`${index}:${item}`}>{item}</li>
+                                            <li key={`${index}:${item}`}>
+                                              {item}
+                                            </li>
                                           ))}
                                       </ol>
                                     ) : (
@@ -2134,7 +2146,49 @@ export default function Home() {
                 ) : (
                   <>
                     <section className="panel setup">
-                      {reviewMode === "category" && categoryFields()}
+                      {reviewMode === "category" && (
+                        <>
+                          {categoryFields()}
+                          <fieldset className="pos">
+                            <legend>
+                              Priority levels{" "}
+                              <small>· none selected means all</small>
+                            </legend>
+                            {Array.from({ length: 10 }, (_, index) =>
+                              String(index + 1),
+                            ).map((priority) => (
+                              <label
+                                key={priority}
+                                className={
+                                  reviewCategoryPriorities.includes(priority)
+                                    ? "chip checked"
+                                    : "chip"
+                                }
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={reviewCategoryPriorities.includes(
+                                    priority,
+                                  )}
+                                  onChange={() => {
+                                    audio.stop();
+                                    setReviewCategoryPriorities((current) =>
+                                      current.includes(priority)
+                                        ? current.filter(
+                                            (value) => value !== priority,
+                                          )
+                                        : [...current, priority],
+                                    );
+                                    setReviewStarted(false);
+                                    setReviewLimit(50);
+                                  }}
+                                />
+                                {priority}
+                              </label>
+                            ))}
+                          </fieldset>
+                        </>
+                      )}
                       {reviewMode === "character" && (
                         <Field label="Chinese character">
                           <input

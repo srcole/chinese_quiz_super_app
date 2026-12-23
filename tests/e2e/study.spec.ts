@@ -205,6 +205,40 @@ test("grammar review counts full-rule listens in the rule selector", async ({
       .locator('option[value="grammar-001"]'),
   ).toContainText("2 listens");
 });
+test("category review filters by one or several priority levels", async ({
+  page,
+}) => {
+  const words = ["2", "5", "8"].map((priority, index) => ({
+    ...content.words[index],
+    id: `category-priority-${priority}`,
+    priority,
+    category_l1: "Test category",
+    category_l2: "Test subcategory",
+    category_l3: "Test topic",
+    part_of_speech: "noun",
+  }));
+  await page.route("**/content.json", (route) =>
+    route.fulfill({ json: { ...content, words } }),
+  );
+  await page.reload();
+  await page.getByRole("button", { name: /Review/ }).click();
+  await page.getByRole("button", { name: "By category", exact: true }).click();
+  await page
+    .getByRole("combobox", { name: "Category", exact: true })
+    .selectOption("Test category");
+  const levels = page.getByRole("group", { name: /Priority levels/ });
+  await levels.getByLabel("2", { exact: true }).check();
+  await levels.getByLabel("8", { exact: true }).check();
+  await expect(page.getByText("2 words", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Open review" }).click();
+  await expect(page.locator(".review-row")).toHaveCount(2);
+  await expect(page.locator(".review-row").first()).toContainText(words[0].chinese);
+  await expect(page.locator(".review-row").nth(1)).toContainText(words[2].chinese);
+  await levels.getByLabel("2", { exact: true }).uncheck();
+  await expect(page.getByText("1 words", { exact: true })).toBeVisible();
+  await levels.getByLabel("8", { exact: true }).uncheck();
+  await expect(page.getByText("3 words", { exact: true })).toBeVisible();
+});
 test("filters treat unknown movie ranks explicitly and presets restore configuration", async ({
   page,
 }) => {

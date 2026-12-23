@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt, Word } from "@/lib/study";
 import { modeNames } from "@/lib/study";
 import {
@@ -14,6 +14,7 @@ import {
   type GameAnswer,
 } from "@/lib/character-games";
 import { Localized, useLanguage } from "@/lib/i18n";
+import { useAudio } from "@/lib/use-audio";
 import { ExampleWord } from "./example-responses";
 
 type Props = {
@@ -35,6 +36,7 @@ export default function CharacterGames({
   clearPlayer,
 }: Props) {
   const { t } = useLanguage();
+  const audio = useAudio();
   const [player, setPlayer] = useState("");
   const [targetCount, setTargetCount] = useState(1);
   const [maxGuesses, setMaxGuesses] = useState(10);
@@ -107,6 +109,7 @@ export default function CharacterGames({
         )
     : [];
   function goNext() {
+    audio.stop();
     setActive(
       remaining.find((row) => !sessionSkipped.has(row.simp))?.simp || null,
     );
@@ -118,6 +121,7 @@ export default function CharacterGames({
   }
   function skipCharacter() {
     if (!entry || complete) return;
+    audio.stop();
     const nextSkipped = new Set(sessionSkipped);
     nextSkipped.add(entry.simp);
     setSessionSkipped(nextSkipped);
@@ -147,6 +151,7 @@ export default function CharacterGames({
       setError("Could not save. Please free up device storage and retry.");
       return;
     }
+    audio.stop();
     setActive(null);
     setAnswer("");
     setLastResult("");
@@ -222,6 +227,13 @@ export default function CharacterGames({
     );
     setAnswer("");
     setError("");
+    if (mode === "top-example" && done)
+      audio.play(
+        entry.top5.slice(0, targetCount).map((word, row) => ({
+          text: word.chinese,
+          row,
+        })),
+      );
   }
   function giveUp() {
     if (!entry || mode !== "top-example" || complete) return;
@@ -256,7 +268,35 @@ export default function CharacterGames({
     }
     setError("");
     setLastResult("You gave up. The remaining answers are shown below.");
+    audio.play(
+      entry.top5.slice(0, targetCount).map((word, row) => ({
+        text: word.chinese,
+        row,
+      })),
+    );
   }
+  useEffect(() => {
+    if (mode !== "top-example" || !entry || !complete) return;
+    const advance = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Enter" ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.repeat
+      )
+        return;
+      const target = event.target as HTMLElement;
+      if (
+        target.closest("button,input,select,textarea,summary,a") ||
+        target.isContentEditable
+      )
+        return;
+      event.preventDefault();
+      goNext();
+    };
+    window.addEventListener("keydown", advance);
+    return () => window.removeEventListener("keydown", advance);
+  });
   return (
     <Localized>
       {!entry ? (
@@ -472,11 +512,16 @@ export default function CharacterGames({
                   value={answer}
                   onChange={(event) => setAnswer(event.target.value)}
                   onKeyDown={(event) => {
+                    if (event.key !== "Enter") return;
+                    event.preventDefault();
                     if (
-                      event.key === "Enter" &&
-                      (event.nativeEvent.isComposing || event.keyCode === 229)
+                      event.nativeEvent.isComposing ||
+                      event.keyCode === 229 ||
+                      event.repeat
                     )
-                      event.preventDefault();
+                      return;
+                    if (ready && answer.trim())
+                      event.currentTarget.form?.requestSubmit();
                   }}
                 />
               </label>
@@ -498,6 +543,9 @@ export default function CharacterGames({
             </form>
           )}
           {error && <p role="alert">{error}</p>}
+          {mode === "top-example" && audio.error && (
+            <p role="alert">{audio.error}</p>
+          )}
           {lastResult && <p role="status">{lastResult}</p>}
           {mode === "examples" && complete && (
             <div className="example-feedback">
@@ -552,6 +600,22 @@ export default function CharacterGames({
                     : t("Score: {count} guesses", { count: guesses.length })
                   : t("Example saved")}
               </strong>
+              {mode === "top-example" && (
+                <button
+                  type="button"
+                  className="quiet"
+                  onClick={() =>
+                    audio.play(
+                      entry.top5.slice(0, targetCount).map((word, row) => ({
+                        text: word.chinese,
+                        row,
+                      })),
+                    )
+                  }
+                >
+                  ◖)) Replay top words
+                </button>
+              )}
               <button className="primary" onClick={goNext}>
                 {remaining.length ? "Next character →" : "Finish →"}
               </button>
