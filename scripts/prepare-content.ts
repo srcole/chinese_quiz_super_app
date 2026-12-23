@@ -23,6 +23,26 @@ export function loadContent(): Content {
     fs.readFileSync("data/grammar_content/grammar-exercises.json", "utf8"),
   );
   const rules: Rule[] = grammar.rules;
+  const reviewedCollocations = csv("data/collocations-reviewed.csv", "id");
+  const collocationsById = new Map(
+    reviewedCollocations.map((row) => [row.id, row]),
+  );
+  const baseWords = csv(process.env.VOCAB_CSV || "data/mmd_20260909.csv", "id");
+  const baseWordsById = new Map(baseWords.map((word) => [word.id, word]));
+  for (const row of reviewedCollocations) {
+    const word = baseWordsById.get(row.id);
+    const values = row.common_collocations?.split(";").map((value) => value.trim());
+    if (
+      !word ||
+      word.chinese !== row.chinese ||
+      word.part_of_speech === "sentence" ||
+      values?.length !== 3 ||
+      values.some((value) => !value || !value.includes(word.chinese)) ||
+      new Set(values).size !== 3
+    ) {
+      throw new Error(`Invalid reviewed collocations for word ${row.id}`);
+    }
+  }
   const ids = new Set<string>();
   for (const r of rules) {
     if (ids.has(r.id)) throw new Error(`Duplicate rule ${r.id}`);
@@ -39,8 +59,13 @@ export function loadContent(): Content {
     }
   }
   return {
-    words: csv(process.env.VOCAB_CSV || "data/mmd_20260909.csv", "id").map(
-      cleanWord,
+    words: baseWords.map((word) =>
+      cleanWord({
+        ...word,
+        common_collocations:
+          collocationsById.get(word.id)?.common_collocations ||
+          word.common_collocations,
+      }),
     ),
     characters: csv("data/trad_to_simp_char.csv", "idx"),
     rules,

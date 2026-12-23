@@ -673,6 +673,11 @@ summary::marker {
   font-size: 15px;
   margin-top: 4px;
 }
+.extra-fields .collocations {
+  margin: 4px 0 0;
+  padding-left: 22px;
+  font-size: 15px;
+}
 .pattern {
   background: #f0f3e9;
   border-radius: 7px;

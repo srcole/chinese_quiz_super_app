@@ -1874,7 +1874,10 @@ export default function Home() {
                                 ["Synonyms", q.word["synonym(s)"]],
                                 [
                                   "Common collocations",
-                                  q.word.common_collocations,
+                                  q.word.part_of_speech === "sentence" ||
+                                  q.mode === "sentences"
+                                    ? ""
+                                    : q.word.common_collocations,
                                 ],
                                 ["Measure word", q.word.measure_word],
                               ]
@@ -1882,7 +1885,19 @@ export default function Home() {
                                 .map(([label, value]) => (
                                   <div key={label}>
                                     <span>{label}</span>
-                                    <p>{value}</p>
+                                    {label === "Common collocations" ? (
+                                      <ol className="collocations" lang="zh-Hans">
+                                        {value
+                                          .split(";")
+                                          .map((item) => item.trim())
+                                          .filter(Boolean)
+                                          .map((item, index) => (
+                                            <li key={`${index}:${item}`}>{item}</li>
+                                          ))}
+                                      </ol>
+                                    ) : (
+                                      <p>{value}</p>
+                                    )}
                                   </div>
                                 ))}
                             </div>
