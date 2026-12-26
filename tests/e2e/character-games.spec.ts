@@ -123,18 +123,34 @@ test("open examples use only the name, show other entries, and resume in fixed o
   await expect(
     page.getByText("Example saved. There is no single correct answer."),
   ).toBeVisible();
+  await expect(page.locator(".character-game-prompt")).toHaveText(
+    groundTruth.characters[1].simp,
+  );
+  await expect(page.locator(".association-feedback")).toContainText(
+    first.top5[1].chinese,
+  );
+  await expect(page.getByLabel("Your example word")).toBeFocused();
+  const feedbackIsAbovePrompt = await page.evaluate(
+    () =>
+      document
+        .querySelector(".association-feedback")!
+        .compareDocumentPosition(
+          document.querySelector(".character-game-prompt")!,
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  expect(feedbackIsAbovePrompt).toBeTruthy();
   await page.getByRole("button", { name: "← Player setup" }).click();
   await start(page, "Alice");
   await page.getByLabel("Your example word").fill(first.top5[0].chinese);
   await page.getByRole("button", { name: "Save example →" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Other players entered" }),
-  ).toBeVisible();
+  await page
+    .locator(".association-feedback")
+    .getByText("Other players entered")
+    .click();
   await expect(page.locator(".other-player-examples")).toContainText("Bob");
   await expect(page.locator(".other-player-examples")).toContainText(
     first.top5[1].chinese,
   );
-  await page.getByRole("button", { name: "Next character →" }).click();
   await expect(page.locator(".character-game-prompt")).toHaveText(
     groundTruth.characters[1].simp,
   );
@@ -175,15 +191,30 @@ test("association prompt defaults on, uses a smaller word, and requires a differ
   );
   await page.getByLabel("Your example word").fill("夹子");
   await page.getByRole("button", { name: "Save example →" }).click();
-  await expect(page.getByText("Example saved", { exact: true })).toBeVisible();
+  await expect(page.locator(".association-feedback")).toContainText("夹子");
+  await expect(page.locator(".character-game-prompt")).toHaveText(
+    groundTruth.characters[1].simp,
+  );
   await page.getByRole("button", { name: "← Player setup" }).click();
   await option.uncheck();
   await start(page, "No prompt player");
   await expect(page.locator(".character-game-prompt-word")).toHaveCount(0);
+  await page.getByLabel("Your example word").fill(first.top5[1].chinese);
+  await page.getByRole("button", { name: "Save example →" }).click();
+  await expect(page.locator(".character-game-prompt")).toHaveText(
+    groundTruth.characters[1].simp,
+  );
 });
 test("ranked top-two persists misses, resumes, analyzes all guesses, and clears only that game", async ({
   page,
 }) => {
+  await openGame(page, "Hanzi to word association");
+  await start(page, "Alice");
+  await page.getByLabel("Your example word").fill(first.top5[0].chinese);
+  await page.getByRole("button", { name: "Save example →" }).click();
+  await expect(page.locator(".association-feedback")).toContainText(
+    first.top5[0].chinese,
+  );
   await openGame(page, "Hanzi's top words");
   await page.getByLabel("Words to find").selectOption("2");
   await start(page, "Alice");

@@ -29,6 +29,11 @@ type Props = {
   save: (attempt: Attempt) => boolean;
   clearPlayer: (player: string, mode: CharacterGameMode | "both") => boolean;
 };
+type AssociationFeedback = {
+  character: string;
+  word: string;
+  otherExamples: { id: string; player: string; word: string }[];
+};
 export default function CharacterGames({
   mode,
   attempts,
@@ -53,12 +58,15 @@ export default function CharacterGames({
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const [lastResult, setLastResult] = useState("");
+  const [associationFeedback, setAssociationFeedback] =
+    useState<AssociationFeedback | null>(null);
   const [showCharacterInfo, setShowCharacterInfo] = useState(false);
   const [showAssociationPrompt, setShowAssociationPrompt] = usePreference(
     "zili-association-prompt-word",
     true,
   );
   const input = useRef<HTMLInputElement>(null);
+  const feedbackRef = useRef<HTMLElement>(null);
   const responses = useMemo(
     () => playerResponses(attempts, player, mode, legacyCharacters),
     [attempts, player, mode, legacyCharacters],
@@ -147,6 +155,7 @@ export default function CharacterGames({
       )?.simp || null,
     );
     setAnswer("");
+    setAssociationFeedback(null);
     setLastResult("");
     setError("");
     setShowCharacterInfo(false);
@@ -170,6 +179,7 @@ export default function CharacterGames({
     audio.stop();
     setActive(null);
     setAnswer("");
+    setAssociationFeedback(null);
     setLastResult("");
     setError("");
   }
@@ -242,18 +252,37 @@ export default function CharacterGames({
       setError("Could not save. Please free up device storage and retry.");
       return;
     }
+    if (mode === "examples") {
+      setAssociationFeedback({
+        character: entry.simp,
+        word,
+        otherExamples,
+      });
+      setActive(
+        remaining.find(
+          (row) => row.simp !== entry.simp && !sessionSkipped.has(row.simp),
+        )?.simp || null,
+      );
+      setAnswer("");
+      setError("");
+      setLastResult("");
+      setShowCharacterInfo(false);
+      setTimeout(() => {
+        input.current?.focus({ preventScroll: true });
+        feedbackRef.current?.scrollIntoView({
+          block: "start",
+        });
+      }, 0);
+      return;
+    }
     setLastResult(
       forcedGiveUp
         ? "Guess limit reached. The remaining answers are shown below."
-        : mode === "examples"
-          ? "Example saved. There is no single correct answer."
-          : found.some((row) => row.chinese === word)
-            ? "You already found this word. This guess still counts."
-            : entry.top5
-                  .slice(0, targetCount)
-                  .some((row) => row.chinese === word)
-              ? "You found one of the target words!"
-              : "That is not one of the target words. Keep guessing.",
+        : found.some((row) => row.chinese === word)
+          ? "You already found this word. This guess still counts."
+          : entry.top5.slice(0, targetCount).some((row) => row.chinese === word)
+            ? "You found one of the target words!"
+            : "That is not one of the target words. Keep guessing.",
     );
     setAnswer("");
     setError("");
@@ -329,6 +358,42 @@ export default function CharacterGames({
   });
   return (
     <Localized>
+      {mode === "examples" && associationFeedback && (
+        <section
+          ref={feedbackRef}
+          className="association-feedback"
+          aria-live="polite"
+        >
+          <p role="status">Example saved. There is no single correct answer.</p>
+          <ExampleWord
+            word={associationFeedback.word}
+            character={associationFeedback.character}
+            vocabulary={vocabulary}
+          />
+          {associationFeedback.otherExamples.length ? (
+            <details className="other-player-examples">
+              <summary>
+                {t("Other players entered")} (
+                {associationFeedback.otherExamples.length})
+              </summary>
+              <ol className="example-response-list">
+                {associationFeedback.otherExamples.map((row) => (
+                  <li key={row.id}>
+                    <strong translate="no">{row.player}</strong>
+                    <ExampleWord
+                      word={row.word}
+                      character={associationFeedback.character}
+                      vocabulary={vocabulary}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : (
+            <p className="helper">No other responses for this character yet.</p>
+          )}
+        </section>
+      )}
       {!entry ? (
         <section className="panel character-game-setup">
           <h2>{modeNames[mode]}</h2>
@@ -344,6 +409,7 @@ export default function CharacterGames({
               event.preventDefault();
               if (player.trim() && ready) {
                 setSessionSkipped(new Set());
+                setAssociationFeedback(null);
                 setActive(remaining[0]?.simp || null);
               }
             }}
@@ -469,6 +535,7 @@ export default function CharacterGames({
               className="quiet"
               onClick={() => {
                 setActive(null);
+                setAssociationFeedback(null);
                 setLastResult("");
                 setError("");
               }}
@@ -613,36 +680,6 @@ export default function CharacterGames({
             <p role="alert">{audio.error}</p>
           )}
           {lastResult && <p role="status">{lastResult}</p>}
-          {mode === "examples" && complete && (
-            <div className="example-feedback">
-              <ExampleWord
-                word={cleanExample(guesses[0].word, entry.simp)}
-                character={entry.simp}
-                vocabulary={vocabulary}
-              />
-            </div>
-          )}
-          {mode === "examples" && complete && (
-            <section className="other-player-examples">
-              <h2>Other players entered</h2>
-              {otherExamples.length ? (
-                <ol className="example-response-list">
-                  {otherExamples.map((row) => (
-                    <li key={row.id}>
-                      <strong translate="no">{row.player}</strong>
-                      <ExampleWord
-                        word={row.word}
-                        character={entry.simp}
-                        vocabulary={vocabulary}
-                      />
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p>No other responses for this character yet.</p>
-              )}
-            </section>
-          )}
           {mode === "top-example" && guesses.length > 0 && (
             <div className="game-guess-history">
               <h3>Your guesses</h3>

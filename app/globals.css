@@ -1694,6 +1694,31 @@ summary::marker {
   max-width: 880px;
   margin-inline: auto;
 }
+.association-feedback {
+  max-width: 880px;
+  margin: 0 auto 16px;
+  padding: 14px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  scroll-margin-top: 18px;
+}
+.association-feedback > p:first-child {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.association-feedback .example-word-glyphs {
+  font-size: 26px;
+}
+.association-feedback .example-word-output p {
+  margin-bottom: 2px;
+}
+.association-feedback .other-player-examples {
+  margin: 6px 0 0;
+}
+.association-feedback .helper {
+  margin: 6px 0 0;
+}
 .character-game-play .character-game-prompt {
   font-size: clamp(76px, 14vw, 128px);
   line-height: 1.2;
