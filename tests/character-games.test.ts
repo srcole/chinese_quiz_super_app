@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  associationPromptWord,
   characterCatalog,
+  characterReading,
   characterComplete,
   clearPlayerGameAttempts,
   decodeGameAnswer,
@@ -61,6 +63,39 @@ test("fixed catalog has five distinct containing words with pinyin and English",
     );
   }
 });
+test("association prompt prefers a mid-frequency word and keeps its reading", () => {
+  const entry = characterCatalog[0];
+  const prompt = associationPromptWord(entry, [
+    {
+      id: "common",
+      chinese: "夹住",
+      pinyin: "jiā zhù",
+      english: "grip",
+      commonness: "2",
+      priority: "2",
+      part_of_speech: "verb",
+    },
+    {
+      id: "middle",
+      chinese: "文件夹",
+      pinyin: "wén jiàn jiā",
+      english: "folder",
+      commonness: "5",
+      priority: "4",
+      part_of_speech: "noun",
+    },
+  ]);
+  assert.equal(prompt.chinese, "文件夹");
+  assert.equal(characterReading(prompt, entry.simp), "jiā");
+  assert.equal(
+    characterReading(
+      { chinese: "夹克", pinyin: "jiá kè", english: "jacket" },
+      entry.simp,
+    ),
+    "jiá",
+  );
+  assert.equal(associationPromptWord(entry, []).chinese, entry.top5[3].chinese);
+});
 test("completion depends on player, game and requested targets; mistakes do not complete", () => {
   const entry = characterCatalog.find((row) => row.simp === "见")!;
   const other = characterCatalog.find((row) => row.simp === "夹")!;
@@ -69,18 +104,9 @@ test("completion depends on player, game and requested targets; mistakes do not 
     record("b", "Bob", "examples", ["见识"]),
   ];
   const alice = playerResponses(attempts, "alice", "top-example");
-  assert.equal(
-    characterComplete(entry, alice, "top-example", 1),
-    true,
-  );
-  assert.equal(
-    characterComplete(entry, alice, "top-example", 2),
-    false,
-  );
-  assert.equal(
-    characterComplete(entry, alice, "examples", 1),
-    false,
-  );
+  assert.equal(characterComplete(entry, alice, "top-example", 1), true);
+  assert.equal(characterComplete(entry, alice, "top-example", 2), false);
+  assert.equal(characterComplete(entry, alice, "examples", 1), false);
   assert.equal(
     characterComplete(
       entry,
@@ -90,10 +116,7 @@ test("completion depends on player, game and requested targets; mistakes do not 
     ),
     true,
   );
-  assert.equal(
-    characterComplete(other, alice, "top-example", 1),
-    false,
-  );
+  assert.equal(characterComplete(other, alice, "top-example", 1), false);
 });
 test("first/all analysis retains wrong guesses and counts words and distinct people", () => {
   const rows = gameResponses([

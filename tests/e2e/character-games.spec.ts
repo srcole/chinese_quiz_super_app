@@ -145,6 +145,42 @@ test("open examples use only the name, show other entries, and resume in fixed o
     groundTruth.characters[1].simp,
   );
 });
+test("association prompt defaults on, uses a smaller word, and requires a different matching reading", async ({
+  page,
+}) => {
+  await openGame(page, "Hanzi to word association");
+  const option = page.getByLabel("Show a mid-frequency prompt word");
+  await expect(option).toBeChecked();
+  await start(page, "Prompt player");
+  const prompt = page.locator(".character-game-prompt-word");
+  await expect(prompt).toHaveText("文件夹");
+  const ratio = await page.evaluate(() => {
+    const character = document.querySelector(".character-game-prompt")!;
+    const word = document.querySelector(".character-game-prompt-word")!;
+    return (
+      parseFloat(getComputedStyle(word).fontSize) /
+      parseFloat(getComputedStyle(character).fontSize)
+    );
+  });
+  expect(ratio).toBeCloseTo(0.25, 2);
+  await page.getByLabel("Your example word").fill("文件夹");
+  await page.getByRole("button", { name: "Save example →" }).click();
+  await expect(page.locator(".character-game-play [role=alert]")).toContainText(
+    "Give a different word from the prompt word.",
+  );
+  await page.getByLabel("Your example word").fill("夹克");
+  await page.getByRole("button", { name: "Save example →" }).click();
+  await expect(page.locator(".character-game-play [role=alert]")).toContainText(
+    "same pronunciation",
+  );
+  await page.getByLabel("Your example word").fill("夹子");
+  await page.getByRole("button", { name: "Save example →" }).click();
+  await expect(page.getByText("Example saved", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "← Player setup" }).click();
+  await option.uncheck();
+  await start(page, "No prompt player");
+  await expect(page.locator(".character-game-prompt-word")).toHaveCount(0);
+});
 test("ranked top-two persists misses, resumes, analyzes all guesses, and clears only that game", async ({
   page,
 }) => {

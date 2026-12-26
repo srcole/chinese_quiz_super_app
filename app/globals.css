@@ -1700,6 +1700,17 @@ summary::marker {
   text-align: center;
   margin: 24px 0;
 }
+.character-game-play .character-game-prompt.with-prompt-word {
+  margin-bottom: 4px;
+}
+.character-game-prompt-word {
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(19px, 3.5vw, 32px);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--green);
+  margin: 0 0 18px;
+}
 .character-game-play form {
   display: grid;
   gap: 16px;

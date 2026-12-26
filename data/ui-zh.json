@@ -566,5 +566,11 @@
   "Hide character pinyin and English": "隐藏汉字的拼音和英文释义",
   "Show character pinyin and English": "显示汉字的拼音和英文释义",
   "Other players entered": "其他玩家填写的词语",
-  "No other responses for this character yet.": "还没有其他玩家回答这个汉字。"
+  "No other responses for this character yet.": "还没有其他玩家回答这个汉字。",
+  "Show a mid-frequency prompt word": "显示一个不太常见也不太生僻的提示词",
+  "Imagine saying a prompt word aloud. Give a different word with the same character and pronunciation to show which character you mean. There is no correct-answer list.": "想象你口头说出提示词，对方却不确定其中是哪个汉字。请用另一个含有同一汉字、读音也相同的词来提示。这里没有固定答案。",
+  "What different word uses this character with the same pronunciation?": "哪个不同的词也含有这个汉字，而且读音相同？",
+  "In the prompt word: {reading}": "在提示词中的读音：{reading}",
+  "Give a different word from the prompt word.": "请举出一个与提示词不同的词。",
+  "Use a word where the character has the same pronunciation.": "请使用这个汉字读音相同的词。"
 }

@@ -4,17 +4,20 @@ import type { Attempt, Word } from "@/lib/study";
 import { modeNames } from "@/lib/study";
 import {
   characterCatalog,
+  characterReading,
   characterComplete,
   cleanExample,
   gameResponses,
   matchedTargets,
   playerKey,
   playerResponses,
+  associationPromptWord,
   type CharacterGameMode,
   type GameAnswer,
 } from "@/lib/character-games";
 import { Localized, useLanguage } from "@/lib/i18n";
 import { useAudio } from "@/lib/use-audio";
+import { usePreference } from "@/lib/use-preference";
 import { ExampleWord } from "./example-responses";
 
 type Props = {
@@ -51,6 +54,10 @@ export default function CharacterGames({
   const [error, setError] = useState("");
   const [lastResult, setLastResult] = useState("");
   const [showCharacterInfo, setShowCharacterInfo] = useState(false);
+  const [showAssociationPrompt, setShowAssociationPrompt] = usePreference(
+    "zili-association-prompt-word",
+    true,
+  );
   const input = useRef<HTMLInputElement>(null);
   const responses = useMemo(
     () => playerResponses(attempts, player, mode, legacyCharacters),
@@ -75,6 +82,15 @@ export default function CharacterGames({
     (entry) => !characterComplete(entry, responses, mode, targetCount),
   );
   const entry = characterCatalog.find((row) => row.simp === active);
+  const promptWord = useMemo(
+    () =>
+      mode === "examples" && entry && showAssociationPrompt
+        ? associationPromptWord(entry, words)
+        : null,
+    [mode, entry, showAssociationPrompt, words],
+  );
+  const promptReading =
+    promptWord && entry ? characterReading(promptWord, entry.simp) : null;
   const entryResponses = responses.filter((row) => row.character === active);
   const guesses = entryResponses.flatMap((row) => row.guesses);
   const found = entry ? matchedTargets(entry, guesses, targetCount) : [];
@@ -169,6 +185,20 @@ export default function CharacterGames({
     ) {
       setError("Enter a Chinese word containing the displayed character.");
       return;
+    }
+    if (promptWord && word === promptWord.chinese) {
+      setError("Give a different word from the prompt word.");
+      return;
+    }
+    if (promptWord && promptReading) {
+      const knownReadings = vocabulary
+        .filter((candidate) => candidate.chinese === word)
+        .map((candidate) => characterReading(candidate, entry.simp))
+        .filter(Boolean);
+      if (knownReadings.length && !knownReadings.includes(promptReading)) {
+        setError("Use a word where the character has the same pronunciation.");
+        return;
+      }
     }
     const now = new Date().toISOString();
     const previous = entryResponses.at(-1);
@@ -304,7 +334,9 @@ export default function CharacterGames({
           <h2>{modeNames[mode]}</h2>
           <p>
             {mode === "examples"
-              ? "Give a word you would use to explain which character you mean. For example: 看见的见 or 生日的生. There is no correct-answer list."
+              ? showAssociationPrompt
+                ? "Imagine saying a prompt word aloud. Give a different word with the same character and pronunciation to show which character you mean. There is no correct-answer list."
+                : "Give a word you would use to explain which character you mean. For example: 看见的见 or 生日的生. There is no correct-answer list."
               : "Guess the ranked word examples for each character. Your score is the number of guesses, including repeated guesses. Fewer is better."}
           </p>
           <form
@@ -382,6 +414,18 @@ export default function CharacterGames({
                 </select>
               </label>
             </div>
+            {mode === "examples" && (
+              <label className="check-field">
+                <input
+                  type="checkbox"
+                  checked={showAssociationPrompt}
+                  onChange={(event) =>
+                    setShowAssociationPrompt(event.target.checked)
+                  }
+                />
+                Show a mid-frequency prompt word
+              </label>
+            )}
             <p>
               {t(
                 "{count} characters in a fixed order. Answered characters are skipped for this player.",
@@ -439,9 +483,22 @@ export default function CharacterGames({
               total: characterCatalog.length,
             })}
           </p>
-          <h1 className="character-game-prompt" lang="zh-Hans" translate="no">
+          <h1
+            className={`character-game-prompt${promptWord ? " with-prompt-word" : ""}`}
+            lang="zh-Hans"
+            translate="no"
+          >
             {entry.simp}
           </h1>
+          {promptWord && (
+            <p
+              className="character-game-prompt-word"
+              lang="zh-Hans"
+              translate="no"
+            >
+              {promptWord.chinese}
+            </p>
+          )}
           <button
             type="button"
             className="quiet character-info-toggle"
@@ -454,12 +511,21 @@ export default function CharacterGames({
           {showCharacterInfo && (
             <div className="character-prompt-info" aria-live="polite">
               <span translate="no">{entry.pinyin}</span>
+              {promptReading && (
+                <span>
+                  {t("In the prompt word: {reading}", {
+                    reading: promptReading,
+                  })}
+                </span>
+              )}
               <span translate="no">{entry.english}</span>
             </div>
           )}
           <p>
             {mode === "examples"
-              ? "What word would you use to explain this character?"
+              ? promptWord
+                ? "What different word uses this character with the same pronunciation?"
+                : "What word would you use to explain this character?"
               : t("Find the top {count} word examples.", {
                   count: targetCount,
                 })}

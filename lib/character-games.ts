@@ -4,6 +4,74 @@ import type { Attempt, Word } from "./study";
 export type CharacterGameMode = "examples" | "top-example";
 export type RankedCharacter = (typeof catalog.characters)[number];
 export const characterCatalog = catalog.characters;
+type PromptWord = { chinese: string; pinyin: string; english: string };
+
+export function characterReading(word: Word | PromptWord, character: string) {
+  const characters = Array.from(word.chinese);
+  const syllables = word.pinyin.trim().split(/\s+/);
+  const index = characters.indexOf(character);
+  if (
+    index < 0 ||
+    characters.lastIndexOf(character) !== index ||
+    characters.length !== syllables.length
+  )
+    return null;
+  return syllables[index].normalize("NFC").toLowerCase();
+}
+
+export function associationPromptWord(
+  entry: RankedCharacter,
+  words: Word[],
+): Word | PromptWord {
+  const readings = new Set(
+    entry.pinyin
+      .split("/")
+      .map((reading) => reading.trim().normalize("NFC").toLowerCase()),
+  );
+  const ranked = new Map(
+    entry.top5.map((word, index) => [word.chinese, index]),
+  );
+  const candidates = words.filter((word) => {
+    const commonness = Number(word.commonness);
+    return (
+      commonness >= 4 &&
+      commonness <= 6 &&
+      ["noun", "verb", "adjective", "adverb", "phrase"].includes(
+        word.part_of_speech,
+      ) &&
+      word.is_adult !== "1" &&
+      word.is_slang !== "1" &&
+      /^[\p{Script=Han}]{2,4}$/u.test(word.chinese) &&
+      readings.has(characterReading(word, entry.simp) || "")
+    );
+  });
+  if (candidates.length) {
+    const score = (word: Word) => {
+      const rank = ranked.get(word.chinese);
+      return (
+        Math.abs(Number(word.commonness) - 5) * 10 +
+        (rank === 2 ? 0 : rank === 3 ? 1 : rank === 4 ? 2 : 4) +
+        (Array.from(word.chinese).length === 4 ? 2 : 0) +
+        Math.abs((Number(word.priority) || 5) - 5) / 10
+      );
+    };
+    return [...candidates].sort(
+      (a, b) => score(a) - score(b) || a.id.localeCompare(b.id),
+    )[0];
+  }
+  const fallback = [
+    entry.top5[3],
+    entry.top5[2],
+    entry.top5[4],
+    entry.top5[1],
+    entry.top5[0],
+  ];
+  return (
+    fallback.find((word) =>
+      readings.has(characterReading(word, entry.simp) || ""),
+    ) || fallback[0]
+  );
+}
 export type GameGuess = { word: string; at: string };
 export type GameAnswer = {
   kind: "character-game";
