@@ -16,7 +16,7 @@ export function wordFeedbackSpeech(
 ): string[] {
   return [
     ...(!correct && mode !== "sentences" ? [word.chinese] : []),
-    ...(readCollocations ? quizCollocations(word, mode) : []),
     word.sentence,
+    ...(readCollocations ? quizCollocations(word, mode) : []),
   ].filter(Boolean);
 }

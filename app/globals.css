@@ -670,7 +670,7 @@ summary::marker {
 .feedback-collocations {
   border-left: 2px solid #d4dcc8;
   padding: 8px 0 8px 18px;
-  margin: 20px 0 0;
+  margin: 10px 0 20px;
 }
 .feedback-collocations span {
   color: #7d8775;
@@ -682,9 +682,6 @@ summary::marker {
   font:
     17px "Noto Serif SC",
     serif;
-}
-.feedback-collocations + .example {
-  margin-top: 0;
 }
 .components {
   font-size: 13px;

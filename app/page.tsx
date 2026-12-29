@@ -138,6 +138,7 @@ function WordDetails({
   idiom?: boolean;
   collocations?: string[];
 }) {
+  const componentParts = w.component_explanation?.split("→")[0].trim();
   return (
     <Localized>
       <>
@@ -149,8 +150,8 @@ function WordDetails({
         </div>
         <p className="pinyin">{w.pinyin}</p>
         <p className="meaning">{w.english}</p>
-        {feedback && w.component_explanation && (
-          <p className="components">{w.component_explanation}</p>
+        {feedback && componentParts && componentParts !== "-" && (
+          <p className="components">{componentParts}</p>
         )}
         {feedback && idiom && (
           <div className="literal-breakdown">
@@ -163,6 +164,13 @@ function WordDetails({
         )}
         {!compact && (
           <>
+            {w.sentence && (
+              <div className="example">
+                <p lang="zh-Hans">{w.sentence}</p>
+                <p className="pinyin">{w.sentence_pinyin}</p>
+                <p>{w.sentence_english}</p>
+              </div>
+            )}
             {collocations.length > 0 && (
               <div className="feedback-collocations">
                 <span>Common collocations</span>
@@ -171,13 +179,6 @@ function WordDetails({
                     <li key={`${index}:${item}`}>{item}</li>
                   ))}
                 </ol>
-              </div>
-            )}
-            {w.sentence && (
-              <div className="example">
-                <p lang="zh-Hans">{w.sentence}</p>
-                <p className="pinyin">{w.sentence_pinyin}</p>
-                <p>{w.sentence_english}</p>
               </div>
             )}
             {!feedback && w.component_explanation && (
@@ -1416,7 +1417,7 @@ export default function Home() {
                               setReadCollocations(e.target.checked)
                             }
                           />
-                          Read common collocations before the example sentence
+                          Read common collocations after the example sentence
                         </label>
                       )}
                       <details className="preset-details">

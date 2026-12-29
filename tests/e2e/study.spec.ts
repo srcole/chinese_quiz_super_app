@@ -89,7 +89,7 @@ test("all six quiz modes submit, override, and preserve history", async ({
   await expect(page.locator(".stat-grid strong").first()).toHaveText("1");
   await expect(page.locator(".stat-grid strong").nth(1)).toHaveText("100%");
 });
-test("dictionary tones grade correctly and read visible collocations before the sentence", async ({
+test("dictionary tones grade correctly and read visible collocations after the sentence", async ({
   page,
 }) => {
   await page
@@ -98,7 +98,7 @@ test("dictionary tones grade correctly and read visible collocations before the 
     .click();
   await page.getByLabel("Questions", { exact: true }).fill("1");
   await expect(
-    page.getByLabel("Read common collocations before the example sentence"),
+    page.getByLabel("Read common collocations after the example sentence"),
   ).toBeChecked();
   await page.getByRole("button", { name: "Start practicing" }).click();
   const chinese = await page.locator(".question h1").innerText();
@@ -120,22 +120,22 @@ test("dictionary tones grade correctly and read visible collocations before the 
     collocations,
   );
   if (word.sentence && word.sentence !== "-") {
-    const aboveSentence = await page.evaluate(() => {
+    const belowSentence = await page.evaluate(() => {
       const collocations = document.querySelector(".feedback-collocations");
       const sentence = document.querySelector(".feedback .example");
       return (
         !!collocations &&
         !!sentence &&
-        collocations.getBoundingClientRect().top <
+        collocations.getBoundingClientRect().top >
           sentence.getBoundingClientRect().top
       );
     });
-    expect(aboveSentence).toBe(true);
+    expect(belowSentence).toBe(true);
   }
   const expected = [
     chinese,
-    ...collocations,
     ...(word.sentence && word.sentence !== "-" ? [word.sentence] : []),
+    ...collocations,
   ];
   await expect
     .poll(async () =>
@@ -785,7 +785,7 @@ test("feedback places a larger breakdown immediately after the meaning", async (
           {
             ...content.words[0],
             part_of_speech: "noun",
-            component_explanation: "房 (house) + 贷 (loan)",
+            component_explanation: "房 (house) + 贷 (loan) → mortgage",
             literal_translation: "",
             literal_translation_complete: "house loan",
           },

@@ -9,17 +9,17 @@ const word = {
   sentence: "他正在偿还房贷。",
 };
 
-test("quiz feedback reads each visible collocation before the sentence", () => {
+test("quiz feedback reads the sentence before each visible collocation", () => {
   const collocations = quizCollocations(word, "vocabulary");
   assert.deepEqual(collocations, ["申请房贷", "偿还房贷", "房贷利率"]);
   assert.deepEqual(wordFeedbackSpeech(word, "vocabulary", true, true), [
-    ...collocations,
     word.sentence,
+    ...collocations,
   ]);
   assert.deepEqual(wordFeedbackSpeech(word, "vocabulary", false, true), [
     word.chinese,
-    ...collocations,
     word.sentence,
+    ...collocations,
   ]);
 });
 
