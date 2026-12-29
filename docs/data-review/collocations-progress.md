@@ -1,23 +1,23 @@
-# Collocations work in progress
+# Collocations review and Supabase import
 
-## Scope and current state
+## Scope and checkpoint
 
-The canonical vocabulary file is `data/mmd_20260909.csv` and contains 9,199 records. Of these, 8,077 have a part of speech other than `sentence`; the other 1,122 are excluded. The live Supabase database was read on 2026-12-22 and also had 9,199 active `word` records.
+The target is every active vocabulary **word with shared priority 1–5**, excluding entries marked `phrase`, `idiom`, or `sentence` and 20 source records that are typos, labels, or phrases despite their part-of-speech labels. Proper nouns remain in scope. The canonical source is `data/mmd_20260909.csv`; personal priority overrides do not change this shared-content target.
 
-The reviewed overlay is `data/collocations-reviewed.csv`. IDs 1–180 currently have exactly three collocations each. **7,897 eligible entries still need review.** The original CSV's `common_collocations` values are mostly blank; its populated values generally contain only one or two examples. The overlay takes precedence over those values when bundled content is built.
+On 2026-12-28, live Supabase had 9,199 active `word` records. Of those, 338 had a nonempty `common_collocations` value. The priority 1–5 target had 3,587 records: 273 had a value, 3,314 were blank, and none had three semicolon-separated collocations. Live Supabase has not received the three-item reviewed overlay.
 
-The app now shows the collocations as a numbered list in word feedback, under 常用搭配 in Chinese, and omits the field for sentence entries and sentence questions. The `study_content.payload` JSON already supports this key; no database schema migration is required.
+The reviewed overlay is `data/collocations-reviewed.csv`. It now holds **3,601** three-item entries, including **all 3,567 eligible priority 1–5 words**. Coverage by priority is 434/434, 914/914, 910/910, 797/797, and 512/512. There are no eligible words pending. The extra 34 reviewed rows outside this scope remain in the overlay for the app but are omitted from the final SQL.
 
-## How to resume
+The 20 excluded IDs are listed with reasons in `scripts/collocations.py` (`TARGET_EXCLUDED_IDS`). Examples include ID 2745 `其本上` (a typo for `基本上`), ID 5247 `行 (表格)` (a disambiguation label), and ID 9304 `见鬼了` (an interjection phrase). They are intentionally absent from the SQL. The source also has invisible characters in ID 238 (`哈密​​瓜`) and mixed script in ID 383 (`內裤`); the overlay matches their source spellings.
 
-1. Run `python3 scripts/collocations.py status` for counts.
-2. Run `python3 scripts/collocations.py pending > /tmp/collocations-pending.csv` for the next entries. Work in source ID order so the stopping point is obvious.
-3. Add rows to `data/collocations-reviewed.csv` with `id,chinese,common_collocations`. Separate exactly three distinct Chinese collocations with semicolons. Each should include the full headword. Check them for natural usage and the supplied English sense; do not use generic templates merely to reach three.
-4. Run `python3 scripts/collocations.py sql` to regenerate `supabase/migrations/20261222_reviewed_collocations.sql`. This SQL updates only `payload.common_collocations` for matching active word IDs and headwords. It is safe to rerun, and it does not affect sentence rows, answers, or progress.
-5. Run `npm run content:prepare` and `npm run typecheck`. The content preparation step also validates the overlay and updates the bundled fallback `public/content.json` (which is ignored by Git).
+The app overlays this CSV on the source when building `public/content.json`. It shows collocations as a numbered list in word feedback and omits them from sentence questions. The `study_content.payload` JSON already supports this field, so no schema change is needed.
 
-The SQL migration is **partial until all 8,077 eligible entries are reviewed**. The user requested one SQL command for the full database; give them the final generated SQL only once coverage is complete. Do not claim full coverage or run the partial migration as a complete solution.
+## Supabase import
+
+Run the complete `supabase/migrations/20261229_priority_1_to_5_word_collocations.sql` file in the Supabase SQL Editor. It requires 3,567 matching active records by ID, Chinese spelling, priority, and part of speech. A mismatch aborts the transaction without applying a partial import. It then updates only `payload.common_collocations` (and `updated_at`) and reports the number of words with the expected values. The query is safe to rerun. No schema change is needed.
+
+Regenerate the file after any CSV change with `python3 scripts/collocations.py target-sql`. The older `sql` command rewrites a partial 2026-12-22 migration and is not the complete priority 1–5 update.
 
 ## Quality note
 
-No AI API key or external reviewed collocation source is available. The first 180 entries were composed during this task using the headword, gloss, source examples, and Chinese usage knowledge. They do not use the external dictionary that was briefly downloaded for a coverage check; that download and all temporary candidate files were deleted on 2026-12-23. The 180 entries have been structurally checked by the script but have not been independently checked against a corpus. The remaining 7,897 entries require the same editorial work or a trustworthy source.
+No AI API key or external reviewed collocation source was used. The entries were composed from the headword, gloss, source examples, and Chinese usage knowledge. They passed structural validation and the app content build, but have no independent corpus review. The earlier 180 entries did not use the external dictionary that was briefly downloaded and deleted on 2026-12-23.

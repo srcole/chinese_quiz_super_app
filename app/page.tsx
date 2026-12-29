@@ -30,6 +30,7 @@ import {
 import { choiceLabel, multipleChoices } from "@/lib/multiple-choice";
 import { usePreference } from "@/lib/use-preference";
 import { useAudio } from "@/lib/use-audio";
+import { quizCollocations, wordFeedbackSpeech } from "@/lib/quiz-collocations";
 import { useGrammarReviewListens } from "@/lib/use-grammar-review-listens";
 import TraditionalText from "./traditional-text";
 import ProgressPanel from "./progress-panel";
@@ -129,11 +130,13 @@ function WordDetails({
   compact = false,
   feedback = false,
   idiom = false,
+  collocations = [],
 }: {
   w: Word;
   compact?: boolean;
   feedback?: boolean;
   idiom?: boolean;
+  collocations?: string[];
 }) {
   return (
     <Localized>
@@ -160,6 +163,16 @@ function WordDetails({
         )}
         {!compact && (
           <>
+            {collocations.length > 0 && (
+              <div className="feedback-collocations">
+                <span>Common collocations</span>
+                <ol lang="zh-Hans">
+                  {collocations.map((item, index) => (
+                    <li key={`${index}:${item}`}>{item}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
             {w.sentence && (
               <div className="example">
                 <p lang="zh-Hans">{w.sentence}</p>
@@ -214,6 +227,10 @@ export default function Home() {
     [email, setEmail] = useState(""),
     [authMessage, setAuthMessage] = useState(""),
     [autoAudio, setAutoAudio] = usePreference("zili-auto-audio", true),
+    [readCollocations, setReadCollocations] = usePreference(
+      "zili-read-quiz-collocations",
+      true,
+    ),
     [presets, setPresets] = useState<Preset[]>([]),
     [presetName, setPresetName] = useState(""),
     [notice, setNotice] = useState("");
@@ -618,9 +635,12 @@ export default function Home() {
               .chinese || "",
         ),
       ];
-    if (question.mode === "sentences" || correct)
-      return [question.word!.sentence].filter(Boolean);
-    return [question.word!.chinese, question.word!.sentence].filter(Boolean);
+    return wordFeedbackSpeech(
+      question.word!,
+      question.mode,
+      correct,
+      readCollocations,
+    );
   }
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -1387,6 +1407,18 @@ export default function Home() {
                           </>
                         )}
                       </details>
+                      {["vocabulary", "idioms", "tones"].includes(mode) && (
+                        <label className="check-field">
+                          <input
+                            type="checkbox"
+                            checked={readCollocations}
+                            onChange={(e) =>
+                              setReadCollocations(e.target.checked)
+                            }
+                          />
+                          Read common collocations before the example sentence
+                        </label>
+                      )}
                       <details className="preset-details">
                         <summary>Saved study setups</summary>
                         <div className="inline">
@@ -1850,6 +1882,7 @@ export default function Home() {
                               w={q.word}
                               feedback
                               idiom={q.mode === "idioms"}
+                              collocations={quizCollocations(q.word, q.mode)}
                             />
                           </div>
                           <div className="feedback-extras">
@@ -1879,37 +1912,13 @@ export default function Home() {
                             <div className="extra-fields">
                               {[
                                 ["Synonyms", q.word["synonym(s)"]],
-                                [
-                                  "Common collocations",
-                                  q.word.part_of_speech === "sentence" ||
-                                  q.mode === "sentences"
-                                    ? ""
-                                    : q.word.common_collocations,
-                                ],
                                 ["Measure word", q.word.measure_word],
                               ]
                                 .filter(([, v]) => v)
                                 .map(([label, value]) => (
                                   <div key={label}>
                                     <span>{label}</span>
-                                    {label === "Common collocations" ? (
-                                      <ol
-                                        className="collocations"
-                                        lang="zh-Hans"
-                                      >
-                                        {value
-                                          .split(";")
-                                          .map((item) => item.trim())
-                                          .filter(Boolean)
-                                          .map((item, index) => (
-                                            <li key={`${index}:${item}`}>
-                                              {item}
-                                            </li>
-                                          ))}
-                                      </ol>
-                                    ) : (
-                                      <p>{value}</p>
-                                    )}
+                                    <p>{value}</p>
                                   </div>
                                 ))}
                             </div>

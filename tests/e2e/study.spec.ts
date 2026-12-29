@@ -89,7 +89,7 @@ test("all six quiz modes submit, override, and preserve history", async ({
   await expect(page.locator(".stat-grid strong").first()).toHaveText("1");
   await expect(page.locator(".stat-grid strong").nth(1)).toHaveText("100%");
 });
-test("dictionary tones grade correctly and correct feedback reads only the sentence", async ({
+test("dictionary tones grade correctly and read visible collocations before the sentence", async ({
   page,
 }) => {
   await page
@@ -97,11 +97,18 @@ test("dictionary tones grade correctly and correct feedback reads only the sente
     .filter({ has: page.getByRole("heading", { name: "Tones", exact: true }) })
     .click();
   await page.getByLabel("Questions", { exact: true }).fill("1");
+  await expect(
+    page.getByLabel("Read common collocations before the example sentence"),
+  ).toBeChecked();
   await page.getByRole("button", { name: "Start practicing" }).click();
   const chinese = await page.locator(".question h1").innerText();
   const word = content.words.find(
     (w: { chinese: string }) => w.chinese === chinese,
   );
+  const collocations = (word.common_collocations || "")
+    .split(";")
+    .map((item: string) => item.trim())
+    .filter(Boolean);
   await page
     .getByLabel("Tone numbers")
     .fill(word.tone_pattern.replaceAll("-", ""));
@@ -109,14 +116,50 @@ test("dictionary tones grade correctly and correct feedback reads only the sente
   await expect(
     page.getByRole("heading", { name: "✓ You got it" }),
   ).toBeVisible();
+  await expect(page.locator(".feedback-collocations li")).toHaveText(
+    collocations,
+  );
+  if (word.sentence && word.sentence !== "-") {
+    const aboveSentence = await page.evaluate(() => {
+      const collocations = document.querySelector(".feedback-collocations");
+      const sentence = document.querySelector(".feedback .example");
+      return (
+        !!collocations &&
+        !!sentence &&
+        collocations.getBoundingClientRect().top <
+          sentence.getBoundingClientRect().top
+      );
+    });
+    expect(aboveSentence).toBe(true);
+  }
+  const expected = [
+    chinese,
+    ...collocations,
+    ...(word.sentence && word.sentence !== "-" ? [word.sentence] : []),
+  ];
+  await expect
+    .poll(async () =>
+      page.evaluate(
+        () => (window as unknown as { spoken: string[] }).spoken.length,
+      ),
+    )
+    .toBe(2);
+  for (let count = 3; count <= expected.length; count++) {
+    await page.evaluate(() =>
+      (window as unknown as { finishSpeech: () => void }).finishSpeech(),
+    );
+    await expect
+      .poll(async () =>
+        page.evaluate(
+          () => (window as unknown as { spoken: string[] }).spoken.length,
+        ),
+      )
+      .toBe(count);
+  }
   const spoken = await page.evaluate(
     () => (window as unknown as { spoken: string[] }).spoken,
   );
-  expect(spoken[0]).toBe(chinese);
-  expect(spoken).toEqual([
-    chinese,
-    ...(word.sentence && word.sentence !== "-" ? [word.sentence] : []),
-  ]);
+  expect(spoken).toEqual(expected);
 });
 test("review modes show appropriate content and mobile layout stays in viewport", async ({
   page,
@@ -232,8 +275,12 @@ test("category review filters by one or several priority levels", async ({
   await expect(page.getByText("2 words", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Open review" }).click();
   await expect(page.locator(".review-row")).toHaveCount(2);
-  await expect(page.locator(".review-row").first()).toContainText(words[0].chinese);
-  await expect(page.locator(".review-row").nth(1)).toContainText(words[2].chinese);
+  await expect(page.locator(".review-row").first()).toContainText(
+    words[0].chinese,
+  );
+  await expect(page.locator(".review-row").nth(1)).toContainText(
+    words[2].chinese,
+  );
   await levels.getByLabel("2", { exact: true }).uncheck();
   await expect(page.getByText("1 words", { exact: true })).toBeVisible();
   await levels.getByLabel("8", { exact: true }).uncheck();
