@@ -27,11 +27,17 @@ export function loadContent(): Content {
   const collocationsById = new Map(
     reviewedCollocations.map((row) => [row.id, row]),
   );
+  const translatedCollocations = csv("data/collocations-translated.csv", "id");
+  const translationsById = new Map(
+    translatedCollocations.map((row) => [row.id, row]),
+  );
   const baseWords = csv(process.env.VOCAB_CSV || "data/mmd_20260909.csv", "id");
   const baseWordsById = new Map(baseWords.map((word) => [word.id, word]));
   for (const row of reviewedCollocations) {
     const word = baseWordsById.get(row.id);
-    const values = row.common_collocations?.split(";").map((value) => value.trim());
+    const values = row.common_collocations
+      ?.split(";")
+      .map((value) => value.trim());
     if (
       !word ||
       word.chinese !== row.chinese ||
@@ -41,6 +47,31 @@ export function loadContent(): Content {
       new Set(values).size !== 3
     ) {
       throw new Error(`Invalid reviewed collocations for word ${row.id}`);
+    }
+  }
+  for (const row of translatedCollocations) {
+    const word = baseWordsById.get(row.id);
+    const effectiveCollocations =
+      collocationsById.get(row.id)?.common_collocations ||
+      word?.common_collocations;
+    const chinese =
+      effectiveCollocations
+        ?.split(";")
+        .map((value) => value.trim())
+        .filter((value) => value && value !== "-") || [];
+    const english = row.common_collocations_english?.trim()
+      ? row.common_collocations_english.split(";").map((value) => value.trim())
+      : [];
+    if (
+      !word ||
+      word.part_of_speech === "sentence" ||
+      row.chinese !== word.chinese ||
+      row.common_collocations !== effectiveCollocations ||
+      !chinese.length ||
+      (english.length > 0 &&
+        (english.length !== chinese.length || english.some((value) => !value)))
+    ) {
+      throw new Error(`Invalid collocation translations for word ${row.id}`);
     }
   }
   const ids = new Set<string>();
@@ -65,6 +96,9 @@ export function loadContent(): Content {
         common_collocations:
           collocationsById.get(word.id)?.common_collocations ||
           word.common_collocations,
+        common_collocations_english:
+          translationsById.get(word.id)?.common_collocations_english ||
+          word.common_collocations_english,
       }),
     ),
     characters: csv("data/trad_to_simp_char.csv", "idx"),

@@ -8,6 +8,17 @@ export function quizCollocations(word: Word, mode: Mode): string[] {
     .filter(Boolean);
 }
 
+export function quizCollocationPairs(word: Word, mode: Mode) {
+  const chinese = quizCollocations(word, mode);
+  const english = (word.common_collocations_english || "")
+    .split(";")
+    .map((item) => item.trim());
+  return chinese.map((item, index) => ({
+    chinese: item,
+    english: english.length === chinese.length ? english[index] : "",
+  }));
+}
+
 export function wordFeedbackSpeech(
   word: Word,
   mode: Mode,

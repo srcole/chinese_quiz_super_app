@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { quizCollocations, wordFeedbackSpeech } from "../lib/quiz-collocations";
+import {
+  quizCollocationPairs,
+  quizCollocations,
+  wordFeedbackSpeech,
+} from "../lib/quiz-collocations";
 
 const word = {
   chinese: "房贷",
@@ -31,4 +35,23 @@ test("turning off collocation reading keeps sentence playback", () => {
     word.sentence,
   ]);
   assert.deepEqual(quizCollocations(word, "sentences"), []);
+});
+
+test("English translations stay aligned with displayed Chinese collocations", () => {
+  assert.deepEqual(
+    quizCollocationPairs(
+      {
+        ...word,
+        common_collocations_english:
+          "apply for a mortgage;repay a mortgage;mortgage interest rate",
+      },
+      "vocabulary",
+    ),
+    [
+      { chinese: "申请房贷", english: "apply for a mortgage" },
+      { chinese: "偿还房贷", english: "repay a mortgage" },
+      { chinese: "房贷利率", english: "mortgage interest rate" },
+    ],
+  );
+  assert.equal(quizCollocationPairs(word, "sentences").length, 0);
 });

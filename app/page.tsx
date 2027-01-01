@@ -30,7 +30,10 @@ import {
 import { choiceLabel, multipleChoices } from "@/lib/multiple-choice";
 import { usePreference } from "@/lib/use-preference";
 import { useAudio } from "@/lib/use-audio";
-import { quizCollocations, wordFeedbackSpeech } from "@/lib/quiz-collocations";
+import {
+  quizCollocationPairs,
+  wordFeedbackSpeech,
+} from "@/lib/quiz-collocations";
 import { useGrammarReviewListens } from "@/lib/use-grammar-review-listens";
 import TraditionalText from "./traditional-text";
 import ProgressPanel from "./progress-panel";
@@ -136,7 +139,7 @@ function WordDetails({
   compact?: boolean;
   feedback?: boolean;
   idiom?: boolean;
-  collocations?: string[];
+  collocations?: { chinese: string; english: string }[];
 }) {
   const componentParts = w.component_explanation?.split("→")[0].trim();
   return (
@@ -176,7 +179,10 @@ function WordDetails({
                 <span>Common collocations</span>
                 <ol lang="zh-Hans">
                   {collocations.map((item, index) => (
-                    <li key={`${index}:${item}`}>{item}</li>
+                    <li key={`${index}:${item.chinese}`}>
+                      <span lang="zh-Hans">{item.chinese}</span>
+                      {item.english && <span lang="en">{item.english}</span>}
+                    </li>
                   ))}
                 </ol>
               </div>
@@ -1883,7 +1889,10 @@ export default function Home() {
                               w={q.word}
                               feedback
                               idiom={q.mode === "idioms"}
-                              collocations={quizCollocations(q.word, q.mode)}
+                              collocations={quizCollocationPairs(
+                                q.word,
+                                q.mode,
+                              )}
                             />
                           </div>
                           <div className="feedback-extras">

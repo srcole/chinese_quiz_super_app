@@ -7,6 +7,9 @@ Usage:
   python3 scripts/collocations.py target-pending > /tmp/collocations-target-pending.csv
   python3 scripts/collocations.py sql
   python3 scripts/collocations.py target-sql
+  python3 scripts/collocations.py p6-status
+  python3 scripts/collocations.py p6-pending > /tmp/collocations-p6-pending.csv
+  python3 scripts/collocations.py p6-sql
 """
 
 import csv
@@ -19,6 +22,7 @@ SOURCE = ROOT / "data/mmd_20260909.csv"
 REVIEWED = ROOT / "data/collocations-reviewed.csv"
 MIGRATION = ROOT / "supabase/migrations/20261222_reviewed_collocations.sql"
 TARGET_MIGRATION = ROOT / "supabase/migrations/20261229_priority_1_to_5_word_collocations.sql"
+P6_MIGRATION = ROOT / "supabase/migrations/20261229_priority_6_word_collocations.sql"
 TARGET_PRIORITIES = {"1", "2", "3", "4", "5"}
 TARGET_EXCLUDED_PARTS = {"phrase", "idiom", "sentence"}
 # Source records classified as words but containing a typo, label, or phrase.
@@ -44,12 +48,46 @@ TARGET_EXCLUDED_IDS = {
     "8924",  # 戴上耳机: verb phrase
     "9304",  # 见鬼了: interjection phrase
 }
+P6_EXCLUDED_IDS = {
+    "1564",  # 渐行渐远: fixed expression
+    "1972",  # 方打包盒: nonstandard menu label
+    "2576",  # 勤俭朴实: adjectival phrase
+    "2624",  # 改革开放初期: noun phrase
+    "3906",  # 掉头就走: verb phrase
+    "5364",  # 蜷着: inflected verb form
+    "5690",  # 天生劳碌命: sentence-like phrase
+    "6671",  # 东波: source-specific person name
+    "6672",  # 季凌姐: source-specific person name
+    "6888",  # 有所不同: adjectival phrase
+    "7348",  # 身体健康: greeting phrase
+    "7578",  # 人傻钱多: fixed expression
+    "7640",  # 另有所图: fixed expression
+    "7656",  # 高风险高回报: fixed expression
+    "7709",  # 相比之下: discourse phrase
+    "7810",  # 吸引眼球: verb phrase
+    "7867",  # 进入正题: verb phrase
+    "7976",  # 或多或少: fixed expression
+    "7987",  # 奥德赛时期: source-specific label
+    "8064",  # 转念一想: discourse phrase
+    "8286",  # 凭感觉: verb phrase
+    "8316",  # 重新做人: verb phrase
+    "8377",  # 没话找话: fixed expression
+    "8447",  # 有意识地: adverbial phrase
+    "8757",  # 被泄漏: passive verb phrase
+    "8906",  # 字如其人: fixed expression
+}
 
 
 def target_word(word):
     return (word["priority"].strip() in TARGET_PRIORITIES
             and word["part_of_speech"].strip().lower() not in TARGET_EXCLUDED_PARTS
             and word["id"] not in TARGET_EXCLUDED_IDS)
+
+
+def p6_word(word):
+    return (word["priority"].strip() == "6"
+            and word["part_of_speech"].strip().lower() not in TARGET_EXCLUDED_PARTS
+            and word["id"] not in P6_EXCLUDED_IDS)
 
 
 def read_rows(path):
@@ -98,6 +136,12 @@ def main():
             subset = [word for word in target if word["priority"].strip() == priority]
             done = sum(word["id"] in seen for word in subset)
             print(f"Priority {priority}: {done}/{len(subset)} reviewed")
+    elif sys.argv[1:] == ["p6-status"]:
+        target = [word for word in words if p6_word(word)]
+        done = sum(word["id"] in seen for word in target)
+        print(f"Priority 6 words (excluding phrases, idioms, sentences, source exceptions): {len(target)}")
+        print(f"Reviewed with three collocations: {done}")
+        print(f"Still to review: {len(target) - done}")
     elif sys.argv[1:] == ["pending"]:
         writer = csv.writer(sys.stdout)
         writer.writerow(["id", "chinese", "english", "part_of_speech", "existing_collocations", "example_sentence"])
@@ -116,6 +160,15 @@ def main():
                 word["id"], word["chinese"], word["english"], word["priority"],
                 word["part_of_speech"], word["common_collocations"], word["sentence"],
             ])
+    elif sys.argv[1:] == ["p6-pending"]:
+        writer = csv.writer(sys.stdout)
+        writer.writerow(["id", "chinese", "english", "priority", "part_of_speech", "existing_collocations", "example_sentence"])
+        for word in words:
+            if p6_word(word) and word["id"] not in seen:
+                writer.writerow([
+                    word["id"], word["chinese"], word["english"], word["priority"],
+                    word["part_of_speech"], word["common_collocations"], word["sentence"],
+                ])
     elif sys.argv[1:] == ["sql"]:
         payload = [
             {"id": row["id"], "chinese": row["chinese"],
@@ -148,9 +201,13 @@ COMMIT;
 """
         MIGRATION.write_text(sql, encoding="utf-8")
         print(f"Wrote {MIGRATION.relative_to(ROOT)} ({len(payload)} entries)")
-    elif sys.argv[1:] == ["target-sql"]:
+    elif sys.argv[1:] in (["target-sql"], ["p6-sql"]):
+        priority_6 = sys.argv[1] == "p6-sql"
+        scope = p6_word if priority_6 else target_word
+        migration = P6_MIGRATION if priority_6 else TARGET_MIGRATION
+        label = "6" if priority_6 else "1–5"
         by_id = {word["id"]: word for word in words}
-        target_ids = {word["id"] for word in words if target_word(word)}
+        target_ids = {word["id"] for word in words if scope(word)}
         missing = target_ids - seen
         if missing:
             raise ValueError(f"Target words still missing collocations: {len(missing)}")
@@ -167,7 +224,7 @@ COMMIT;
         json_text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
         if "$collocations$" in json_text:
             raise ValueError("Unsafe SQL dollar quote in data")
-        sql = f"""-- Complete priority 1–5 word collocations ({len(payload)} source records).
+        sql = f"""-- Complete priority {label} word collocations ({len(payload)} source records).
 -- Run all of this file in the Supabase SQL Editor. Safe to rerun.
 -- The transaction aborts if any active word differs in ID, spelling, priority, or part of speech.
 BEGIN;
@@ -215,10 +272,10 @@ FROM pg_temp.reviewed_collocations AS reviewed
 JOIN public.study_content AS content ON content.id = 'word:' || reviewed.id;
 COMMIT;
 """
-        TARGET_MIGRATION.write_text(sql, encoding="utf-8")
-        print(f"Wrote {TARGET_MIGRATION.relative_to(ROOT)} ({len(payload)} entries)")
+        migration.write_text(sql, encoding="utf-8")
+        print(f"Wrote {migration.relative_to(ROOT)} ({len(payload)} entries)")
     else:
-        raise SystemExit("Usage: collocations.py [status|pending|target-status|target-pending|sql|target-sql]")
+        raise SystemExit("Usage: collocations.py [status|pending|target-status|target-pending|sql|target-sql|p6-status|p6-pending|p6-sql]")
 
 
 if __name__ == "__main__":

@@ -116,9 +116,9 @@ test("dictionary tones grade correctly and read visible collocations after the s
   await expect(
     page.getByRole("heading", { name: "✓ You got it" }),
   ).toBeVisible();
-  await expect(page.locator(".feedback-collocations li")).toHaveText(
-    collocations,
-  );
+  await expect(
+    page.locator('.feedback-collocations li [lang="zh-Hans"]'),
+  ).toHaveText(collocations);
   if (word.sentence && word.sentence !== "-") {
     const belowSentence = await page.evaluate(() => {
       const collocations = document.querySelector(".feedback-collocations");
@@ -786,6 +786,8 @@ test("feedback places a larger breakdown immediately after the meaning", async (
             ...content.words[0],
             part_of_speech: "noun",
             component_explanation: "房 (house) + 贷 (loan) → mortgage",
+            common_collocations_english:
+              "apply for a mortgage;repay a mortgage;mortgage interest rate",
             literal_translation: "",
             literal_translation_complete: "house loan",
           },
@@ -801,6 +803,11 @@ test("feedback places a larger breakdown immediately after the meaning", async (
   await expect(breakdown).toHaveText("房 (house) + 贷 (loan)");
   await expect(breakdown).toHaveCSS("font-size", "17px");
   await expect(page.locator(".feedback .literal-breakdown")).toHaveCount(0);
+  await expect(page.locator(".feedback-collocations li")).toHaveText([
+    "申请房贷apply for a mortgage",
+    "偿还房贷repay a mortgage",
+    "房贷利率mortgage interest rate",
+  ]);
 });
 
 test("tricky review filters consecutive misses by threshold and direction", async ({
